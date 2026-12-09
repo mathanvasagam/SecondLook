@@ -1,0 +1,1052 @@
+{
+ "confusable_families": {
+  "drink_phone_eat": [
+   {
+    "id": "c106",
+    "name": "Drinking from a cup/glass/bottle"
+   },
+   {
+    "id": "c019",
+    "name": "Talking on a phone/camera"
+   },
+   {
+    "id": "c016",
+    "name": "Playing with a phone/camera"
+   },
+   {
+    "id": "c156",
+    "name": "Someone is eating something"
+   },
+   {
+    "id": "c065",
+    "name": "Eating a sandwich"
+   }
+  ],
+  "type_write_read": [
+   {
+    "id": "c052",
+    "name": "Working/Playing on a laptop"
+   },
+   {
+    "id": "c145",
+    "name": "Working on paper/notebook"
+   },
+   {
+    "id": "c032",
+    "name": "Watching/Reading/Looking at a book"
+   }
+  ]
+ },
+ "direction_pairs": [
+  {
+   "backward": {
+    "id": "c006",
+    "name": "Closing a door"
+   },
+   "family": "open_close",
+   "forward": {
+    "id": "c008",
+    "name": "Opening a door"
+   },
+   "object": "door",
+   "reverse": "plausible"
+  },
+  {
+   "backward": {
+    "id": "c046",
+    "name": "Closing a laptop"
+   },
+   "family": "open_close",
+   "forward": {
+    "id": "c048",
+    "name": "Opening a laptop"
+   },
+   "object": "laptop",
+   "reverse": "plausible"
+  },
+  {
+   "backward": {
+    "id": "c025",
+    "name": "Closing a book"
+   },
+   "family": "open_close",
+   "forward": {
+    "id": "c027",
+    "name": "Opening a book"
+   },
+   "object": "book",
+   "reverse": "plausible"
+  },
+  {
+   "backward": {
+    "id": "c112",
+    "name": "Closing a closet/cabinet"
+   },
+   "family": "open_close",
+   "forward": {
+    "id": "c113",
+    "name": "Opening a closet/cabinet"
+   },
+   "object": "closet/cabinet",
+   "reverse": "plausible"
+  },
+  {
+   "backward": {
+    "id": "c089",
+    "name": "Closing a window"
+   },
+   "family": "open_close",
+   "forward": {
+    "id": "c090",
+    "name": "Opening a window"
+   },
+   "object": "window",
+   "reverse": "plausible"
+  },
+  {
+   "backward": {
+    "id": "c142",
+    "name": "Closing a refrigerator"
+   },
+   "family": "open_close",
+   "forward": {
+    "id": "c143",
+    "name": "Opening a refrigerator"
+   },
+   "object": "refrigerator",
+   "reverse": "plausible"
+  },
+  {
+   "backward": {
+    "id": "c039",
+    "name": "Closing a box"
+   },
+   "family": "open_close",
+   "forward": {
+    "id": "c041",
+    "name": "Opening a box"
+   },
+   "object": "box",
+   "reverse": "plausible"
+  },
+  {
+   "backward": {
+    "id": "c017",
+    "name": "Putting a phone/camera somewhere"
+   },
+   "family": "take_put",
+   "forward": {
+    "id": "c018",
+    "name": "Taking a phone/camera from somewhere"
+   },
+   "object": "phone/camera",
+   "reverse": "weak"
+  },
+  {
+   "backward": {
+    "id": "c109",
+    "name": "Putting a cup/glass/bottle somewhere"
+   },
+   "family": "take_put",
+   "forward": {
+    "id": "c110",
+    "name": "Taking a cup/glass/bottle from somewhere"
+   },
+   "object": "cup/glass/bottle",
+   "reverse": "weak"
+  },
+  {
+   "backward": {
+    "id": "c116",
+    "name": "Putting their paper/notebook somewhere"
+   },
+   "family": "take_put",
+   "forward": {
+    "id": "c117",
+    "name": "Taking paper/notebook from somewhere"
+   },
+   "object": "paper/notebook",
+   "reverse": "weak"
+  },
+  {
+   "backward": {
+    "id": "c028",
+    "name": "Putting a book somewhere"
+   },
+   "family": "take_put",
+   "forward": {
+    "id": "c030",
+    "name": "Taking a book from somewhere"
+   },
+   "object": "book",
+   "reverse": "weak"
+  },
+  {
+   "backward": {
+    "id": "c022",
+    "name": "Putting a bag somewhere"
+   },
+   "family": "take_put",
+   "forward": {
+    "id": "c023",
+    "name": "Taking a bag from somewhere"
+   },
+   "object": "bag",
+   "reverse": "weak"
+  },
+  {
+   "backward": {
+    "id": "c049",
+    "name": "Putting a laptop somewhere"
+   },
+   "family": "take_put",
+   "forward": {
+    "id": "c050",
+    "name": "Taking a laptop from somewhere"
+   },
+   "object": "laptop",
+   "reverse": "weak"
+  },
+  {
+   "backward": {
+    "id": "c062",
+    "name": "Putting some food somewhere"
+   },
+   "family": "take_put",
+   "forward": {
+    "id": "c063",
+    "name": "Taking food from somewhere"
+   },
+   "object": "food",
+   "reverse": "weak"
+  },
+  {
+   "backward": {
+    "id": "c151",
+    "name": "Someone is going from standing to sitting"
+   },
+   "family": "posture",
+   "forward": {
+    "id": "c154",
+    "name": "Someone is standing up from somewhere"
+   },
+   "object": "body",
+   "reverse": "plausible"
+  }
+ ],
+ "positives": {
+  "c006": {
+   "name": "Closing a door",
+   "test": {
+    "intervals": 204,
+    "videos": 204
+   },
+   "train": {
+    "intervals": 538,
+    "videos": 532
+   },
+   "val": {
+    "intervals": 80,
+    "videos": 80
+   }
+  },
+  "c008": {
+   "name": "Opening a door",
+   "test": {
+    "intervals": 273,
+    "videos": 271
+   },
+   "train": {
+    "intervals": 680,
+    "videos": 678
+   },
+   "val": {
+    "intervals": 104,
+    "videos": 103
+   }
+  },
+  "c011": {
+   "name": "Sitting at a table",
+   "test": {
+    "intervals": 197,
+    "videos": 196
+   },
+   "train": {
+    "intervals": 658,
+    "videos": 640
+   },
+   "val": {
+    "intervals": 70,
+    "videos": 70
+   }
+  },
+  "c015": {
+   "name": "Holding a phone/camera",
+   "test": {
+    "intervals": 265,
+    "videos": 260
+   },
+   "train": {
+    "intervals": 931,
+    "videos": 921
+   },
+   "val": {
+    "intervals": 124,
+    "videos": 122
+   }
+  },
+  "c016": {
+   "name": "Playing with a phone/camera",
+   "test": {
+    "intervals": 187,
+    "videos": 186
+   },
+   "train": {
+    "intervals": 586,
+    "videos": 577
+   },
+   "val": {
+    "intervals": 87,
+    "videos": 86
+   }
+  },
+  "c017": {
+   "name": "Putting a phone/camera somewhere",
+   "test": {
+    "intervals": 71,
+    "videos": 71
+   },
+   "train": {
+    "intervals": 195,
+    "videos": 194
+   },
+   "val": {
+    "intervals": 24,
+    "videos": 23
+   }
+  },
+  "c018": {
+   "name": "Taking a phone/camera from somewhere",
+   "test": {
+    "intervals": 115,
+    "videos": 111
+   },
+   "train": {
+    "intervals": 258,
+    "videos": 252
+   },
+   "val": {
+    "intervals": 40,
+    "videos": 39
+   }
+  },
+  "c019": {
+   "name": "Talking on a phone/camera",
+   "test": {
+    "intervals": 42,
+    "videos": 42
+   },
+   "train": {
+    "intervals": 198,
+    "videos": 198
+   },
+   "val": {
+    "intervals": 19,
+    "videos": 19
+   }
+  },
+  "c020": {
+   "name": "Holding a bag",
+   "test": {
+    "intervals": 186,
+    "videos": 179
+   },
+   "train": {
+    "intervals": 602,
+    "videos": 588
+   },
+   "val": {
+    "intervals": 76,
+    "videos": 73
+   }
+  },
+  "c022": {
+   "name": "Putting a bag somewhere",
+   "test": {
+    "intervals": 74,
+    "videos": 72
+   },
+   "train": {
+    "intervals": 245,
+    "videos": 240
+   },
+   "val": {
+    "intervals": 35,
+    "videos": 35
+   }
+  },
+  "c023": {
+   "name": "Taking a bag from somewhere",
+   "test": {
+    "intervals": 76,
+    "videos": 72
+   },
+   "train": {
+    "intervals": 246,
+    "videos": 241
+   },
+   "val": {
+    "intervals": 32,
+    "videos": 32
+   }
+  },
+  "c025": {
+   "name": "Closing a book",
+   "test": {
+    "intervals": 68,
+    "videos": 68
+   },
+   "train": {
+    "intervals": 157,
+    "videos": 156
+   },
+   "val": {
+    "intervals": 30,
+    "videos": 30
+   }
+  },
+  "c026": {
+   "name": "Holding a book",
+   "test": {
+    "intervals": 211,
+    "videos": 208
+   },
+   "train": {
+    "intervals": 539,
+    "videos": 538
+   },
+   "val": {
+    "intervals": 76,
+    "videos": 75
+   }
+  },
+  "c027": {
+   "name": "Opening a book",
+   "test": {
+    "intervals": 96,
+    "videos": 96
+   },
+   "train": {
+    "intervals": 239,
+    "videos": 235
+   },
+   "val": {
+    "intervals": 41,
+    "videos": 40
+   }
+  },
+  "c028": {
+   "name": "Putting a book somewhere",
+   "test": {
+    "intervals": 84,
+    "videos": 83
+   },
+   "train": {
+    "intervals": 213,
+    "videos": 205
+   },
+   "val": {
+    "intervals": 35,
+    "videos": 34
+   }
+  },
+  "c030": {
+   "name": "Taking a book from somewhere",
+   "test": {
+    "intervals": 97,
+    "videos": 95
+   },
+   "train": {
+    "intervals": 225,
+    "videos": 220
+   },
+   "val": {
+    "intervals": 32,
+    "videos": 32
+   }
+  },
+  "c032": {
+   "name": "Watching/Reading/Looking at a book",
+   "test": {
+    "intervals": 150,
+    "videos": 150
+   },
+   "train": {
+    "intervals": 422,
+    "videos": 418
+   },
+   "val": {
+    "intervals": 61,
+    "videos": 61
+   }
+  },
+  "c039": {
+   "name": "Closing a box",
+   "test": {
+    "intervals": 46,
+    "videos": 46
+   },
+   "train": {
+    "intervals": 90,
+    "videos": 89
+   },
+   "val": {
+    "intervals": 6,
+    "videos": 6
+   }
+  },
+  "c041": {
+   "name": "Opening a box",
+   "test": {
+    "intervals": 68,
+    "videos": 67
+   },
+   "train": {
+    "intervals": 159,
+    "videos": 156
+   },
+   "val": {
+    "intervals": 22,
+    "videos": 21
+   }
+  },
+  "c046": {
+   "name": "Closing a laptop",
+   "test": {
+    "intervals": 32,
+    "videos": 31
+   },
+   "train": {
+    "intervals": 96,
+    "videos": 96
+   },
+   "val": {
+    "intervals": 4,
+    "videos": 4
+   }
+  },
+  "c047": {
+   "name": "Holding a laptop",
+   "test": {
+    "intervals": 105,
+    "videos": 103
+   },
+   "train": {
+    "intervals": 243,
+    "videos": 239
+   },
+   "val": {
+    "intervals": 16,
+    "videos": 16
+   }
+  },
+  "c048": {
+   "name": "Opening a laptop",
+   "test": {
+    "intervals": 30,
+    "videos": 30
+   },
+   "train": {
+    "intervals": 91,
+    "videos": 90
+   },
+   "val": {
+    "intervals": 8,
+    "videos": 8
+   }
+  },
+  "c049": {
+   "name": "Putting a laptop somewhere",
+   "test": {
+    "intervals": 49,
+    "videos": 49
+   },
+   "train": {
+    "intervals": 82,
+    "videos": 82
+   },
+   "val": {
+    "intervals": 9,
+    "videos": 9
+   }
+  },
+  "c050": {
+   "name": "Taking a laptop from somewhere",
+   "test": {
+    "intervals": 37,
+    "videos": 37
+   },
+   "train": {
+    "intervals": 73,
+    "videos": 73
+   },
+   "val": {
+    "intervals": 9,
+    "videos": 9
+   }
+  },
+  "c052": {
+   "name": "Working/Playing on a laptop",
+   "test": {
+    "intervals": 95,
+    "videos": 95
+   },
+   "train": {
+    "intervals": 306,
+    "videos": 305
+   },
+   "val": {
+    "intervals": 35,
+    "videos": 33
+   }
+  },
+  "c059": {
+   "name": "Sitting in a chair",
+   "test": {
+    "intervals": 368,
+    "videos": 365
+   },
+   "train": {
+    "intervals": 1108,
+    "videos": 1105
+   },
+   "val": {
+    "intervals": 152,
+    "videos": 150
+   }
+  },
+  "c061": {
+   "name": "Holding some food",
+   "test": {
+    "intervals": 367,
+    "videos": 355
+   },
+   "train": {
+    "intervals": 996,
+    "videos": 969
+   },
+   "val": {
+    "intervals": 79,
+    "videos": 79
+   }
+  },
+  "c062": {
+   "name": "Putting some food somewhere",
+   "test": {
+    "intervals": 211,
+    "videos": 199
+   },
+   "train": {
+    "intervals": 451,
+    "videos": 432
+   },
+   "val": {
+    "intervals": 44,
+    "videos": 40
+   }
+  },
+  "c063": {
+   "name": "Taking food from somewhere",
+   "test": {
+    "intervals": 245,
+    "videos": 228
+   },
+   "train": {
+    "intervals": 623,
+    "videos": 593
+   },
+   "val": {
+    "intervals": 60,
+    "videos": 53
+   }
+  },
+  "c065": {
+   "name": "Eating a sandwich",
+   "test": {
+    "intervals": 111,
+    "videos": 110
+   },
+   "train": {
+    "intervals": 430,
+    "videos": 424
+   },
+   "val": {
+    "intervals": 29,
+    "videos": 29
+   }
+  },
+  "c089": {
+   "name": "Closing a window",
+   "test": {
+    "intervals": 10,
+    "videos": 10
+   },
+   "train": {
+    "intervals": 46,
+    "videos": 45
+   },
+   "val": {
+    "intervals": 7,
+    "videos": 7
+   }
+  },
+  "c090": {
+   "name": "Opening a window",
+   "test": {
+    "intervals": 17,
+    "videos": 17
+   },
+   "train": {
+    "intervals": 71,
+    "videos": 71
+   },
+   "val": {
+    "intervals": 16,
+    "videos": 16
+   }
+  },
+  "c106": {
+   "name": "Drinking from a cup/glass/bottle",
+   "test": {
+    "intervals": 300,
+    "videos": 283
+   },
+   "train": {
+    "intervals": 1024,
+    "videos": 980
+   },
+   "val": {
+    "intervals": 110,
+    "videos": 100
+   }
+  },
+  "c107": {
+   "name": "Holding a cup/glass/bottle of something",
+   "test": {
+    "intervals": 380,
+    "videos": 370
+   },
+   "train": {
+    "intervals": 939,
+    "videos": 900
+   },
+   "val": {
+    "intervals": 75,
+    "videos": 73
+   }
+  },
+  "c109": {
+   "name": "Putting a cup/glass/bottle somewhere",
+   "test": {
+    "intervals": 211,
+    "videos": 200
+   },
+   "train": {
+    "intervals": 445,
+    "videos": 430
+   },
+   "val": {
+    "intervals": 36,
+    "videos": 34
+   }
+  },
+  "c110": {
+   "name": "Taking a cup/glass/bottle from somewhere",
+   "test": {
+    "intervals": 240,
+    "videos": 233
+   },
+   "train": {
+    "intervals": 504,
+    "videos": 494
+   },
+   "val": {
+    "intervals": 32,
+    "videos": 32
+   }
+  },
+  "c112": {
+   "name": "Closing a closet/cabinet",
+   "test": {
+    "intervals": 134,
+    "videos": 130
+   },
+   "train": {
+    "intervals": 371,
+    "videos": 370
+   },
+   "val": {
+    "intervals": 39,
+    "videos": 39
+   }
+  },
+  "c113": {
+   "name": "Opening a closet/cabinet",
+   "test": {
+    "intervals": 199,
+    "videos": 196
+   },
+   "train": {
+    "intervals": 530,
+    "videos": 521
+   },
+   "val": {
+    "intervals": 65,
+    "videos": 64
+   }
+  },
+  "c115": {
+   "name": "Someone is holding a paper/notebook",
+   "test": {
+    "intervals": 145,
+    "videos": 143
+   },
+   "train": {
+    "intervals": 295,
+    "videos": 287
+   },
+   "val": {
+    "intervals": 29,
+    "videos": 29
+   }
+  },
+  "c116": {
+   "name": "Putting their paper/notebook somewhere",
+   "test": {
+    "intervals": 59,
+    "videos": 59
+   },
+   "train": {
+    "intervals": 154,
+    "videos": 147
+   },
+   "val": {
+    "intervals": 14,
+    "videos": 14
+   }
+  },
+  "c117": {
+   "name": "Taking paper/notebook from somewhere",
+   "test": {
+    "intervals": 60,
+    "videos": 59
+   },
+   "train": {
+    "intervals": 159,
+    "videos": 152
+   },
+   "val": {
+    "intervals": 16,
+    "videos": 16
+   }
+  },
+  "c132": {
+   "name": "Watching television",
+   "test": {
+    "intervals": 108,
+    "videos": 102
+   },
+   "train": {
+    "intervals": 312,
+    "videos": 299
+   },
+   "val": {
+    "intervals": 41,
+    "videos": 40
+   }
+  },
+  "c142": {
+   "name": "Closing a refrigerator",
+   "test": {
+    "intervals": 45,
+    "videos": 45
+   },
+   "train": {
+    "intervals": 179,
+    "videos": 176
+   },
+   "val": {
+    "intervals": 13,
+    "videos": 13
+   }
+  },
+  "c143": {
+   "name": "Opening a refrigerator",
+   "test": {
+    "intervals": 58,
+    "videos": 52
+   },
+   "train": {
+    "intervals": 232,
+    "videos": 225
+   },
+   "val": {
+    "intervals": 18,
+    "videos": 18
+   }
+  },
+  "c145": {
+   "name": "Working on paper/notebook",
+   "test": {
+    "intervals": 74,
+    "videos": 73
+   },
+   "train": {
+    "intervals": 212,
+    "videos": 211
+   },
+   "val": {
+    "intervals": 25,
+    "videos": 25
+   }
+  },
+  "c151": {
+   "name": "Someone is going from standing to sitting",
+   "test": {
+    "intervals": 279,
+    "videos": 277
+   },
+   "train": {
+    "intervals": 867,
+    "videos": 856
+   },
+   "val": {
+    "intervals": 97,
+    "videos": 95
+   }
+  },
+  "c154": {
+   "name": "Someone is standing up from somewhere",
+   "test": {
+    "intervals": 381,
+    "videos": 380
+   },
+   "train": {
+    "intervals": 1179,
+    "videos": 1164
+   },
+   "val": {
+    "intervals": 162,
+    "videos": 162
+   }
+  },
+  "c156": {
+   "name": "Someone is eating something",
+   "test": {
+    "intervals": 273,
+    "videos": 268
+   },
+   "train": {
+    "intervals": 870,
+    "videos": 861
+   },
+   "val": {
+    "intervals": 66,
+    "videos": 66
+   }
+  }
+ },
+ "secondlook12": [
+  {
+   "id": "c106",
+   "name": "Drinking from a cup/glass/bottle"
+  },
+  {
+   "id": "c019",
+   "name": "Talking on a phone/camera"
+  },
+  {
+   "id": "c016",
+   "name": "Playing with a phone/camera"
+  },
+  {
+   "id": "c052",
+   "name": "Working/Playing on a laptop"
+  },
+  {
+   "id": "c145",
+   "name": "Working on paper/notebook"
+  },
+  {
+   "id": "c156",
+   "name": "Someone is eating something"
+  },
+  {
+   "id": "c151",
+   "name": "Someone is going from standing to sitting"
+  },
+  {
+   "id": "c154",
+   "name": "Someone is standing up from somewhere"
+  },
+  {
+   "id": "c048",
+   "name": "Opening a laptop"
+  },
+  {
+   "id": "c046",
+   "name": "Closing a laptop"
+  },
+  {
+   "id": "c008",
+   "name": "Opening a door"
+  },
+  {
+   "id": "c006",
+   "name": "Closing a door"
+  }
+ ],
+ "symmetric_controls": [
+  {
+   "id": "c015",
+   "name": "Holding a phone/camera"
+  },
+  {
+   "id": "c026",
+   "name": "Holding a book"
+  },
+  {
+   "id": "c047",
+   "name": "Holding a laptop"
+  },
+  {
+   "id": "c107",
+   "name": "Holding a cup/glass/bottle of something"
+  },
+  {
+   "id": "c115",
+   "name": "Someone is holding a paper/notebook"
+  },
+  {
+   "id": "c020",
+   "name": "Holding a bag"
+  },
+  {
+   "id": "c061",
+   "name": "Holding some food"
+  },
+  {
+   "id": "c059",
+   "name": "Sitting in a chair"
+  },
+  {
+   "id": "c011",
+   "name": "Sitting at a table"
+  },
+  {
+   "id": "c132",
+   "name": "Watching television"
+  }
+ ],
+ "version": 1
+}

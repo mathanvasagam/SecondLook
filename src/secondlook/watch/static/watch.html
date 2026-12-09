@@ -1,0 +1,103 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>SecondLook watch</title>
+<style>
+body{font-family:sans-serif;margin:1em;max-width:900px}
+img{max-width:100%;background:#222;min-height:120px}
+#log{font-family:monospace;font-size:13px;white-space:pre-wrap;border:1px solid #ccc;padding:.5em;height:16em;overflow:auto}
+.alert{color:#b00020}.decision{color:#0050b0}.plan_error{color:#888}
+input[type=text]{width:70%}
+</style></head><body>
+<h3>SecondLook watch</h3>
+<div style="position:relative;display:inline-block;max-width:100%"><img id="frame" alt="latest frame" style="cursor:crosshair" draggable="false">
+<canvas id="boxes" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none"></canvas></div>
+<form id="f"><input type="text" id="text" placeholder="tell me when someone opens the door" autofocus>
+<button>Send</button></form>
+<form id="pf" style="margin:.4em 0">Person rule: <select id="who"></select>
+<input type="text" id="ptext" placeholder="opens the door" style="width:50%"><button>Add</button>
+<span id="sel" style="color:#666"> click or drag on the picture to pick a person</span></form>
+<div id="people" style="margin:.4em 0"></div>
+<div id="sug"style="display:none;background:#fff3cd;padding:.4em;margin:.4em 0"><span id="sugtext"></span>
+<button onclick="answer(true)">Yes</button> <button onclick="answer(false)">No</button></div>
+<p><b>Watching:</b> <span id="watch"></span><br><span id="meta"></span></p>
+<div id="log"></div>
+<script>
+function line(e){
+  const t=(e.t||0).toFixed(1).padStart(6)+"s ";
+  if(e.type==="alert")return t+"ALERT "+(e.person?e.person+" ":"")+e.label+" P(yes)="+e.p_yes.toFixed(2)+" "+(e.sentence||SENT[e.t+"|"+e.label]||(e.sentence_skipped_reason?"(sentence skipped)":"..."));
+  if(e.type==="decision")return t+"DECISION "+(e.labels||[e.label]).join(" | ")+": "+e.chosen;
+  if(e.type==="decision_dropped")return t+"DECISION DROPPED: "+e.reason;
+  if(e.type==="instruction")return t+"INSTRUCTION \""+e.text+"\" -> "+e.mode+"; watching "+e.labels.join(", ");
+  if(e.type==="person_lost")return t+"LOST "+e.person+" (track "+e.track_id+"): its rules are paused";
+  if(e.type==="person_found")return t+"FOUND "+e.person+" again (track "+e.track_id+")";
+  if(e.type==="person_relinked")return t+e.person+" follows track "+e.track_id+" (was "+e.from_track_id+")";
+  if(e.type==="person_suggested")return t+e.person+" back? track "+e.track_id+" (score "+e.score.toFixed(2)+")";
+  if(e.type==="person_resumed")return t+e.person+" resumed on track "+e.track_id+" ("+e.via+")";
+  if(e.type==="person_suggestion_rejected")return t+"track "+e.track_id+" is not "+e.person;
+  if(e.type==="plan_error")return t+"REJECTED \""+e.text+"\": "+e.error;
+  return t+e.type;
+}
+let SENT={};let FOCUS={people:[]};
+function drawBoxes(tr){   // person boxes (frame pixels) drawn over the preview; only when the server runs --track
+  const c=document.getElementById("boxes");
+  c.width=(tr&&tr.w)||1;c.height=(tr&&tr.h)||1;
+  const g=c.getContext("2d");g.clearRect(0,0,c.width,c.height);
+  if(!tr||!tr.w)return;
+  g.lineWidth=Math.max(2,tr.w/200);g.strokeStyle="#3c3";g.fillStyle="#3c3";g.font=Math.max(14,tr.w/30)+"px sans-serif";
+  for(const p of tr.persons){const[x1,y1,x2,y2]=p.box;const f=FOCUS.people.find(q=>q.track_id===p.id);
+    g.strokeStyle=g.fillStyle=f?"#e60":"#3c3";g.lineWidth=f?Math.max(3,tr.w/130):Math.max(2,tr.w/200);
+    g.strokeRect(x1,y1,x2-x1,y2-y1);g.fillText("#"+p.id+(f?" "+f.label:""),x1+3,Math.max(14,y1-4));}
+  for(const f of FOCUS.people)if(f.lost){g.fillStyle="#c00";g.fillText(f.label+" LOST",8,20+18*FOCUS.people.indexOf(f));}
+}
+async function poll(){
+  try{
+    const s=await (await fetch("/api/state")).json();
+    FOCUS=s.focus||{people:[]};drawBoxes(s.tracks);
+    const sg=FOCUS.suggestion;document.getElementById("sug").style.display=sg?"block":"none";
+    if(sg)document.getElementById("sugtext").textContent=sg.person+" back? (track #"+sg.track_id+", score "+sg.score.toFixed(2)+") ";
+    document.getElementById("people").innerHTML=FOCUS.people.map(f=>"<span style='border:1px solid #999;padding:2px 6px;margin-right:6px'>"+f.label+" #"+f.track_id+(f.lost?" LOST":"")+" <button onclick=\"removePerson('"+f.label+"')\">remove</button></span>").join("");
+    const sel=document.getElementById("who"),keep=sel.value;
+    sel.innerHTML="<option value=''>everyone</option>"+FOCUS.people.map(f=>"<option>"+f.label+"</option>").join("");sel.value=keep;
+    document.getElementById("watch").textContent=s.watch.length?s.watch.map(w=>w.label).join(", ")+
+      (s.decide?"  [decide "+s.decide.when.join(" | ")+": "+s.decide.options.join(" / ")+"]":""):"(nothing)";
+    document.getElementById("meta").textContent="window period "+(s.window_period_s==null?"-":s.window_period_s.toFixed(2)+" s")+
+      ", windows "+s.n_windows;
+    const log=document.getElementById("log");
+    log.innerHTML="";
+    SENT={};for(const e of s.events)if(e.type==="alert_sentence"||e.type==="alert_sentence_skipped")for(const l of e.labels)SENT[e.t+"|"+l]=e.sentence||"(sentence skipped)";
+    for(const e of s.events){if(e.type==="alert_sentence")continue;const d=document.createElement("div");d.className=e.type;d.textContent=line(e);log.appendChild(d);}
+    log.scrollTop=log.scrollHeight;
+  }catch(err){}
+}
+function frame(){document.getElementById("frame").src="/api/frame.jpg?"+Date.now();}
+document.getElementById("f").onsubmit=async ev=>{
+  ev.preventDefault();const t=document.getElementById("text");if(!t.value.trim())return;
+  await fetch("/api/instruct",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:t.value})});
+  t.value="";poll();
+};
+let FT=null;
+async function frame2(){const r=await fetch("/api/frame.jpg?"+Date.now());if(!r.ok)return;FT=parseFloat(r.headers.get("X-Frame-T"));
+  const im=document.getElementById("frame"),old=im.src;im.src=URL.createObjectURL(await r.blob());if(old.startsWith("blob:"))URL.revokeObjectURL(old);}
+async function answer(yes){
+  await fetch("/api/memory/answer",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({yes})});poll();
+}
+async function removePerson(label){
+  await fetch("/api/focus/remove",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({label:label})});poll();
+}
+async function select(body){   // display pixels of the picture; the server maps them to source-frame pixels
+  const im=document.getElementById("frame"),r=im.getBoundingClientRect();
+  const res=await fetch("/api/focus/select",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({...body,t:FT,disp_w:r.width,disp_h:r.height})});
+  const j=await res.json();document.getElementById("sel").textContent=res.ok?" selected "+j.person+" (track "+j.track_id+")":" "+j.detail;poll();
+}
+(function(){const im=document.getElementById("frame");let d=null;
+  const pt=e=>{const r=im.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top];};
+  im.onmousedown=e=>{d=pt(e);e.preventDefault();};
+  im.onmouseup=e=>{if(!d)return;const[x,y]=pt(e),[x0,y0]=d;d=null;
+    if(Math.hypot(x-x0,y-y0)<6)select({x,y});else select({box:[Math.min(x0,x),Math.min(y0,y),Math.max(x0,x),Math.max(y0,y)]});};})();
+document.getElementById("pf").onsubmit=async ev=>{
+  ev.preventDefault();const w=document.getElementById("who").value,t=document.getElementById("ptext");if(!t.value.trim())return;
+  await fetch("/api/instruct",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:(w?w+": ":"")+t.value})});
+  t.value="";poll();
+};
+setInterval(poll,1000);setInterval(frame2,1000);poll();frame2();
+</script></body></html>

@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12151a">
+<title>SecondLook dashboard</title>
+<script src="/static/lvlog.js" data-endpoint="/api/clientlog" data-page="dash" data-ver="t251"></script>      <!-- T251: the client log, first -->
+<script>
+  // The stylesheet is loaded with the access key too, so a server that guards every file still serves it.
+  (function () {
+    var l = document.createElement("link");
+    l.rel = "stylesheet";
+    l.href = "/static/tokens.css";      // T226: the design tokens first, then the dashboard's rules (T225: no key in any URL)
+    document.head.appendChild(l);
+    l = document.createElement("link");
+    l.rel = "stylesheet";
+    l.href = "/dash.css";
+    document.head.appendChild(l);
+  })();
+</script>
+</head>
+<body>
+<!-- T244 (screen G of docs/AUDIT_C_T240.md section 3.3): row 1 the header, row 2 the instruction bar (always on screen, C-80),
+     row 3 four health cells and Details (C-79) -->
+<header class="top">
+  <div class="brand"><i></i>SecondLook</div>
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button class="tab" role="tab" id="tab-live" data-view="live" aria-selected="true">Live</button>
+    <button class="tab" role="tab" id="tab-history" data-view="history" aria-selected="false">History</button>
+    <button class="tab" role="tab" id="tab-analytics" data-view="analytics" aria-selected="false">Analytics</button>
+  </nav>
+  <button class="btn camsbtn hidden" id="cams-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="cams-pop"><span class="long">Cameras</span><span class="short">Cam</span> <span class="num" id="cams-n"></span></button>
+  <div class="conn" id="conn" role="status" aria-live="polite"><span class="dot" id="conn-dot"></span><span id="conn-text">Connecting</span></div>
+  <label class="toggle soundsw" title="Chime and spoken alerts on this screen"><input type="checkbox" id="sound"> <span id="sound-label">Sound</span></label>
+  <button class="btn" id="inspector-btn" type="button" aria-expanded="false" aria-controls="health">Inspector</button>
+  <button class="btn danger hidden" id="head-stop-btn" type="button" title="Stop the live GPU service">Stop</button>
+  <button class="btn setbtn" id="set-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="set-pop">Settings</button>
+</header>
+
+<section class="ibarrow" id="panel-instr" aria-label="Instruction">
+  <form class="ibar" id="ibar" autocomplete="off">
+    <input type="text" id="itext" placeholder="Type a rule or ask a question — e.g. Tell me when someone drinks" aria-label="Instruction">
+    <button class="btn" type="button" id="icancel" hidden>Cancel</button>
+    <button class="btn" type="button" id="mic" aria-label="Hold to speak an instruction" title="Hold to speak" disabled>Hold to talk</button>
+    <button class="btn primary" type="submit">Send</button>
+  </form>
+  <div class="heard hidden" id="heard" role="status" aria-live="polite"><span id="heard-text"></span>
+    <button class="btn sm primary" type="button" id="heard-go">Send now</button><button class="btn sm" type="button" id="heard-no">Cancel</button></div>
+  <div class="ibar2">
+    <button class="btn sm" type="button" id="recipe-btn" aria-expanded="false" aria-controls="recipes">Start from a recipe</button>
+    <div class="chips" id="chips" aria-label="Examples"></div>
+    <div class="muted vstat" id="vstat" role="status" aria-live="polite"></div>
+    <div class="undo hidden" id="undo" role="status"><span id="undo-text"></span><button class="btn sm" type="button" id="undo-btn">Undo</button></div>
+    <div class="recent" id="recent"></div>
+  </div>
+  <div class="recipes hidden" id="recipes" role="group" aria-label="Recipes"></div>
+</section>
+
+<div class="campop hidden" id="cams-pop" role="dialog" aria-label="Cameras">
+  <div class="camlist" id="cams-list"></div>
+  <div class="camself"><button class="btn primary" id="cams-self" type="button">Use this computer's camera</button>
+    <span class="muted">The camera runs inside this page; the browser asks to allow it once.</span></div>
+  <div class="muted camnote" id="cams-note" role="status" aria-live="polite"></div>
+  <div class="qrbox hidden" id="cams-qr-box">
+    <canvas id="cams-qr" width="1" height="1" role="img" aria-label="QR code to add a phone camera"></canvas>
+    <div class="qrtext"><b>Add a phone</b><br><span class="muted" id="cams-qr-text">Scan with the phone's camera. It opens the SecondLook app, which opens the camera page.</span><br><span class="muted num" id="cams-link"></span></div>
+  </div>
+</div>
+
+<div class="campop setpop hidden" id="set-pop" role="dialog" aria-label="Settings">
+  <h3>Appearance</h3>
+  <div class="setrow"><select id="dash-theme" aria-label="Theme" title="Theme"><option value="auto">Theme: Match system</option><option value="dark">Theme: Dark</option><option value="light">Theme: Light</option></select></div>
+  <h3>Voice</h3>
+  <div class="setrow"><select id="voice" aria-label="Voice" title="Voice"></select></div>
+  <p class="muted setnote">Sound plays on one screen: this one while it is open and in view, otherwise the phone.</p>
+  <div class="hidden" id="notify-set">
+  <h3>Notifications</h3>
+  <p class="muted setnote" id="notify-note">Alerts go to the channels set up on the server (Secret lv-notify).</p>
+  <div id="notify-channels" role="group" aria-label="Notification channels"></div>
+  <div class="setrow"><label for="notify-after">Escalate after</label>
+    <input type="number" id="notify-after" min="15" max="3600" step="5" value="90" aria-label="Escalate after seconds"><span class="muted">s without an acknowledgement</span></div>
+  <div class="setrow"><label class="toggle"><input type="checkbox" id="notify-image"> Include a picture (off: messages carry text only)</label></div>
+  <div class="setrow"><label class="toggle"><input type="checkbox" id="notify-health"> Camera and service problems</label></div>
+  <div class="setrow">
+    <button class="btn sm" type="button" id="notify-save">Save</button>
+    <button class="btn sm" type="button" id="notify-test">Send test</button>
+  </div>
+  <p class="muted setnote" id="notify-msg" role="status" aria-live="polite"></p>
+  </div>
+  <h3>Problems</h3>
+  <div class="setrow"><button class="btn sm" type="button" id="report-btn">Report a problem</button></div>
+  <p class="muted setnote" id="report-msg" role="status" aria-live="polite"></p>
+  <div id="face-set">
+  <h3>Remember people for</h3>
+  <div class="setrow">
+    <select id="face-mode" aria-label="Remember people for">
+      <option value="hours">Hours</option><option value="days">Days</option><option value="week">A week</option><option value="always">Always</option>
+    </select>
+    <input type="number" id="face-val" min="1" max="24" step="1" value="1" aria-label="How many">
+    <button class="btn sm" type="button" id="face-save">Save</button>
+  </div>
+  <p class="muted setnote" id="face-note">Face memory is off.</p>
+  <p class="muted setnote">Privacy: a face is kept as a list of numbers (an embedding), never as a picture. It stays on the server, encrypted, and is deleted after the time above. It is used only to tell people apart; a name is added only when one is typed for a person.</p>
+  <div class="setrow">
+    <button class="btn sm" type="button" id="face-export">Download what is stored</button>
+    <button class="btn sm danger" type="button" id="face-forget-all">Forget everyone</button>
+  </div>
+  </div>
+  <div id="privacy-set">
+  <h3>Privacy</h3>
+  <div class="setrow">
+    <button class="btn sm" type="button" id="pv-forget-session">Forget this session's memory</button>
+    <button class="btn sm danger" type="button" id="pv-forget-all">Forget all memory</button>
+  </div>
+  <div class="setrow hidden" id="pv-confirm" role="alertdialog" aria-label="Forget all memory?"><span>Forget all memory? Every session's person history and stored frames are deleted now; this cannot be undone.</span>
+    <button class="btn sm danger" type="button" id="pv-yes">Forget all</button><button class="btn sm" type="button" id="pv-no">Cancel</button></div>
+  <p class="muted setnote">Forgetting memory removes the person history (what people did) and its stored frames. Alerts stay in History until the retention below ends.</p>
+  <div class="hidden" id="pv-names">
+    <h3>Named people</h3>
+    <ul class="pv-names" id="pv-names-list"></ul>
+    <div class="setrow hidden" id="pv-name-confirm" role="alertdialog" aria-label="Forget this person?"><span id="pv-name-q"></span>
+      <button class="btn sm danger" type="button" id="pv-name-yes">Forget</button><button class="btn sm" type="button" id="pv-name-no">Cancel</button></div>
+  </div>
+  <div class="setrow"><label for="pv-keep">Keep alert history for</label>
+    <input type="number" id="pv-keep" min="1" max="90" step="1" value="30" aria-label="Keep alert history for days"><span class="muted">days</span>
+    <button class="btn sm" type="button" id="pv-keep-save">Save</button></div>
+  <p class="muted setnote" id="pv-msg" role="status" aria-live="polite"></p>
+  <details class="pv-leaves">
+    <summary>What leaves this device</summary>
+    <ul class="pv-list">
+      <li>Camera frames go to the SecondLook service, a GPU container on Modal, and are analysed there by models running inside it. No outside AI service sees them.</li>
+      <li>Push-to-talk audio goes to the same service, is turned into text there and dropped; it is never stored.</li>
+      <li>The service keeps alert history (8 frames per alert), the person history and its frames on its own storage, encrypted (AES-GCM) with the server's memory key. Without that key no frames are written to storage and the text records are kept unencrypted.</li>
+      <li>Faces are kept as numbers (embeddings), never as pictures, encrypted; without a face key they last for the session only.</li>
+      <li>The notification channels set up above (ntfy, Telegram, Slack, Discord, a webhook, email or SMS) get: alerts and their escalations (the rule and what it watches for, the person label, the time, the confidence and an acknowledge link), camera and service problems (with the camera name and a short reason), missed routine checks (the action, the person label or "someone", the count and the deadline), the quiet-hours summary (counts per rule) and test messages. A webhook gets the same as JSON fields (title, text, alert id, acknowledge link, rule, person label, time, confidence). A picture goes only when "Include a picture" is on. Names given to people are never sent.</li>
+      <li>When the service stops answering or pauses when idle, the SecondLook app sends a short "service down" or "paused" notice to the same ntfy topic or webhook.</li>
+      <li>The SecondLook app's "ready" notice goes through the browser's push service (Google, Mozilla or Apple) and carries no content.</li>
+      <li>Nothing else is sent to third parties: this page loads no outside scripts, fonts or trackers.</li>
+    </ul>
+  </details>
+  </div>
+  <h3>Stop</h3>
+  <div class="setrow hidden" id="stop-row"><button class="btn sm danger" type="button" id="stop-btn">Stop the live system</button></div>
+  <div class="setrow hidden" id="stop-confirm" role="alertdialog" aria-label="Stop the live system?"><span>Stop the live system? Every page closes.</span>
+    <button class="btn sm danger" type="button" id="stop-yes">Stop</button><button class="btn sm" type="button" id="stop-no">Cancel</button></div>
+  <p class="muted setnote" id="stop-note" role="status" aria-live="polite"></p>
+  <p class="muted setnote">The live system is started and stopped in the SecondLook app. <a id="set-app" class="hidden" href="#">Open the app</a></p>
+</div>
+
+<section class="strip collapsed" id="health" aria-label="System health">
+  <div class="cell"><span class="v"><span class="dot" id="h-cam-dot"></span><span id="h-cam">Camera: -</span></span></div>
+  <div class="cell"><span class="v num" id="h-shown">Picture: -</span></div>
+  <div class="cell"><span class="v num" id="h-ai">AI: -</span></div>
+  <div class="cell"><span class="v"><span class="dot" id="h-gpu-dot"></span><span id="h-gpu">System: -</span></span></div>
+  <button class="btn sm detbtn" id="h-details-btn" type="button" aria-expanded="false" aria-controls="h-details">Details</button>
+</section>
+<section class="details hidden" id="h-details" aria-label="Details">
+  <div><span class="k">Rates (last 3 s)</span><span class="num" id="h-rates" title="camera: frames the server receives a second; shown: frames this page painted a second; tracker: person boxes a second; masks: SAM outlines a second; AI checks: model calls a second">-</span></div>
+  <div><span class="k">Frames in</span><span class="num" id="h-fps">-</span></div>
+  <div><span class="k">Round trip</span><span class="num" id="h-rtt">-</span></div>
+  <div><span class="k">Window</span><span class="num" id="h-win">-</span></div>
+  <div><span class="k">Alert delay (last 30, this session)</span><span class="num" id="h-lat">-</span></div>
+  <div><span class="k">Speech-to-text</span><span class="num" id="h-stt">-</span></div>
+  <div><span class="k">Who (person names)</span><span><span class="dot" id="h-lab-dot"></span> <span id="h-lab">-</span></span></div>
+  <div><span class="k">Alerts</span><span class="num" id="h-alerts">-</span></div>
+</section>
+
+<main>
+  <!-- Live -->
+  <section class="view" id="view-live">
+    <div class="live-grid">
+      <div class="col scroll">
+        <div class="howbar hidden" id="howbar">
+          <label class="toggle"><input type="checkbox" id="how"> Show how it works</label>
+          <span class="muted howhint" id="how-hint">Masks, tracks and every decision, live</span>
+        </div>
+        <div class="stage-wrap">
+          <div class="stage" id="stage" aria-label="Live camera view. Click or drag on a person to give them a name.">
+            <img id="frame" alt="Latest camera frame" draggable="false">
+            <canvas id="video" aria-hidden="true"></canvas>      <!-- T232: the pushed live picture (/ws/video), over the polled image -->
+            <canvas id="boxes"></canvas>
+            <div class="empty" id="noframe"><span id="noframe-text">Ready to start — choose a camera below</span>
+              <span class="nfacts hidden" id="noframe-acts"><button class="btn primary" type="button" id="nf-self">Use this computer's camera</button><button class="btn" type="button" id="nf-phone">Add a phone</button></span></div>
+            <div class="stopped-note hidden" id="stopped-note" role="alert"><span id="stopped-text"></span>
+              <span class="nfacts"><button class="btn primary" type="button" id="stopped-btn"></button><a class="btn hidden" id="stopped-app" href="#">Open the app</a></span></div>
+            <div class="band hidden" id="band"></div>
+          </div>
+          <button class="btn fsbtn hidden" id="fs" type="button">Full screen</button>
+        </div>
+        <div class="selfcam hidden" id="selfcam" aria-label="This computer's camera">
+          <video id="selfcam-video" playsinline muted autoplay disablepictureinpicture></video>
+          <span id="selfcam-text">This computer's camera</span>
+          <button class="btn sm" type="button" id="selfcam-stop">Stop this camera</button>
+        </div>
+        <div class="muted stagehint" id="stage-hint">Tip: click any person in the video to track them (P1), then say "Watch P1 for drinking".</div>
+        <div class="zonebar">
+          <button class="btn sm" type="button" id="zones-btn" aria-expanded="false" aria-controls="zone-panel">Zones</button>
+          <span class="muted" id="zones-sum"></span>
+        </div>
+        <div class="panel zonepanel hidden" id="zone-panel" aria-label="Zones and privacy masks">
+          <p class="muted zonehelp" id="zone-help">Click on the picture to add corners; double-click or Done to close the shape. A zone can be used in rules ("tell me when someone enters the door zone"); a privacy mask is blacked out before anything is analysed or stored.</p>
+          <div class="setrow">
+            <input type="text" id="zone-name" maxlength="32" autocomplete="off" placeholder="Name, e.g. door" aria-label="Zone name">
+            <select id="zone-kind" aria-label="Kind"><option value="zone">Zone</option><option value="ignore">Privacy mask</option></select>
+            <button class="btn sm" type="button" id="zone-done">Done</button>
+            <button class="btn sm" type="button" id="zone-undo">Undo corner</button>
+          </div>
+          <ul class="zone-list" id="zone-list"></ul>
+          <div class="setrow">
+            <button class="btn sm primary" type="button" id="zone-save">Save</button>
+            <button class="btn sm" type="button" id="zone-close">Close</button>
+            <span class="muted" id="zone-msg" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+        <div class="people" id="people"></div>
+        <p class="muted namenote hidden" id="name-note">Names are stored with the encrypted face data and can be forgotten at any time (Settings, Privacy).</p>
+        <div class="suggest hidden" id="suggest">
+          <span class="t" id="suggest-text"></span>
+          <button class="btn primary" id="sug-yes">Yes</button>
+          <button class="btn" id="sug-no">No</button>
+        </div>
+        <div class="panel" id="panel-rules">
+          <h2>Watching now <span class="muted num" id="rules-n"></span><button class="btn sm sp hidden" type="button" id="clear-rules">Stop watching everything</button></h2>
+          <div class="watching" id="watching" role="status" aria-live="polite"></div>
+          <div class="rules-wrap">
+            <table>
+              <thead><tr><th>Rule</th><th>Question</th><th>Who</th><th>Status</th><th class="r">Sure</th><th></th></tr></thead>
+              <tbody id="rules"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="panel feed assistant-panel" id="panel-assistant">
+          <h2>Assistant &amp; Activity <span class="muted num" id="chat-n"></span></h2>
+          <div class="side-rules hidden" id="side-rules" aria-label="Active rules"></div>
+          <div class="chat-feed" id="chat-feed" aria-live="polite">
+            <div class="chat-empty muted" id="chat-empty">Ask a question or set a watch rule above — answers and alerts appear here in order.</div>
+          </div>
+        </div>
+        <div class="panel hidden" id="panel-how">
+          <h2>How it works <span class="muted num" id="how-n"></span></h2>
+          <div class="pad howbody" id="how-body" aria-live="off"></div>
+        </div>
+        <div class="panel feed" id="panel-alerts">
+          <h2>Alerts <span class="muted num" id="alerts-n"></span><button class="btn sm hidden" type="button" id="alerts-ack-all" title="Acknowledge every alert (shortcut: a for the newest)">OK all</button><button class="btn sm sp" type="button" id="alerts-export" title="Download this session's alerts as a CSV file">Export CSV</button></h2>
+          <div class="soundnote hidden" id="sound-note" role="status"></div>
+          <div class="alerts" id="alerts"></div>
+          <details class="suppressed hidden" id="alerts-suppressed"><summary>Suppressed (<span class="num" id="suppressed-n">0</span>)</summary><div class="suplist" id="suppressed-list"></div></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Analytics -->
+  <section class="view hidden" id="view-analytics">
+    <div class="scrollview">
+      <div class="toolbar">
+        <div class="seg" id="range" role="group" aria-label="Period">
+          <button data-days="1" aria-pressed="false">24 h</button>
+          <button data-days="7" aria-pressed="true">7 days</button>
+          <button data-days="30" aria-pressed="false">30 days</button>
+        </div>
+        <span class="muted" id="an-status"></span>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <div class="charts">
+        <div class="panel"><h2>Alerts per rule</h2><div class="pad" id="ch-rule"></div></div>
+        <div class="panel"><h2>Alerts per person</h2><div class="pad" id="ch-person"></div></div>
+        <div class="panel wide"><h2>Alerts over time (per hour)</h2><div class="pad" id="ch-time"></div></div>
+      </div>
+      <div class="panel">
+        <h2>Sessions</h2>
+        <div class="rules-wrap">
+          <table>
+            <thead><tr><th>Session</th><th>Started</th><th>Duration</th><th>Device</th><th class="r">Alerts</th></tr></thead>
+            <tbody id="an-sessions"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- History -->
+  <section class="view hidden" id="view-history">
+    <div class="panel" id="digest-panel">
+      <h2>Digest</h2>
+      <div class="mem-bar" role="group" aria-label="Digest range">
+        <button class="btn sm" type="button" id="dg-today" data-range="today">Today</button>
+        <button class="btn sm" type="button" id="dg-24h" data-range="24h">Last 24 h</button>
+        <label>Since <input type="datetime-local" id="dg-since" aria-label="Since"></label>
+        <button class="btn sm" type="button" id="dg-since-go" data-range="since">Show</button>
+        <label class="toggle"><input type="checkbox" id="dg-summary"> In sentences</label>
+        <span class="muted" id="dg-note" role="status" aria-live="polite"></span>
+      </div>
+      <p class="digest-summary hidden" id="dg-text"></p>
+      <ul class="digest-list" id="dg-list"><li class="nothing">No digest yet</li></ul>
+    </div>
+    <div class="panel" id="tl-panel">
+      <h2>Last 24 hours <span class="muted num" id="tl-n"></span></h2>
+      <div class="tl-box" id="tl-box"><div class="nothing">No alerts in the last 24 hours</div></div>
+    </div>
+    <div class="panel" id="rt-panel">
+      <h2>Routine checks</h2>
+      <form class="mem-ask" id="rt-form">
+        <input id="rt-text" type="text" maxlength="200" autocomplete="off" aria-label="Routine" placeholder='e.g. "Remind me if P1 has not taken medicine by 9 PM"'>
+        <button class="btn sm" type="submit">Add</button>
+      </form>
+      <ul class="rt-list" id="rt-list"><li class="nothing">No routine checks</li></ul>
+    </div>
+    <div class="panel" id="mem-panel">
+      <h2>Person history</h2>
+      <div class="mem-bar">
+        <label>Person <select id="m-person"><option value="">Everyone</option></select></label>
+        <label>Time range
+          <select id="m-range">
+            <option value="600">Last 10 minutes</option><option value="3600">Last hour</option>
+            <option value="86400">Last 24 hours</option><option value="604800" selected>Last 7 days</option><option value="0">All</option>
+          </select></label>
+        <label>Action <input id="m-verb" type="text" placeholder="e.g. open" maxlength="40" autocomplete="off"></label>
+        <button class="btn sm" id="m-go" type="button">Show</button>
+        <span class="muted" id="m-count"></span>
+      </div>
+      <form class="mem-ask" id="m-ask">
+        <input id="m-q" type="text" maxlength="400" autocomplete="off" aria-label="Question" placeholder='Ask about what happened — e.g. "What did P2 do in the last 10 minutes?"'>
+        <button class="btn primary sm" type="submit">Ask</button>
+      </form>
+      <div class="chips mem-chips" id="m-chips" aria-label="Memory question examples">
+        <button type="button" data-q="What happened in the last 10 minutes?">What happened in the last 10 minutes?</button>
+        <button type="button" data-q="When was someone holding a cup?">When was someone holding a cup?</button>
+        <button type="button" data-q="Who was in the room?">Who was in the room?</button>
+      </div>
+      <div class="mem-answer" id="m-answer" aria-live="polite"></div>
+      <div class="mem-proof hidden" id="m-proof" aria-label="Visual proof"></div>
+      <div class="mem-timeline" id="m-timeline"><div class="nothing">Nothing recorded yet</div></div>
+    </div>
+    <div class="hist-grid">
+      <div class="col">
+        <div class="panel">
+          <h2>Sessions</h2>
+          <table><tbody id="h-sessions"></tbody></table>
+        </div>
+      </div>
+      <div class="col">
+        <div class="panel" id="h-detail"><div class="nothing">Select a session</div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<button class="soundtap hidden" id="sound-tap" type="button">Tap to enable sound</button>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Alert detail">
+  <header><h3 id="d-title"></h3><button class="btn sm" id="d-close" aria-label="Close">Close</button></header>
+  <div class="dbody" id="d-body"></div>
+</aside>
+<canvas id="selfcam-canvas" hidden></canvas>
+
+<script>
+  (function () {
+    var q = "";      // T225: no key in any URL
+    function load(src, next) {
+      var s = document.createElement("script");
+      s.src = src + q;
+      s.onload = s.onerror = next;      // the voice module (T187) first; the dashboard runs without it when it is missing
+      document.body.appendChild(s);
+    }
+    // T208: the server voice; missing = the old browser voice. T228: overlay.js ("Show how it works"); missing = the switch stays hidden.
+    // T244 (C-85): capture.js, the camera capture both pages use ("Use this computer's camera" runs it inside this page)
+    load("/speech.js", function () { load("/static/voice_out.js", function () { load("/static/overlay.js", function () { load("/static/capture.js", function () { load("/dash.js", function () {}); }); }); }); });
+  })();
+</script>
+</body>
+</html>

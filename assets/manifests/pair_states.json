@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "note": "T60. F = the state that holds after the forward action, B = the state after the backward action. One entry per pairs.json direction_pairs item (matched by forward id and backward id). Fixed before the run; not tuned afterwards.",
+  "states": [
+    {"forward": "c008", "backward": "c006", "F": "the door is open", "B": "the door is closed"},
+    {"forward": "c048", "backward": "c046", "F": "the laptop is open", "B": "the laptop is closed"},
+    {"forward": "c027", "backward": "c025", "F": "the book is open", "B": "the book is closed"},
+    {"forward": "c113", "backward": "c112", "F": "the closet or cabinet door is open", "B": "the closet or cabinet door is closed"},
+    {"forward": "c090", "backward": "c089", "F": "the window is open", "B": "the window is closed"},
+    {"forward": "c143", "backward": "c142", "F": "the refrigerator door is open", "B": "the refrigerator door is closed"},
+    {"forward": "c041", "backward": "c039", "F": "the box is open", "B": "the box is closed"},
+    {"forward": "c018", "backward": "c017", "F": "the person is holding the phone or camera in their hand", "B": "the phone or camera is resting on a surface, not in anyone's hand"},
+    {"forward": "c110", "backward": "c109", "F": "the person is holding the cup, glass or bottle in their hand", "B": "the cup, glass or bottle is resting on a surface, not in anyone's hand"},
+    {"forward": "c117", "backward": "c116", "F": "the person is holding the paper or notebook in their hand", "B": "the paper or notebook is resting on a surface, not in anyone's hand"},
+    {"forward": "c030", "backward": "c028", "F": "the person is holding the book in their hand", "B": "the book is resting on a surface, not in anyone's hand"},
+    {"forward": "c023", "backward": "c022", "F": "the person is holding the bag in their hand", "B": "the bag is resting on a surface, not in anyone's hand"},
+    {"forward": "c050", "backward": "c049", "F": "the person is holding the laptop in their hand", "B": "the laptop is resting on a surface, not in anyone's hand"},
+    {"forward": "c063", "backward": "c062", "F": "the person is holding the food in their hand", "B": "the food is resting on a surface, not in anyone's hand"},
+    {"forward": "c154", "backward": "c151", "F": "the person is standing", "B": "the person is sitting"}
+  ]
+}

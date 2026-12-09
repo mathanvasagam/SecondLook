@@ -1,0 +1,59 @@
+name: Release Desktop Launcher
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to upload SecondLook.exe to
+        required: true
+        default: v1.0.0
+      control_url:
+        description: Optional HTTPS URL of your lv-control app (leave empty for generic first-launch URL prompt)
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate optional build-time control URL
+        shell: pwsh
+        env:
+          CONTROL_URL: ${{ inputs.control_url }}
+        run: |
+          if (-not [string]::IsNullOrWhiteSpace($env:CONTROL_URL)) {
+            if (-not $env:CONTROL_URL.StartsWith("https://")) {
+              Write-Error "control_url must start with https://"
+              exit 1
+            }
+            $escaped = $env:CONTROL_URL.Replace('\', '\\').Replace('"', '\"')
+            @"
+          namespace SecondLookLauncher
+          {
+              static partial class Config
+              {
+                  static Config() { BuiltControlUrl = "$escaped"; }
+              }
+          }
+          "@ | Set-Content -Encoding UTF8 desktop\win\ControlUrl.g.cs
+          }
+
+      - name: Compile Windows launcher
+        shell: pwsh
+        run: |
+          $sources = @("desktop\win\secondlook.cs")
+          if (Test-Path "desktop\win\ControlUrl.g.cs") {
+            $sources += "desktop\win\ControlUrl.g.cs"
+          }
+          & "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /optimize+ /target:winexe /r:System.Windows.Forms.dll /r:System.Drawing.dll /out:SecondLook.exe @sources
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Upload SecondLook.exe to release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "${{ inputs.tag }}" SecondLook.exe --clobber

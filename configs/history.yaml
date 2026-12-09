@@ -1,0 +1,4 @@
+# T243 (C-25): the history store of the live system (src/secondlook/watch/history.py is the only reader). Unknown keys are errors.
+keep_days: 30      # alert clips, person-check rows and stats rows of sessions that started longer ago are deleted at start-up
+max_inter_alert_gap_s: null   # T300: seconds between two sightings of a rule that keep them in one event; null = the loop event gap (loop.EVENT_GAP_S, 6 s live)
+max_event_s: 120              # T300: an event longer than this starts a new one (split "outer")

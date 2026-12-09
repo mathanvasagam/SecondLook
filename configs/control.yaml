@@ -1,0 +1,32 @@
+# T225: the control service (src/secondlook/control/config.py is the only reader). Unknown keys are errors.
+login:
+  max_tries: 5          # failed logins per window per client address
+  window_s: 60
+  lock_s: 900           # the lock after max_tries
+session:
+  ttl_days: 30
+  max_sessions: 20      # the oldest is dropped beyond this
+handoff:
+  ttl_s: 60
+pair:                   # T241 (C-63): "Add a device": a single-use code, under the login lock-out
+  ttl_s: 120
+  length: 8
+jobs:
+  min_left_usd: 3.0     # Setup and Start are refused when less is left
+  default_minutes: 60
+  max_minutes: 240
+  ready_poll_s: 5.0
+  ready_timeout_s: 480.0   # T241 (C-58): 2.2 x the measured 214 s start; a failed start costs minutes, not 30
+  audit_keep: 100
+  spend_cache_s: 60.0
+  beat_s: 5.0             # T241 (C-54, C-55): the job's heartbeat period
+  beat_stale_s: 120.0     # a job whose heartbeat is older is taken for dead (the reaper and the status may then act)
+  extend_minutes: 30      # T241 (C-62): "Add 30 minutes"
+  spend_check_s: 120.0    # T328: re-check live spend estimate in the Start ready loop every 2 min
+  default_gpu: L40S       # T328: fallback GPU when LV_LIVE_GPU is unset or unknown (= modal_live.DEFAULT_GPU)
+  gpu_margin_usd_h: 0.15  # T328: CPU/memory margin added to the GPU hourly rate (modal.com/pricing)
+  gpu_rates_usd_h:        # T328: Modal per-second GPU price x 3600 (source: modal.com/pricing)
+    A10: 1.1016           # $0.000306/s
+    L40S: 1.9512          # $0.000542/s
+    A100-40GB: 2.0988     # $0.000583/s
+    RTX-PRO-6000: 3.0312  # $0.000842/s

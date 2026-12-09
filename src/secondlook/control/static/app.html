@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d10">
+<meta name="color-scheme" content="dark light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SecondLook">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<title>SecondLook</title>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="shell" class="shell hidden">
+  <nav class="nav" id="nav" aria-label="Main">
+    <div class="brand"><i aria-hidden="true"></i><span>SecondLook</span></div>
+    <a class="navitem" href="#/home" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
+    <a class="navitem" href="#/settings" data-nav="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg><span>Settings</span></a>
+  </nav>
+  <main id="main" class="main" tabindex="-1">
+    <div id="banner" class="banner hidden" role="status" aria-live="polite"></div>
+    <div id="endsoon" class="infobar hidden" role="status" aria-live="polite"></div>
+    <div id="installbar" class="infobar hidden"></div>
+    <div id="error" class="errorcard hidden" role="alert"></div>
+
+    <section id="view-home" class="view" aria-labelledby="home-title" hidden>
+      <h1 id="home-title" class="vh">Home</h1>
+      <div class="card state hidden" id="getstarted">
+        <h2>Get started</h2>
+        <ol class="gs" id="gs-list"></ol>
+      </div>
+      <div class="card state" id="state-card" data-state="stopped">
+        <div class="state-top"><span class="badge" id="state-dot" aria-hidden="true"></span><span class="state-label" id="state-label" role="status" aria-live="polite">Off</span></div>
+        <p class="state-sub" id="state-sub"></p>
+        <div class="meter hidden" id="warm-meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Start progress"><i id="warm-bar"></i></div>
+        <p class="stepline hidden" id="state-step"></p>
+        <p class="hint hidden" id="state-hint"></p>
+        <div class="preview hidden" id="preview-box">
+          <div class="actions"><button class="btn sm" id="preview-btn" type="button">Show camera preview</button>
+            <button class="btn sm hidden" id="preview-flip" type="button">Switch camera</button></div>
+          <video class="preview-video hidden" id="preview-video" muted playsinline autoplay aria-label="Camera preview"></video>
+          <p class="hint hidden" id="preview-note">Preview only - analysis starts when the service is ready</p>
+        </div>
+        <div class="facts" id="facts">
+          <div><span class="k">Time left</span><span class="v num" id="f-left">-</span></div>
+          <div><span class="k">Spent</span><span class="v num" id="f-used">-</span></div>
+          <div><span class="k">Budget left</span><span class="v num" id="f-credit">-</span></div>
+        </div>
+        <p class="hint hidden" id="budget-line"></p>
+        <label class="field inline hidden" id="minutes-row"><span>Run for</span>
+          <select id="minutes" aria-label="Run for">
+            <option value="30">30 minutes</option><option value="60" selected>1 hour</option><option value="120">2 hours</option><option value="240">4 hours</option>
+          </select></label>
+        <div class="actions" id="actions"></div>
+        <p class="confirm hidden" id="stop-confirm"><span>Stop the live system?</span> <button class="btn danger sm" id="stop-yes" type="button">Stop</button> <button class="btn sm" id="stop-no" type="button">Cancel</button></p>
+      </div>
+      <div class="card hidden" id="pair-card">
+        <h2>Add a device</h2>
+        <p class="muted" id="pair-text">Sign in another phone or computer without typing the key.</p>
+        <div class="pair hidden" id="pair-box">
+          <canvas id="pair-qr" class="qr" width="200" height="200" aria-label="Pairing code as a QR code"></canvas>
+          <p class="code num" id="pair-code-text"></p>
+          <p class="hint" id="pair-left"></p>
+        </div>
+        <button class="btn" id="pair-btn" type="button">Show code</button>
+      </div>
+      <div class="card hidden" id="setup-card">
+        <h2>Setup</h2>
+        <p class="muted" id="setup-text">Not set up yet.</p>
+        <button class="btn" id="show-progress" type="button">Show log</button>
+      </div>
+    </section>
+
+    <section id="view-progress" class="view" aria-labelledby="progress-title" hidden>
+      <div class="viewhead"><button class="btn ghost" id="progress-back" type="button">&larr; Back</button><h1 id="progress-title">Progress</h1></div>
+      <div class="card">
+        <h2 id="progress-head">Setup</h2>
+        <ol class="steps" id="steps"></ol>
+        <div class="tests hidden" id="p-tests"><span class="pill ok" id="p-pass"></span><span class="pill bad hidden" id="p-fail"></span></div>
+        <div class="failed hidden" id="p-failed"></div>
+      </div>
+      <div class="card">
+        <h2>Log</h2>
+        <pre class="log" id="log" tabindex="0" aria-label="Progress log" aria-live="off"></pre>
+      </div>
+    </section>
+
+    <section id="view-settings" class="view" aria-labelledby="settings-title" hidden>
+      <h1 id="settings-title" class="vh">Settings</h1>
+      <form class="card" id="account-form" autocomplete="off">
+        <h2>Modal account</h2>
+        <p class="muted" id="s-account"></p>
+        <label class="field"><span>Token ID</span><input id="token-id" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ak-..."></label>
+        <label class="field"><span>Token secret</span><input id="token-secret" type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false" placeholder="as-..."></label>
+        <label class="field"><span>Environment (optional)</span><input id="token-env" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" placeholder="default"></label>
+        <p class="hint">The secret is sent once, stored encrypted, and never shown again. Leave the environment empty for the account's default one.</p>
+        <button class="btn primary" type="submit" id="account-save">Check and save</button>
+      </form>
+      <form class="card" id="hf-form" autocomplete="off">
+        <h2>Hugging Face token</h2>
+        <p class="muted" id="s-hf">A token with write access to your private dataset.</p>
+        <label class="field"><span>Token</span><input id="hf-token" type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false" placeholder="hf_..."></label>
+        <button class="btn primary" type="submit" id="hf-save">Check and save</button>
+      </form>
+      <form class="card" id="budget-form" autocomplete="off">
+        <h2>Budget</h2>
+        <p class="muted" id="s-budget">Setup and Start need a budget: the dollars they may spend on your Modal account.</p>
+        <label class="field"><span>Budget in dollars</span><input id="budget-usd" type="number" min="1" max="100000" step="any" inputmode="decimal" placeholder="50"></label>
+        <label class="field"><span>Counted from (empty: today)</span><input id="budget-since" type="date"></label>
+        <p class="hint">Setup, Start and Add 30 minutes are refused when the budget is used up.</p>
+        <button class="btn primary" type="submit" id="budget-save">Save budget</button>
+      </form>
+      <form class="card" id="idle-form" autocomplete="off">
+        <h2>Idle sleep</h2>
+        <p class="muted" id="s-idle">Off. The live system runs for the minutes chosen at Start.</p>
+        <label class="field"><span>Sleep after no activity for</span>
+          <select id="idle-min"><option value="0">Off</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">1 hour</option><option value="120">2 hours</option><option value="240">4 hours</option></select></label>
+        <p class="hint" id="idle-caveat">Stops the GPU when no person or motion has been seen for this long. Waking takes about 2-3 minutes, so events while it wakes are missed. Use it for rooms that are usually empty, not for fall or safety watching.</p>
+        <button class="btn primary" type="submit" id="idle-save">Save idle sleep</button>
+      </form>
+      <div class="card">
+        <h2>This device</h2>
+        <div class="row">
+          <label class="field inline"><span>Theme</span>
+            <select id="theme" aria-label="Theme"><option value="auto">Match system</option><option value="dark">Dark</option><option value="light">Light</option></select></label>
+        </div>
+        <div class="row">
+          <button class="btn" id="notif-btn" type="button">Turn on notifications</button>
+          <button class="btn hidden" id="install-btn" type="button">Install app</button>
+        </div>
+        <p class="hint" id="notif-text"></p>
+      </div>
+      <div class="card">
+        <h2>Security</h2>
+        <div class="row">
+          <button class="btn" id="logout" type="button">Sign out</button>
+          <button class="btn danger" id="logout-all" type="button">Sign out all devices</button>
+        </div>
+        <p class="hint hidden" id="confirm-all">This ends every session, including this one. <button class="btn danger sm" id="confirm-all-yes" type="button">Sign out everywhere</button> <button class="btn sm" id="confirm-all-no" type="button">Cancel</button></p>
+      </div>
+      <div class="card">
+        <h2>Problems</h2>
+        <p class="muted">Sends this device's log (no keys, no pictures, no sound) so the problem can be found.</p>
+        <button class="btn" id="report-btn" type="button">Report a problem</button>
+        <p class="hint" id="report-msg" role="status" aria-live="polite"></p>
+      </div>
+      <div class="card">
+        <h2>Audit log</h2>
+        <button class="btn" id="audit-btn" type="button">Show last 100 actions</button>
+        <ul class="audit" id="audit"></ul>
+      </div>
+    </section>
+  </main>
+</div>
+
+<section id="view-signin" class="signin" aria-labelledby="signin-title" hidden>
+  <div class="card signcard">
+    <div class="brand big"><i aria-hidden="true"></i><span>SecondLook</span></div>
+    <form id="signin-form" autocomplete="off">
+      <h1 id="signin-title">Sign in</h1>
+      <p class="muted">Enter your access key once to connect this device and manage your live camera system.</p>
+      <label class="field"><span>Access key</span><input id="key" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" required></label>
+      <p class="fielderror hidden" id="signin-error" role="alert"></p>
+      <button class="btn primary big" type="submit" id="signin-btn">Sign in</button>
+    </form>
+    <button class="btn ghost" id="pair-link" type="button">Another device is already signed in? Scan its code instead.</button>
+    <form class="hidden" id="claim-form" autocomplete="off">
+      <p class="muted">On the signed-in device open Home, Add a device, Show code, or open Cameras &rarr; Add a phone on the dashboard. Scan that QR code here, or type the code below.</p>
+      <button class="btn" id="scan-qr-btn" type="button">Scan QR code</button>
+      <div class="qr-scan hidden" id="qr-scan-box">
+        <video id="qr-video" autoplay playsinline muted></video>
+        <button class="btn sm" id="qr-stop-btn" type="button">Stop camera</button>
+      </div>
+      <label class="field"><span>Code</span><input id="claim-code" type="text" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="16"></label>
+      <p class="fielderror hidden" id="claim-error" role="alert"></p>
+      <button class="btn primary" type="submit" id="claim-btn">Join</button>
+    </form>
+  </div>
+</section>
+
+<div id="loading" class="loading" role="status" aria-live="polite">Loading&hellip;</div>
+<script src="lvlog.js" data-endpoint="/api/c/clientlog" data-page="app" data-ver="t251"></script>
+<script src="qr.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

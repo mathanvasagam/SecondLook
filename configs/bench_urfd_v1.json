@@ -1,0 +1,815 @@
+{
+ "name": "bench_urfd_v1",
+ "source": {
+  "dataset": "UR Fall Detection Dataset (URFD), Kepski and Kwolek, University of Rzeszow",
+  "page": "https://fenix.ur.edu.pl/mkepski/ds/uf.html",
+  "volume": "lv-bench",
+  "videos": "/falls/urfd/<video>.mp4",
+  "labels": "clip-level Fall / ADL as URFD provides them: a Fall clip's interval is [0.0, length_s], an ADL clip has none; this matches the standard URFD evaluation in the literature"
+ },
+ "draw": {
+  "positives": "all 30 Fall clips",
+  "negatives": "all 40 ADL clips",
+  "order": "pos, neg alternating, the remaining negatives at the end",
+  "filter": "files named fall-NN-camK.mp4 or adl-NN-camK.mp4 on the URFD page, deduplicated by name"
+ },
+ "scoring": {
+  "before_s": 1.0,
+  "after_s": 2.0
+ },
+ "rules": [
+  {
+   "id": "fall",
+   "classes": [
+    "Falling"
+   ],
+   "class_names": [
+    "Falling (clip-level)"
+   ],
+   "sentence": "falls",
+   "near": []
+  }
+ ],
+ "pairs": [
+  {
+   "video": "fall-01-cam0",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 5.333,
+   "scene": "urfd",
+   "path": "falls/urfd/fall-01-cam0.mp4",
+   "intervals": [
+    [
+     0.0,
+     5.333
+    ]
+   ]
+  },
+  {
+   "video": "adl-01-cam0",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 5.0,
+   "scene": "urfd",
+   "path": "falls/urfd/adl-01-cam0.mp4",
+   "intervals": []
+  },
+  {
+   "video": "fall-02-cam0",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 3.667,
+   "scene": "urfd",
+   "path": "falls/urfd/fall-02-cam0.mp4",
+   "intervals": [
+    [
+     0.0,
+     3.667
+    ]
+   ]
+  },
+  {
+   "video": "adl-02-cam0",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 6.0,
+   "scene": "urfd",
+   "path": "falls/urfd/adl-02-cam0.mp4",
+   "intervals": []
+  },
+  {
+   "video": "fall-03-cam0",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 7.167,
+   "scene": "urfd",
+   "path": "falls/urfd/fall-03-cam0.mp4",
+   "intervals": [
+    [
+     0.0,
+     7.167
+    ]
+   ]
+  },
+  {
+   "video": "adl-03-cam0",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 6.0,
+   "scene": "urfd",
+   "path": "falls/urfd/adl-03-cam0.mp4",
+   "intervals": []
+  },
+  {
+   "video": "fall-04-cam0",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 3.2,
+   "scene": "urfd",
+   "path": "falls/urfd/fall-04-cam0.mp4",
+   "intervals": [
+    [
+     0.0,
+     3.2
+    ]
+   ]
+  },
+  {
+   "video": "adl-04-cam0",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 5.0,
+   "scene": "urfd",
+   "path": "falls/urfd/adl-04-cam0.mp4",
+   "intervals": []
+  },
+  {
+   "video": "fall-05-cam0",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 5.033,
+   "scene": "urfd",
+   "path": "falls/urfd/fall-05-cam0.mp4",
+   "intervals": [
+    [
+     0.0,
+     5.033
+    ]
+   ]
+  },
+  {
+   "video": "adl-05-cam0",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 6.0,
+   "scene": "urfd",
+   "path": "falls/urfd/adl-05-cam0.mp4",
+   "intervals": []
+  },
+  {
+   "video": "fall-06-cam0",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 3.333,
+   "scene": "urfd",
+   "path": "falls/urfd/fall-06-cam0.mp4",
+   "intervals": [
+    [
+     0.0,
+     3.333
+    ]
+   ]
+  },
+  {
+   "video": "adl-06-cam0",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 7.667,
+   "scene": "urfd",
+   "path": "falls/urfd/adl-06-cam0.mp4",
+   "intervals": []
+  },
+  {
+   "video": "fall-07-cam0",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 5.2,
+   "scene": "urfd",
+   "path": "falls/urfd/fall-07-cam0.mp4",
+   "intervals": [
+    [
+     0.0,
+     5.2
+    ]
+   ]
+  },
+  {
+   "video": "adl-07-cam0",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 6.0,
+   "scene": "urfd",
+   "path": "falls/urfd/adl-07-cam0.mp4",
+   "intervals": []
+  },
+  {
+   "video": "fall-08-cam0",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 3.033,
+   "scene": "urfd",
+   "path": "falls/urfd/fall-08-cam0.mp4",
+   "intervals": [
+    [
+     0.0,
+     3.033
+    ]
+   ]
+  },
+  {
+   "video": "adl-08-cam0",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 6.0,
+   "scene": "urfd",
+   "path": "falls/urfd/adl-08-cam0.mp4",
+   "intervals": []
+  },
+  {
+   "video": "fall-09-cam0",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 6.167,
+   "scene": "urfd",
+   "path": "falls/urfd/fall-09-cam0.mp4",
+   "intervals": [
+    [
+     0.0,
+     6.167
+    ]
+   ]
+  },
+  {
+   "video": "adl-09-cam0",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 5.0,
+   "scene": "urfd",
+   "path": "falls/urfd/adl-09-cam0.mp4",
+   "intervals": []
+  },
+  {
+   "video": "fall-10-cam0",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 4.333,
+   "scene": "urfd",
+   "path": "falls/urfd/fall-10-cam0.mp4",
+   "intervals": [
+    [
+     0.0,
+     4.333
+    ]
+   ]
+  },
+  {
+   "video": "adl-10-cam0",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 10.0,
+   "scene": "urfd",
+   "path": "falls/urfd/adl-10-cam0.mp4",
+   "intervals": []
+  },
+  {
+   "video": "fall-11-cam0",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 4.333,
+   "scene": "urfd",
+   "path": "falls/urfd/fall-11-cam0.mp4",
+   "intervals": [
+    [
+     0.0,
+     4.333
+    ]
+   ]
+  },
+  {
+   "video": "adl-11-cam0",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 10.0,
+   "scene": "urfd",
+   "path": "falls/urfd/adl-11-cam0.mp4",
+   "intervals": []
+  },
+  {
+   "video": "fall-12-cam0",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 3.667,
+   "scene": "urfd",
+   "path": "falls/urfd/fall-12-cam0.mp4",
+   "intervals": [
+    [
+     0.0,
+     3.667
+    ]
+   ]
+  },
+  {
+   "video": "adl-12-cam0",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 8.333,
+   "scene": "urfd",
+   "path": "falls/urfd/adl-12-cam0.mp4",
+   "intervals": []
+  },
+  {
+   "video": "fall-13-cam0",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 2.833,
+   "scene": "urfd",
+   "path": "falls/urfd/fall-13-cam0.mp4",
+   "intervals": [
+    [
+     0.0,
+     2.833
+    ]
+   ]
+  },
+  {
+   "video": "adl-13-cam0",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 8.833,
+   "scene": "urfd",
+   "path": "falls/urfd/adl-13-cam0.mp4",
+   "intervals": []
+  },
+  {
+   "video": "fall-14-cam0",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 2.033,
+   "scene": "urfd",
+   "path": "falls/urfd/fall-14-cam0.mp4",
+   "intervals": [
+    [
+     0.0,
+     2.033
+    ]
+   ]
+  },
+  {
+   "video": "adl-14-cam0",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 7.833,
+   "scene": "urfd",
+   "path": "falls/urfd/adl-14-cam0.mp4",
+   "intervals": []
+  },
+  {
+   "video": "fall-15-cam0",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 2.367,
+   "scene": "urfd",
+   "path": "falls/urfd/fall-15-cam0.mp4",
+   "intervals": [
+    [
+     0.0,
+     2.367
+    ]
+   ]
+  },
+  {
+   "video": "adl-15-cam0",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 9.167,
+   "scene": "urfd",
+   "path": "falls/urfd/adl-15-cam0.mp4",
+   "intervals": []
+  },
+  {
+   "video": "fall-16-cam0",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 1.833,
+   "scene": "urfd",
+   "path": "falls/urfd/fall-16-cam0.mp4",
+   "intervals": [
+    [
+     0.0,
+     1.833
+    ]
+   ]
+  },
+  {
+   "video": "adl-16-cam0",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 8.0,
+   "scene": "urfd",
+   "path": "falls/urfd/adl-16-cam0.mp4",
+   "intervals": []
+  },
+  {
+   "video": "fall-17-cam0",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 3.167,
+   "scene": "urfd",
+   "path": "falls/urfd/fall-17-cam0.mp4",
+   "intervals": [
+    [
+     0.0,
+     3.167
+    ]
+   ]
+  },
+  {
+   "video": "adl-17-cam0",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 7.667,
+   "scene": "urfd",
+   "path": "falls/urfd/adl-17-cam0.mp4",
+   "intervals": []
+  },
+  {
+   "video": "fall-18-cam0",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 2.167,
+   "scene": "urfd",
+   "path": "falls/urfd/fall-18-cam0.mp4",
+   "intervals": [
+    [
+     0.0,
+     2.167
+    ]
+   ]
+  },
+  {
+   "video": "adl-18-cam0",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 8.833,
+   "scene": "urfd",
+   "path": "falls/urfd/adl-18-cam0.mp4",
+   "intervals": []
+  },
+  {
+   "video": "fall-19-cam0",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 3.333,
+   "scene": "urfd",
+   "path": "falls/urfd/fall-19-cam0.mp4",
+   "intervals": [
+    [
+     0.0,
+     3.333
+    ]
+   ]
+  },
+  {
+   "video": "adl-19-cam0",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 8.333,
+   "scene": "urfd",
+   "path": "falls/urfd/adl-19-cam0.mp4",
+   "intervals": []
+  },
+  {
+   "video": "fall-20-cam0",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 3.667,
+   "scene": "urfd",
+   "path": "falls/urfd/fall-20-cam0.mp4",
+   "intervals": [
+    [
+     0.0,
+     3.667
+    ]
+   ]
+  },
+  {
+   "video": "adl-20-cam0",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 9.0,
+   "scene": "urfd",
+   "path": "falls/urfd/adl-20-cam0.mp4",
+   "intervals": []
+  },
+  {
+   "video": "fall-21-cam0",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 1.833,
+   "scene": "urfd",
+   "path": "falls/urfd/fall-21-cam0.mp4",
+   "intervals": [
+    [
+     0.0,
+     1.833
+    ]
+   ]
+  },
+  {
+   "video": "adl-21-cam0",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 9.333,
+   "scene": "urfd",
+   "path": "falls/urfd/adl-21-cam0.mp4",
+   "intervals": []
+  },
+  {
+   "video": "fall-22-cam0",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 1.867,
+   "scene": "urfd",
+   "path": "falls/urfd/fall-22-cam0.mp4",
+   "intervals": [
+    [
+     0.0,
+     1.867
+    ]
+   ]
+  },
+  {
+   "video": "adl-22-cam0",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 8.0,
+   "scene": "urfd",
+   "path": "falls/urfd/adl-22-cam0.mp4",
+   "intervals": []
+  },
+  {
+   "video": "fall-23-cam0",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 2.5,
+   "scene": "urfd",
+   "path": "falls/urfd/fall-23-cam0.mp4",
+   "intervals": [
+    [
+     0.0,
+     2.5
+    ]
+   ]
+  },
+  {
+   "video": "adl-23-cam0",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 7.333,
+   "scene": "urfd",
+   "path": "falls/urfd/adl-23-cam0.mp4",
+   "intervals": []
+  },
+  {
+   "video": "fall-24-cam0",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 2.0,
+   "scene": "urfd",
+   "path": "falls/urfd/fall-24-cam0.mp4",
+   "intervals": [
+    [
+     0.0,
+     2.0
+    ]
+   ]
+  },
+  {
+   "video": "adl-24-cam0",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 2.333,
+   "scene": "urfd",
+   "path": "falls/urfd/adl-24-cam0.mp4",
+   "intervals": []
+  },
+  {
+   "video": "fall-25-cam0",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 2.833,
+   "scene": "urfd",
+   "path": "falls/urfd/fall-25-cam0.mp4",
+   "intervals": [
+    [
+     0.0,
+     2.833
+    ]
+   ]
+  },
+  {
+   "video": "adl-25-cam0",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 3.667,
+   "scene": "urfd",
+   "path": "falls/urfd/adl-25-cam0.mp4",
+   "intervals": []
+  },
+  {
+   "video": "fall-26-cam0",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 2.033,
+   "scene": "urfd",
+   "path": "falls/urfd/fall-26-cam0.mp4",
+   "intervals": [
+    [
+     0.0,
+     2.033
+    ]
+   ]
+  },
+  {
+   "video": "adl-26-cam0",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 3.167,
+   "scene": "urfd",
+   "path": "falls/urfd/adl-26-cam0.mp4",
+   "intervals": []
+  },
+  {
+   "video": "fall-27-cam0",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 3.067,
+   "scene": "urfd",
+   "path": "falls/urfd/fall-27-cam0.mp4",
+   "intervals": [
+    [
+     0.0,
+     3.067
+    ]
+   ]
+  },
+  {
+   "video": "adl-27-cam0",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 3.333,
+   "scene": "urfd",
+   "path": "falls/urfd/adl-27-cam0.mp4",
+   "intervals": []
+  },
+  {
+   "video": "fall-28-cam0",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 2.2,
+   "scene": "urfd",
+   "path": "falls/urfd/fall-28-cam0.mp4",
+   "intervals": [
+    [
+     0.0,
+     2.2
+    ]
+   ]
+  },
+  {
+   "video": "adl-28-cam0",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 2.833,
+   "scene": "urfd",
+   "path": "falls/urfd/adl-28-cam0.mp4",
+   "intervals": []
+  },
+  {
+   "video": "fall-29-cam0",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 3.3,
+   "scene": "urfd",
+   "path": "falls/urfd/fall-29-cam0.mp4",
+   "intervals": [
+    [
+     0.0,
+     3.3
+    ]
+   ]
+  },
+  {
+   "video": "adl-29-cam0",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 4.167,
+   "scene": "urfd",
+   "path": "falls/urfd/adl-29-cam0.mp4",
+   "intervals": []
+  },
+  {
+   "video": "fall-30-cam0",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 2.333,
+   "scene": "urfd",
+   "path": "falls/urfd/fall-30-cam0.mp4",
+   "intervals": [
+    [
+     0.0,
+     2.333
+    ]
+   ]
+  },
+  {
+   "video": "adl-30-cam0",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 13.333,
+   "scene": "urfd",
+   "path": "falls/urfd/adl-30-cam0.mp4",
+   "intervals": []
+  },
+  {
+   "video": "adl-31-cam0",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 8.333,
+   "scene": "urfd",
+   "path": "falls/urfd/adl-31-cam0.mp4",
+   "intervals": []
+  },
+  {
+   "video": "adl-32-cam0",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 6.667,
+   "scene": "urfd",
+   "path": "falls/urfd/adl-32-cam0.mp4",
+   "intervals": []
+  },
+  {
+   "video": "adl-33-cam0",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 6.667,
+   "scene": "urfd",
+   "path": "falls/urfd/adl-33-cam0.mp4",
+   "intervals": []
+  },
+  {
+   "video": "adl-34-cam0",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 6.367,
+   "scene": "urfd",
+   "path": "falls/urfd/adl-34-cam0.mp4",
+   "intervals": []
+  },
+  {
+   "video": "adl-35-cam0",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 9.333,
+   "scene": "urfd",
+   "path": "falls/urfd/adl-35-cam0.mp4",
+   "intervals": []
+  },
+  {
+   "video": "adl-36-cam0",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 11.333,
+   "scene": "urfd",
+   "path": "falls/urfd/adl-36-cam0.mp4",
+   "intervals": []
+  },
+  {
+   "video": "adl-37-cam0",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 11.667,
+   "scene": "urfd",
+   "path": "falls/urfd/adl-37-cam0.mp4",
+   "intervals": []
+  },
+  {
+   "video": "adl-38-cam0",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 11.5,
+   "scene": "urfd",
+   "path": "falls/urfd/adl-38-cam0.mp4",
+   "intervals": []
+  },
+  {
+   "video": "adl-39-cam0",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 9.0,
+   "scene": "urfd",
+   "path": "falls/urfd/adl-39-cam0.mp4",
+   "intervals": []
+  },
+  {
+   "video": "adl-40-cam0",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 11.0,
+   "scene": "urfd",
+   "path": "falls/urfd/adl-40-cam0.mp4",
+   "intervals": []
+  }
+ ]
+}

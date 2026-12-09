@@ -1,0 +1,6 @@
+# The laptop development set, on top of requirements-shared.txt (the shared Python 3.12 environment `python-ml`: torch, numpy, fastapi, ...).
+# Versions as installed there (checked 23 Nov 2026 with `python-ml`).
+-r requirements-shared.txt
+modal==1.5.0
+huggingface_hub==2.4.0
+hf-xet==1.8.0

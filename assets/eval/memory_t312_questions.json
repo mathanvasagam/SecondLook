@@ -1,0 +1,375 @@
+{
+ "ticket": "T312",
+ "set": "C",
+ "rule": "T312 set C (fixed before any run): the T308 rule (a before / after anchor's class and every 'when' and object class occur once in the stitched stream) on Charades v1 validation videos that no earlier memory bench used (the T305 set: the T305 draw of the T305 run and M191; set A: the T308 draw of M194 and M195; set B: the T310 list of M196-M198), a stream of 330-360 s, exactly 4 before, 6 after, 5 when and 5 object questions. The first complete draw of `pick_videos` (seed 312, Random(312 + k)) is used. The list is written to assets/eval/memory_t312_questions.json and committed before any run; no question is changed after it is written.",
+ "seed": 312,
+ "draw": 704,
+ "stream_s": 334.4,
+ "excluded_videos": [
+  "02SKC",
+  "1LBUG",
+  "2AIP4",
+  "2PZBY",
+  "3MZZI",
+  "4CAB5",
+  "5WS7U",
+  "65UVU",
+  "6KGZA",
+  "6U47G",
+  "6XB10",
+  "AOK1L",
+  "C6V75",
+  "H0P5D",
+  "J95U1",
+  "JMCBE",
+  "L39A4",
+  "LD6TD",
+  "M4FOP",
+  "MSVWC",
+  "N0ZPI",
+  "NBSPH",
+  "QUXYH",
+  "SU26P",
+  "T56KO",
+  "UR5TU",
+  "VW4UD",
+  "WUTHF",
+  "X06Z6",
+  "Y0MCG",
+  "Y80PJ",
+  "YN3AA",
+  "ZSAQG"
+ ],
+ "kinds": {
+  "before": 4,
+  "after": 6,
+  "when": 5,
+  "object": 5
+ },
+ "videos": [
+  {
+   "video": "LSFJG",
+   "offset_s": 0.0,
+   "length_s": 24.62,
+   "actions": 8
+  },
+  {
+   "video": "9U82D",
+   "offset_s": 24.62,
+   "length_s": 34.58,
+   "actions": 9
+  },
+  {
+   "video": "BL7OF",
+   "offset_s": 59.2,
+   "length_s": 36.0,
+   "actions": 4
+  },
+  {
+   "video": "GYVK9",
+   "offset_s": 95.2,
+   "length_s": 28.83,
+   "actions": 6
+  },
+  {
+   "video": "41T8C",
+   "offset_s": 124.03,
+   "length_s": 21.25,
+   "actions": 11
+  },
+  {
+   "video": "136V6",
+   "offset_s": 145.28,
+   "length_s": 34.04,
+   "actions": 22
+  },
+  {
+   "video": "RPXAC",
+   "offset_s": 179.32,
+   "length_s": 31.08,
+   "actions": 8
+  },
+  {
+   "video": "41F2M",
+   "offset_s": 210.4,
+   "length_s": 31.54,
+   "actions": 6
+  },
+  {
+   "video": "YPRUL",
+   "offset_s": 241.94,
+   "length_s": 30.67,
+   "actions": 10
+  },
+  {
+   "video": "FJYWX",
+   "offset_s": 272.61,
+   "length_s": 37.83,
+   "actions": 8
+  },
+  {
+   "video": "4PEL7",
+   "offset_s": 310.44,
+   "length_s": 23.96,
+   "actions": 8
+  }
+ ],
+ "questions": [
+  {
+   "id": "q01",
+   "kind": "after",
+   "text": "What was the person doing after they finished putting on shoe?",
+   "expected": {
+    "cls": "c093",
+    "name": "holding a mirror",
+    "start": 11.9,
+    "end": 19.6,
+    "anchor": "c055",
+    "anchor_start": 1.8
+   }
+  },
+  {
+   "id": "q02",
+   "kind": "after",
+   "text": "What was the person doing after they finished smiling?",
+   "expected": {
+    "cls": "c106",
+    "name": "drinking from a cup/glass/bottle",
+    "start": 49.12,
+    "end": 59.2,
+    "anchor": "c152",
+    "anchor_start": 42.02
+   }
+  },
+  {
+   "id": "q03",
+   "kind": "before",
+   "text": "What was the person doing before they started looking outside of a window?",
+   "expected": {
+    "cls": "c058",
+    "name": "throwing shoes somewhere",
+    "start": 60.2,
+    "end": 64.2,
+    "anchor": "c092",
+    "anchor_start": 65.2
+   }
+  },
+  {
+   "id": "q04",
+   "kind": "after",
+   "text": "What was the person doing after they finished reaching for and grabbing a picture?",
+   "expected": {
+    "cls": "c118",
+    "name": "holding a dish",
+    "start": 111.1,
+    "end": 117.5,
+    "anchor": "c083",
+    "anchor_start": 96.1
+   }
+  },
+  {
+   "id": "q05",
+   "kind": "before",
+   "text": "What was the person doing before they started putting a laptop somewhere?",
+   "expected": {
+    "cls": "c153",
+    "name": "someone is sneezing",
+    "start": 129.13,
+    "end": 135.73,
+    "anchor": "c049",
+    "anchor_start": 135.13
+   }
+  },
+  {
+   "id": "q06",
+   "kind": "after",
+   "text": "What was the person doing after they finished taking off some shoes?",
+   "expected": {
+    "cls": "c059",
+    "name": "sitting in a chair",
+    "start": 156.88,
+    "end": 162.58,
+    "anchor": "c057",
+    "anchor_start": 150.28
+   }
+  },
+  {
+   "id": "q07",
+   "kind": "before",
+   "text": "What was the person doing before they started putting a cup somewhere?",
+   "expected": {
+    "cls": "c110",
+    "name": "taking a cup/glass/bottle from somewhere",
+    "start": 264.94,
+    "end": 270.54,
+    "anchor": "c109",
+    "anchor_start": 270.24
+   }
+  },
+  {
+   "id": "q08",
+   "kind": "after",
+   "text": "What was the person doing after they finished taking paper from somewhere?",
+   "expected": {
+    "cls": "c009",
+    "name": "putting something on a table",
+    "start": 293.11,
+    "end": 299.21,
+    "anchor": "c117",
+    "anchor_start": 276.31
+   }
+  },
+  {
+   "id": "q09",
+   "kind": "before",
+   "text": "What was the person doing before they started taking a dish from somewhere?",
+   "expected": {
+    "cls": "c153",
+    "name": "someone is sneezing",
+    "start": 112.8,
+    "end": 117.7,
+    "anchor": "c120",
+    "anchor_start": 118.2
+   }
+  },
+  {
+   "id": "q10",
+   "kind": "after",
+   "text": "What was the person doing after they finished lying on a sofa?",
+   "expected": {
+    "cls": "c029",
+    "name": "smiling at a book",
+    "start": 166.48,
+    "end": 171.98,
+    "anchor": "c122",
+    "anchor_start": 159.18
+   }
+  },
+  {
+   "id": "q11",
+   "kind": "when",
+   "text": "When was someone holding a phone?",
+   "expected": {
+    "cls": "c015",
+    "name": "holding a phone/camera",
+    "start": 37.82,
+    "end": 59.2
+   }
+  },
+  {
+   "id": "q12",
+   "kind": "when",
+   "text": "When was someone throwing something on the floor?",
+   "expected": {
+    "cls": "c126",
+    "name": "throwing something on the floor",
+    "start": 59.2,
+    "end": 65.3
+   }
+  },
+  {
+   "id": "q13",
+   "kind": "when",
+   "text": "When was someone looking at a picture?",
+   "expected": {
+    "cls": "c088",
+    "name": "watching/looking at a picture",
+    "start": 95.2,
+    "end": 110.0
+   }
+  },
+  {
+   "id": "q14",
+   "kind": "when",
+   "text": "When was someone watching a laptop or something on a laptop?",
+   "expected": {
+    "cls": "c051",
+    "name": "watching a laptop or something on a laptop",
+    "start": 124.03,
+    "end": 130.03
+   }
+  },
+  {
+   "id": "q15",
+   "kind": "when",
+   "text": "When was someone opening a door?",
+   "expected": {
+    "cls": "c008",
+    "name": "opening a door",
+    "start": 145.28,
+    "end": 150.48
+   }
+  },
+  {
+   "id": "q16",
+   "kind": "object",
+   "text": "What was someone fixing?",
+   "expected": {
+    "cls": "c144",
+    "name": "fixing their hair",
+    "start": 16.4,
+    "end": 22.0,
+    "objects": [
+     "hair"
+    ]
+   }
+  },
+  {
+   "id": "q17",
+   "kind": "object",
+   "text": "What was someone playing with?",
+   "expected": {
+    "cls": "c016",
+    "name": "playing with a phone/camera",
+    "start": 39.42,
+    "end": 59.2,
+    "objects": [
+     "phone",
+     "camera"
+    ]
+   }
+  },
+  {
+   "id": "q18",
+   "kind": "object",
+   "text": "What was someone washing?",
+   "expected": {
+    "cls": "c139",
+    "name": "washing their hands",
+    "start": 221.7,
+    "end": 232.5,
+    "objects": [
+     "hands"
+    ]
+   }
+  },
+  {
+   "id": "q19",
+   "kind": "object",
+   "text": "What was someone turning off?",
+   "expected": {
+    "cls": "c105",
+    "name": "turning off a light",
+    "start": 317.04,
+    "end": 322.04,
+    "objects": [
+     "light"
+    ]
+   }
+  },
+  {
+   "id": "q20",
+   "kind": "object",
+   "text": "What was someone tidying up with?",
+   "expected": {
+    "cls": "c102",
+    "name": "tidying up with a broom",
+    "start": 175.18,
+    "end": 179.32,
+    "objects": [
+     "broom"
+    ]
+   }
+  }
+ ]
+}

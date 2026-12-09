@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>SecondLook component gallery</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="gallery.css">
+<script type="module" src="gallery.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the components</a>
+<div class="shell">
+  <div class="shell__nav" id="nav-slot"></div>
+  <header class="gallery-head">
+    <div class="page stack">
+      <div class="cluster cluster--between">
+        <h1>Component gallery</h1>
+        <p class="t-small t-muted">Design system v2 · every component in every state</p>
+      </div>
+      <div class="cluster gallery-controls" id="controls"></div>
+    </div>
+  </header>
+  <main id="main" class="page stack stack--loose" tabindex="-1">
+    <section class="section" aria-labelledby="principles-h">
+      <h2 id="principles-h">Design principles</h2>
+      <ol class="principles">
+        <li><strong>One glance answers "is everything OK?"</strong> A status sentence with icon and colour at the top of Home.</li>
+        <li><strong>Fewer, truer alerts.</strong> Every alert has a level; only Urgent interrupts; false alarms are easy to report.</li>
+        <li><strong>Certainty in words.</strong> "Looks like", "Probably", "Possibly - please check"; never a bare percentage.</li>
+        <li><strong>The evidence is the explanation.</strong> Clip first, one plain "why", the rule; numbers only under Details.</li>
+        <li><strong>Confirm before it runs.</strong> "I will tell you when ..." with editable parts; nothing is added silently.</li>
+        <li><strong>Plain words.</strong> "Camera offline since 09:14", "Mom", "Front door".</li>
+        <li><strong>One primary action per screen,</strong> four destinations, templates before a blank box.</li>
+        <li><strong>Never show an old picture as live.</strong> Live / Delayed / Last image / Offline on every picture.</li>
+        <li><strong>Privacy is visible and opt-in.</strong> Watching / Paused / Privacy per camera; names only after consent.</li>
+        <li><strong>Accessible by default.</strong> WCAG 2.2 AA, 44 px targets, never colour alone, 360 px first.</li>
+        <li><strong>Every state designed:</strong> empty, loading, error, offline and stale, each with a next step.</li>
+        <li><strong>Reversible.</strong> Destructive actions confirm; removals offer Undo for 10 s.</li>
+      </ol>
+    </section>
+    <div id="gallery" class="stack stack--loose"></div>
+  </main>
+</div>
+<div class="toast-host" id="toasts" role="region" aria-label="Notifications"></div>
+</body>
+</html>

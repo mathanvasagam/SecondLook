@@ -1,0 +1,1644 @@
+{
+ "name": "bench_falls_v2",
+ "source": {
+  "dataset": "GMDCSA-24 (real home rooms; MIT licence per the original repository github.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos)",
+  "mirror": "kaggle ambatipallisahasra/gmdcsa24",
+  "volume": "lv-bench",
+  "root": "falls/gmdcsa24",
+  "csv_sha256": {
+   "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 1/ADL.csv": "1967933a6bca98c70f2d1fa5c7eacd8926a007023acc06cfd33148f9098d96ad",
+   "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 1/Fall.csv": "0edea66fd1212d68f70fa4516a36949d841df6971ef4dcffc79ee70e89b044da",
+   "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 2/ADL.csv": "0aac240af06255acecd27aea5aa871c9c1705ba13f02a727fa96c6c83473b226",
+   "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 2/Fall.csv": "6593b08c80f0d3f3c2692acdac01bb0c12636d80d9814c4692a3d70515388b5b",
+   "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 3/ADL.csv": "985eefa1d3a77e56bacf17b36682a449ac8b89de0837a4ec5e6e38c60fc72a7f",
+   "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 3/Fall.csv": "96947f2fff1d1d3c7a622b825dbd81e95031c450e1561e7e7f64929b5bb55e8b",
+   "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 4/ADL.csv": "c14dafd124d52d91afe437d50b9bca9a38b90e64fd535e41d642eb6437d3959b",
+   "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 4/Fall.csv": "da3b9ddb6e81f6dc608df21411808679353c248e613ad0592df5c8fb860f366d"
+  },
+  "spans": {
+   "url": "https://github.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos",
+   "commit": "5abac7693229900cf80f722e878fbb119211fc1c",
+   "sha256": {
+    "Subject 1/ADL.csv": "9899703edb31776c5b837449f1a9c0efd9f1d84369f0b1443b63253abc38e3a2",
+    "Subject 1/Fall.csv": "28e55e3fd60f791f02c821e91c2a64362a1dabdbd46a916279655eab83a49754",
+    "Subject 2/ADL.csv": "c83c19c116e14d82f644040dc07bb14474486c501cb760275a7397837798ea04",
+    "Subject 2/Fall.csv": "b6829461084e99183014ac72447ebd6879038e1093a23054f396de4426fbde60",
+    "Subject 3/ADL.csv": "e98afe16fb80677a06b7dd19769611cfed13e59eb0f85a7668ae22baf15bc3c2",
+    "Subject 3/Fall.csv": "02a9a5f5c5f0b178510f6e512cf200b8f8a626ecea5c61a1e713046d73046470",
+    "Subject 4/ADL.csv": "9b9a4aef43725126d8f8d9cf04a393ba98dfea9f30554e6391cc0584ea661c2d",
+    "Subject 4/Fall.csv": "d8cbc7f404dcf0cf674f18fa4c963a382aa64e7c93f2053194915bd0bdb5b4e5"
+   }
+  },
+  "lengths": "CSV (whole seconds)",
+  "files": {
+   "kaggle": "ambatipallisahasra/gmdcsa24",
+   "files": 170,
+   "bytes": 1109809744,
+   "videos": 160,
+   "video_bytes": 1109791938,
+   "zero_bytes": 0
+  },
+  "videos_listed": 155,
+  "excluded_no_span": 1,
+  "excluded_whole_clip": 4,
+  "rows_skipped": [
+   "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 2/Fall.csv 03.mp4: fall span is the whole clip",
+   "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 3/Fall.csv 01.mp4: fall span is the whole clip",
+   "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 3/Fall.csv 06.mp4: fall span is the whole clip",
+   "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 3/Fall.csv 08.mp4: fall span is the whole clip",
+   "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 4/Fall.csv 15.mp4: no fall span"
+  ]
+ },
+ "draw": {
+  "seed": 297,
+  "fall_videos": 30,
+  "adl_videos": 30,
+  "filter": "Fall rows with a Falling span (not the whole clip) from the original CSVs, ADL rows without one, a length given",
+  "strata": "round robin over the subjects"
+ },
+ "scoring": {
+  "before_s": 1.0,
+  "after_s": 2.0
+ },
+ "rules": [
+  {
+   "id": "fall",
+   "classes": [
+    "Falling"
+   ],
+   "class_names": [
+    "Falling (any code)"
+   ],
+   "sentence": "falls",
+   "near": []
+  }
+ ],
+ "pairs": [
+  {
+   "video": "s1_fall_15",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 6.0,
+   "scene": "Subject 1",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 1/Fall/15.mp4",
+   "intervals": [
+    [
+     1.8,
+     6.0
+    ]
+   ],
+   "segments": [
+    {
+     "label": "Falling",
+     "code": "SW",
+     "start": 1.8,
+     "end": 6.0
+    },
+    {
+     "label": "Sitting",
+     "code": null,
+     "start": 0.0,
+     "end": 2.0
+    }
+   ]
+  },
+  {
+   "video": "s1_adl_08",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 6.0,
+   "scene": "Subject 1",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 1/ADL/08.mp4",
+   "intervals": [],
+   "segments": [
+    {
+     "label": "Walking",
+     "code": null,
+     "start": 0.0,
+     "end": 6.0
+    }
+   ]
+  },
+  {
+   "video": "s2_fall_06",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 6.0,
+   "scene": "Subject 2",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 2/Fall/06.mp4",
+   "intervals": [
+    [
+     2.1,
+     6.0
+    ]
+   ],
+   "segments": [
+    {
+     "label": "Falling",
+     "code": "BW",
+     "start": 2.1,
+     "end": 6.0
+    },
+    {
+     "label": "Walking",
+     "code": null,
+     "start": 0.0,
+     "end": 1.9
+    }
+   ]
+  },
+  {
+   "video": "s2_adl_16",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 11.0,
+   "scene": "Subject 2",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 2/ADL/16.mp4",
+   "intervals": [],
+   "segments": [
+    {
+     "label": "Reading",
+     "code": null,
+     "start": 0.0,
+     "end": 5.8
+    },
+    {
+     "label": "Sleeping",
+     "code": null,
+     "start": 9.0,
+     "end": 11.0
+    }
+   ]
+  },
+  {
+   "video": "s3_fall_20",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 6.0,
+   "scene": "Subject 3",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 3/Fall/20.mp4",
+   "intervals": [
+    [
+     2.3,
+     6.0
+    ]
+   ],
+   "segments": [
+    {
+     "label": "Falling",
+     "code": "FW",
+     "start": 2.3,
+     "end": 6.0
+    },
+    {
+     "label": "Walking",
+     "code": null,
+     "start": 0.0,
+     "end": 2.2
+    }
+   ]
+  },
+  {
+   "video": "s3_adl_10",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 12.0,
+   "scene": "Subject 3",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 3/ADL/10.mp4",
+   "intervals": [],
+   "segments": [
+    {
+     "label": "Standing",
+     "code": null,
+     "start": 0.0,
+     "end": 12.0
+    }
+   ]
+  },
+  {
+   "video": "s4_fall_01",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 4.0,
+   "scene": "Subject 4",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 4/Fall/01.mp4",
+   "intervals": [
+    [
+     1.8,
+     4.0
+    ]
+   ],
+   "segments": [
+    {
+     "label": "Falling",
+     "code": "SW",
+     "start": 1.8,
+     "end": 4.0
+    },
+    {
+     "label": "Standing",
+     "code": null,
+     "start": 0.0,
+     "end": 1.5
+    }
+   ]
+  },
+  {
+   "video": "s4_adl_12",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 8.0,
+   "scene": "Subject 4",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 4/ADL/12.mp4",
+   "intervals": [],
+   "segments": [
+    {
+     "label": "Drinking",
+     "code": null,
+     "start": 4.5,
+     "end": 8.0
+    },
+    {
+     "label": "Reading",
+     "code": null,
+     "start": 0.0,
+     "end": 1.6
+    },
+    {
+     "label": "Sitting",
+     "code": null,
+     "start": 0.0,
+     "end": 8.0
+    },
+    {
+     "label": "Writing",
+     "code": null,
+     "start": 0.0,
+     "end": 1.6
+    }
+   ]
+  },
+  {
+   "video": "s1_fall_03",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 5.0,
+   "scene": "Subject 1",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 1/Fall/03.mp4",
+   "intervals": [
+    [
+     2.5,
+     5.0
+    ]
+   ],
+   "segments": [
+    {
+     "label": "Falling",
+     "code": "SW",
+     "start": 2.5,
+     "end": 5.0
+    },
+    {
+     "label": "Sitting",
+     "code": null,
+     "start": 0.0,
+     "end": 2.5
+    }
+   ]
+  },
+  {
+   "video": "s1_adl_04",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 5.0,
+   "scene": "Subject 1",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 1/ADL/04.mp4",
+   "intervals": [],
+   "segments": [
+    {
+     "label": "Sitting",
+     "code": null,
+     "start": 2.5,
+     "end": 5.0
+    },
+    {
+     "label": "Sleeping",
+     "code": null,
+     "start": 0.0,
+     "end": 1.5
+    }
+   ]
+  },
+  {
+   "video": "s2_fall_02",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 8.0,
+   "scene": "Subject 2",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 2/Fall/02.mp4",
+   "intervals": [
+    [
+     2.7,
+     8.0
+    ]
+   ],
+   "segments": [
+    {
+     "label": "Falling",
+     "code": "SW",
+     "start": 2.7,
+     "end": 8.0
+    },
+    {
+     "label": "Walking",
+     "code": null,
+     "start": 0.0,
+     "end": 2.6
+    }
+   ]
+  },
+  {
+   "video": "s2_adl_13",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 4.0,
+   "scene": "Subject 2",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 2/ADL/13.mp4",
+   "intervals": [],
+   "segments": [
+    {
+     "label": "Reading",
+     "code": null,
+     "start": 1.0,
+     "end": 4.0
+    },
+    {
+     "label": "Sitting",
+     "code": null,
+     "start": 1.0,
+     "end": 4.0
+    },
+    {
+     "label": "Standing",
+     "code": null,
+     "start": 0.0,
+     "end": 0.5
+    }
+   ]
+  },
+  {
+   "video": "s3_fall_19",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 5.0,
+   "scene": "Subject 3",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 3/Fall/19.mp4",
+   "intervals": [
+    [
+     2.0,
+     5.0
+    ]
+   ],
+   "segments": [
+    {
+     "label": "Falling",
+     "code": "BW",
+     "start": 2.0,
+     "end": 5.0
+    },
+    {
+     "label": "Standing",
+     "code": null,
+     "start": 0.0,
+     "end": 1.9
+    }
+   ]
+  },
+  {
+   "video": "s3_adl_01",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 8.0,
+   "scene": "Subject 3",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 3/ADL/01.mp4",
+   "intervals": [],
+   "segments": [
+    {
+     "label": "Sitting",
+     "code": null,
+     "start": 0.0,
+     "end": 8.0
+    },
+    {
+     "label": "Writing",
+     "code": null,
+     "start": 0.0,
+     "end": 8.0
+    }
+   ]
+  },
+  {
+   "video": "s4_fall_14",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 5.0,
+   "scene": "Subject 4",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 4/Fall/14.mp4",
+   "intervals": [
+    [
+     0.8,
+     5.0
+    ]
+   ],
+   "segments": [
+    {
+     "label": "Falling",
+     "code": "SW",
+     "start": 0.8,
+     "end": 5.0
+    },
+    {
+     "label": "Sitting",
+     "code": null,
+     "start": 0.0,
+     "end": 0.8
+    }
+   ]
+  },
+  {
+   "video": "s4_adl_18",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 14.0,
+   "scene": "Subject 4",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 4/ADL/18.mp4",
+   "intervals": [],
+   "segments": [
+    {
+     "label": "Reading",
+     "code": null,
+     "start": 11.5,
+     "end": 14.0
+    },
+    {
+     "label": "Sitting",
+     "code": null,
+     "start": 0.7,
+     "end": 14.0
+    }
+   ]
+  },
+  {
+   "video": "s1_fall_09",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 4.0,
+   "scene": "Subject 1",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 1/Fall/09.mp4",
+   "intervals": [
+    [
+     0.7,
+     4.0
+    ]
+   ],
+   "segments": [
+    {
+     "label": "Falling",
+     "code": "FW",
+     "start": 0.7,
+     "end": 4.0
+    },
+    {
+     "label": "Standing",
+     "code": null,
+     "start": 0.0,
+     "end": 0.6
+    }
+   ]
+  },
+  {
+   "video": "s1_adl_11",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 9.0,
+   "scene": "Subject 1",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 1/ADL/11.mp4",
+   "intervals": [],
+   "segments": [
+    {
+     "label": "Reading",
+     "code": null,
+     "start": 5.0,
+     "end": 9.0
+    },
+    {
+     "label": "Sitting",
+     "code": null,
+     "start": 3.0,
+     "end": 9.0
+    },
+    {
+     "label": "Walking",
+     "code": null,
+     "start": 0.0,
+     "end": 2.0
+    }
+   ]
+  },
+  {
+   "video": "s2_fall_09",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 5.0,
+   "scene": "Subject 2",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 2/Fall/09.mp4",
+   "intervals": [
+    [
+     1.8,
+     5.0
+    ]
+   ],
+   "segments": [
+    {
+     "label": "Falling",
+     "code": "BW",
+     "start": 1.8,
+     "end": 5.0
+    },
+    {
+     "label": "Walking",
+     "code": null,
+     "start": 0.0,
+     "end": 1.7
+    }
+   ]
+  },
+  {
+   "video": "s2_adl_07",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 13.0,
+   "scene": "Subject 2",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 2/ADL/07.mp4",
+   "intervals": [],
+   "segments": [
+    {
+     "label": "Exercising",
+     "code": null,
+     "start": 0.0,
+     "end": 13.0
+    },
+    {
+     "label": "Standing",
+     "code": null,
+     "start": 0.0,
+     "end": 13.0
+    }
+   ]
+  },
+  {
+   "video": "s3_fall_10",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 4.0,
+   "scene": "Subject 3",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 3/Fall/10.mp4",
+   "intervals": [
+    [
+     1.7,
+     4.0
+    ]
+   ],
+   "segments": [
+    {
+     "label": "Falling",
+     "code": "FW",
+     "start": 1.7,
+     "end": 4.0
+    }
+   ]
+  },
+  {
+   "video": "s3_adl_04",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 10.0,
+   "scene": "Subject 3",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 3/ADL/04.mp4",
+   "intervals": [],
+   "segments": [
+    {
+     "label": "Sitting",
+     "code": null,
+     "start": 9.2,
+     "end": 10.0
+    }
+   ]
+  },
+  {
+   "video": "s4_fall_16",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 7.0,
+   "scene": "Subject 4",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 4/Fall/16.mp4",
+   "intervals": [
+    [
+     3.2,
+     7.0
+    ]
+   ],
+   "segments": [
+    {
+     "label": "Falling",
+     "code": "FW",
+     "start": 3.2,
+     "end": 7.0
+    },
+    {
+     "label": "Walking",
+     "code": null,
+     "start": 0.0,
+     "end": 2.9
+    }
+   ]
+  },
+  {
+   "video": "s4_adl_07",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 4.0,
+   "scene": "Subject 4",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 4/ADL/07.mp4",
+   "intervals": [],
+   "segments": [
+    {
+     "label": "Exercising",
+     "code": null,
+     "start": 0.0,
+     "end": 4.0
+    }
+   ]
+  },
+  {
+   "video": "s1_fall_05",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 5.0,
+   "scene": "Subject 1",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 1/Fall/05.mp4",
+   "intervals": [
+    [
+     1.8,
+     5.0
+    ]
+   ],
+   "segments": [
+    {
+     "label": "Falling",
+     "code": "SW",
+     "start": 1.8,
+     "end": 5.0
+    },
+    {
+     "label": "Walking",
+     "code": null,
+     "start": 0.0,
+     "end": 1.8
+    }
+   ]
+  },
+  {
+   "video": "s1_adl_06",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 12.0,
+   "scene": "Subject 1",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 1/ADL/06.mp4",
+   "intervals": [],
+   "segments": [
+    {
+     "label": "Reading",
+     "code": null,
+     "start": 3.0,
+     "end": 12.0
+    },
+    {
+     "label": "Sitting",
+     "code": null,
+     "start": 0.0,
+     "end": 2.0
+    }
+   ]
+  },
+  {
+   "video": "s2_fall_08",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 6.0,
+   "scene": "Subject 2",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 2/Fall/08.mp4",
+   "intervals": [
+    [
+     3.2,
+     6.0
+    ]
+   ],
+   "segments": [
+    {
+     "label": "Falling",
+     "code": "BW",
+     "start": 3.2,
+     "end": 6.0
+    },
+    {
+     "label": "Reading",
+     "code": null,
+     "start": 0.0,
+     "end": 2.1
+    },
+    {
+     "label": "Sitting",
+     "code": null,
+     "start": 0.0,
+     "end": 3.0
+    }
+   ]
+  },
+  {
+   "video": "s2_adl_10",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 7.0,
+   "scene": "Subject 2",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 2/ADL/10.mp4",
+   "intervals": [],
+   "segments": [
+    {
+     "label": "Standing",
+     "code": null,
+     "start": 0.1,
+     "end": 2.1
+    },
+    {
+     "label": "Walking",
+     "code": null,
+     "start": 2.1,
+     "end": 5.0
+    }
+   ]
+  },
+  {
+   "video": "s3_fall_16",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 7.0,
+   "scene": "Subject 3",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 3/Fall/16.mp4",
+   "intervals": [
+    [
+     1.8,
+     7.0
+    ]
+   ],
+   "segments": [
+    {
+     "label": "Falling",
+     "code": "SW",
+     "start": 1.8,
+     "end": 7.0
+    },
+    {
+     "label": "Walking",
+     "code": null,
+     "start": 0.0,
+     "end": 1.7
+    }
+   ]
+  },
+  {
+   "video": "s3_adl_18",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 11.0,
+   "scene": "Subject 3",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 3/ADL/18.mp4",
+   "intervals": [],
+   "segments": [
+    {
+     "label": "Eating",
+     "code": null,
+     "start": 5.1,
+     "end": 5.8
+    },
+    {
+     "label": "Sitting",
+     "code": null,
+     "start": 0.6,
+     "end": 11.0
+    },
+    {
+     "label": "Walking",
+     "code": null,
+     "start": 0.0,
+     "end": 0.5
+    }
+   ]
+  },
+  {
+   "video": "s4_fall_04",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 4.0,
+   "scene": "Subject 4",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 4/Fall/04.mp4",
+   "intervals": [
+    [
+     1.2,
+     4.0
+    ]
+   ],
+   "segments": [
+    {
+     "label": "Falling",
+     "code": "FW",
+     "start": 1.2,
+     "end": 4.0
+    }
+   ]
+  },
+  {
+   "video": "s4_adl_06",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 6.0,
+   "scene": "Subject 4",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 4/ADL/06.mp4",
+   "intervals": [],
+   "segments": [
+    {
+     "label": "Exercising",
+     "code": null,
+     "start": 1.4,
+     "end": 6.0
+    },
+    {
+     "label": "Walking",
+     "code": null,
+     "start": 0.0,
+     "end": 1.0
+    }
+   ]
+  },
+  {
+   "video": "s1_fall_02",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 6.0,
+   "scene": "Subject 1",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 1/Fall/02.mp4",
+   "intervals": [
+    [
+     1.9,
+     6.0
+    ]
+   ],
+   "segments": [
+    {
+     "label": "Falling",
+     "code": "SW",
+     "start": 1.9,
+     "end": 6.0
+    },
+    {
+     "label": "Sitting",
+     "code": null,
+     "start": 0.0,
+     "end": 1.9
+    }
+   ]
+  },
+  {
+   "video": "s1_adl_15",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 7.0,
+   "scene": "Subject 1",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 1/ADL/15.mp4",
+   "intervals": [],
+   "segments": [
+    {
+     "label": "Sitting",
+     "code": null,
+     "start": 4.0,
+     "end": 7.0
+    },
+    {
+     "label": "Walking",
+     "code": null,
+     "start": 0.0,
+     "end": 1.5
+    }
+   ]
+  },
+  {
+   "video": "s2_fall_23",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 7.0,
+   "scene": "Subject 2",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 2/Fall/23.mp4",
+   "intervals": [
+    [
+     3.6,
+     7.0
+    ]
+   ],
+   "segments": [
+    {
+     "label": "Falling",
+     "code": "SW",
+     "start": 3.6,
+     "end": 7.0
+    },
+    {
+     "label": "Standing",
+     "code": null,
+     "start": 0.0,
+     "end": 3.6
+    }
+   ]
+  },
+  {
+   "video": "s2_adl_19",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 11.0,
+   "scene": "Subject 2",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 2/ADL/19.mp4",
+   "intervals": [],
+   "segments": [
+    {
+     "label": "Sitting",
+     "code": null,
+     "start": 1.0,
+     "end": 11.0
+    },
+    {
+     "label": "Walking",
+     "code": null,
+     "start": 0.0,
+     "end": 0.6
+    },
+    {
+     "label": "Writing",
+     "code": null,
+     "start": 5.0,
+     "end": 11.0
+    }
+   ]
+  },
+  {
+   "video": "s3_fall_17",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 8.0,
+   "scene": "Subject 3",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 3/Fall/17.mp4",
+   "intervals": [
+    [
+     1.4,
+     8.0
+    ]
+   ],
+   "segments": [
+    {
+     "label": "Falling",
+     "code": "BW",
+     "start": 1.4,
+     "end": 8.0
+    },
+    {
+     "label": "Reading",
+     "code": null,
+     "start": 0.0,
+     "end": 1.1
+    },
+    {
+     "label": "Sitting",
+     "code": null,
+     "start": 0.0,
+     "end": 1.4
+    }
+   ]
+  },
+  {
+   "video": "s3_adl_07",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 3.0,
+   "scene": "Subject 3",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 3/ADL/07.mp4",
+   "intervals": [],
+   "segments": [
+    {
+     "label": "Exercising",
+     "code": null,
+     "start": 0.0,
+     "end": 3.0
+    }
+   ]
+  },
+  {
+   "video": "s4_fall_17",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 6.0,
+   "scene": "Subject 4",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 4/Fall/17.mp4",
+   "intervals": [
+    [
+     2.8,
+     6.0
+    ]
+   ],
+   "segments": [
+    {
+     "label": "Falling",
+     "code": "SW",
+     "start": 2.8,
+     "end": 6.0
+    },
+    {
+     "label": "Sitting",
+     "code": null,
+     "start": 0.0,
+     "end": 2.6
+    }
+   ]
+  },
+  {
+   "video": "s4_adl_16",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 7.0,
+   "scene": "Subject 4",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 4/ADL/16.mp4",
+   "intervals": [],
+   "segments": [
+    {
+     "label": "Sitting",
+     "code": null,
+     "start": 0.5,
+     "end": 2.8
+    },
+    {
+     "label": "Sleeping",
+     "code": null,
+     "start": 2.9,
+     "end": 7.0
+    }
+   ]
+  },
+  {
+   "video": "s1_fall_04",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 4.0,
+   "scene": "Subject 1",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 1/Fall/04.mp4",
+   "intervals": [
+    [
+     2.3,
+     4.0
+    ]
+   ],
+   "segments": [
+    {
+     "label": "Falling",
+     "code": "SW",
+     "start": 2.3,
+     "end": 4.0
+    },
+    {
+     "label": "Sitting",
+     "code": null,
+     "start": 0.0,
+     "end": 2.2
+    }
+   ]
+  },
+  {
+   "video": "s1_adl_01",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 8.0,
+   "scene": "Subject 1",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 1/ADL/01.mp4",
+   "intervals": [],
+   "segments": [
+    {
+     "label": "Sitting",
+     "code": null,
+     "start": 0.0,
+     "end": 1.0
+    },
+    {
+     "label": "Sleeping",
+     "code": null,
+     "start": 2.0,
+     "end": 8.0
+    }
+   ]
+  },
+  {
+   "video": "s2_fall_04",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 10.0,
+   "scene": "Subject 2",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 2/Fall/04.mp4",
+   "intervals": [
+    [
+     3.3,
+     10.0
+    ]
+   ],
+   "segments": [
+    {
+     "label": "Falling",
+     "code": "BW",
+     "start": 3.3,
+     "end": 10.0
+    },
+    {
+     "label": "Standing",
+     "code": null,
+     "start": 0.0,
+     "end": 3.1
+    }
+   ]
+  },
+  {
+   "video": "s2_adl_06",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 10.0,
+   "scene": "Subject 2",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 2/ADL/06.mp4",
+   "intervals": [],
+   "segments": [
+    {
+     "label": "Sitting",
+     "code": null,
+     "start": 9.7,
+     "end": 3.0
+    }
+   ]
+  },
+  {
+   "video": "s3_fall_15",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 5.0,
+   "scene": "Subject 3",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 3/Fall/15.mp4",
+   "intervals": [
+    [
+     1.9,
+     5.0
+    ]
+   ],
+   "segments": [
+    {
+     "label": "Falling",
+     "code": "BW",
+     "start": 1.9,
+     "end": 5.0
+    },
+    {
+     "label": "Standing",
+     "code": null,
+     "start": 0.0,
+     "end": 1.8
+    }
+   ]
+  },
+  {
+   "video": "s3_adl_12",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 10.0,
+   "scene": "Subject 3",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 3/ADL/12.mp4",
+   "intervals": [],
+   "segments": [
+    {
+     "label": "Sitting",
+     "code": null,
+     "start": 0.8,
+     "end": 8.1
+    },
+    {
+     "label": "Standing",
+     "code": null,
+     "start": 8.1,
+     "end": 9.2
+    },
+    {
+     "label": "Walking",
+     "code": null,
+     "start": 9.2,
+     "end": 10.0
+    }
+   ]
+  },
+  {
+   "video": "s4_fall_10",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 5.0,
+   "scene": "Subject 4",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 4/Fall/10.mp4",
+   "intervals": [
+    [
+     2.2,
+     5.0
+    ]
+   ],
+   "segments": [
+    {
+     "label": "Falling",
+     "code": "FW",
+     "start": 2.2,
+     "end": 5.0
+    },
+    {
+     "label": "Reading",
+     "code": null,
+     "start": 0.0,
+     "end": 2.1
+    },
+    {
+     "label": "Sitting",
+     "code": null,
+     "start": 0.0,
+     "end": 2.1
+    }
+   ]
+  },
+  {
+   "video": "s4_adl_11",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 10.0,
+   "scene": "Subject 4",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 4/ADL/11.mp4",
+   "intervals": [],
+   "segments": [
+    {
+     "label": "Sitting",
+     "code": null,
+     "start": 0.0,
+     "end": 10.0
+    },
+    {
+     "label": "Writing",
+     "code": null,
+     "start": 2.7,
+     "end": 10.0
+    }
+   ]
+  },
+  {
+   "video": "s1_fall_06",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 5.0,
+   "scene": "Subject 1",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 1/Fall/06.mp4",
+   "intervals": [
+    [
+     2.2,
+     5.0
+    ]
+   ],
+   "segments": [
+    {
+     "label": "Falling",
+     "code": "SW",
+     "start": 2.2,
+     "end": 5.0
+    },
+    {
+     "label": "Walking",
+     "code": null,
+     "start": 0.0,
+     "end": 2.1
+    }
+   ]
+  },
+  {
+   "video": "s1_adl_03",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 6.0,
+   "scene": "Subject 1",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 1/ADL/03.mp4",
+   "intervals": [],
+   "segments": [
+    {
+     "label": "Sitting",
+     "code": null,
+     "start": 0.0,
+     "end": 0.5
+    },
+    {
+     "label": "Sleeping",
+     "code": null,
+     "start": 1.0,
+     "end": 6.0
+    }
+   ]
+  },
+  {
+   "video": "s2_fall_12",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 12.0,
+   "scene": "Subject 2",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 2/Fall/12.mp4",
+   "intervals": [
+    [
+     6.9,
+     12.0
+    ]
+   ],
+   "segments": [
+    {
+     "label": "Falling",
+     "code": "BW",
+     "start": 6.9,
+     "end": 12.0
+    },
+    {
+     "label": "Drinking",
+     "code": null,
+     "start": 3.5,
+     "end": 5.3
+    },
+    {
+     "label": "Standing",
+     "code": null,
+     "start": 3.6,
+     "end": 6.9
+    },
+    {
+     "label": "Walking",
+     "code": null,
+     "start": 0.0,
+     "end": 3.6
+    }
+   ]
+  },
+  {
+   "video": "s2_adl_18",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 11.0,
+   "scene": "Subject 2",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 2/ADL/18.mp4",
+   "intervals": [],
+   "segments": [
+    {
+     "label": "Standing",
+     "code": null,
+     "start": 2.0,
+     "end": 11.0
+    },
+    {
+     "label": "Walking",
+     "code": null,
+     "start": 0.0,
+     "end": 2.0
+    }
+   ]
+  },
+  {
+   "video": "s3_fall_03",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 5.0,
+   "scene": "Subject 3",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 3/Fall/03.mp4",
+   "intervals": [
+    [
+     1.5,
+     5.0
+    ]
+   ],
+   "segments": [
+    {
+     "label": "Falling",
+     "code": "BW",
+     "start": 1.5,
+     "end": 5.0
+    },
+    {
+     "label": "Standing",
+     "code": null,
+     "start": 0.0,
+     "end": 1.5
+    }
+   ]
+  },
+  {
+   "video": "s3_adl_03",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 9.0,
+   "scene": "Subject 3",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 3/ADL/03.mp4",
+   "intervals": [],
+   "segments": [
+    {
+     "label": "Sitting",
+     "code": null,
+     "start": 3.0,
+     "end": 7.4
+    },
+    {
+     "label": "Sleeping",
+     "code": null,
+     "start": 0.0,
+     "end": 1.0
+    },
+    {
+     "label": "Standing",
+     "code": null,
+     "start": 7.6,
+     "end": 8.4
+    },
+    {
+     "label": "Walking",
+     "code": null,
+     "start": 8.5,
+     "end": 9.0
+    }
+   ]
+  },
+  {
+   "video": "s4_fall_03",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 6.0,
+   "scene": "Subject 4",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 4/Fall/03.mp4",
+   "intervals": [
+    [
+     1.7,
+     6.0
+    ]
+   ],
+   "segments": [
+    {
+     "label": "Falling",
+     "code": "FW",
+     "start": 1.7,
+     "end": 6.0
+    },
+    {
+     "label": "Walking",
+     "code": null,
+     "start": 0.0,
+     "end": 1.7
+    }
+   ]
+  },
+  {
+   "video": "s4_adl_13",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 5.0,
+   "scene": "Subject 4",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 4/ADL/13.mp4",
+   "intervals": [],
+   "segments": [
+    {
+     "label": "Sitting",
+     "code": null,
+     "start": 0.0,
+     "end": 5.0
+    },
+    {
+     "label": "Writing",
+     "code": null,
+     "start": 0.0,
+     "end": 5.0
+    }
+   ]
+  },
+  {
+   "video": "s1_fall_10",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 4.0,
+   "scene": "Subject 1",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 1/Fall/10.mp4",
+   "intervals": [
+    [
+     0.7,
+     4.0
+    ]
+   ],
+   "segments": [
+    {
+     "label": "Falling",
+     "code": "FW",
+     "start": 0.7,
+     "end": 4.0
+    },
+    {
+     "label": "Standing",
+     "code": null,
+     "start": 0.0,
+     "end": 0.7
+    }
+   ]
+  },
+  {
+   "video": "s1_adl_09",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 4.0,
+   "scene": "Subject 1",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 1/ADL/09.mp4",
+   "intervals": [],
+   "segments": [
+    {
+     "label": "Reading",
+     "code": null,
+     "start": 0.0,
+     "end": 4.0
+    },
+    {
+     "label": "Walking",
+     "code": null,
+     "start": 0.0,
+     "end": 4.0
+    }
+   ]
+  },
+  {
+   "video": "s2_fall_25",
+   "rule": "fall",
+   "label": "pos",
+   "length_s": 7.0,
+   "scene": "Subject 2",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 2/Fall/25.mp4",
+   "intervals": [
+    [
+     3.0,
+     7.0
+    ]
+   ],
+   "segments": [
+    {
+     "label": "Falling",
+     "code": "BW",
+     "start": 3.0,
+     "end": 7.0
+    },
+    {
+     "label": "Standing",
+     "code": null,
+     "start": 0.0,
+     "end": 3.0
+    }
+   ]
+  },
+  {
+   "video": "s2_adl_12",
+   "rule": "fall",
+   "label": "neg",
+   "length_s": 7.0,
+   "scene": "Subject 2",
+   "path": "falls/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 2/ADL/12.mp4",
+   "intervals": [],
+   "segments": [
+    {
+     "label": "Sleeping",
+     "code": null,
+     "start": 3.0,
+     "end": 7.0
+    },
+    {
+     "label": "Standing",
+     "code": null,
+     "start": 0.0,
+     "end": 0.1
+    }
+   ]
+  }
+ ]
+}

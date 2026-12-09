@@ -1,0 +1,1097 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1116">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:,">
+<title>SecondLook camera</title>
+<link rel="stylesheet" href="/static/tokens.css">      <!-- T226: the design tokens (the key cookie is set by this page's own request) -->
+<style>
+  /* T226: colour, type, radius and spacing come from tokens.css (the same design as the app and the dashboard) */
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--text); font:16px/1.4 system-ui, -apple-system, sans-serif; overflow:hidden; overscroll-behavior:none; }
+  body { padding:env(safe-area-inset-top) max(12px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(12px, env(safe-area-inset-left)); }
+  /* the page is one grid that fits the screen (dvh: the visible height with the phone's address bar); no page scroll */
+  #app { height:100%; height:100dvh; display:grid; gap:10px; grid-template-columns:minmax(0, 1fr); grid-template-rows:auto minmax(0, 1fr) auto; grid-template-areas:"head" "view" "panel"; }
+  header { grid-area:head; display:flex; align-items:center; justify-content:space-between; padding-top:8px; gap:8px; }
+  h1 { font-size:18px; margin:0; font-weight:700; letter-spacing:.01em; }
+  #conn { display:flex; align-items:center; gap:8px; font-size:15px; font-weight:600; color:var(--text); background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:6px 12px; }
+  #dot { width:10px; height:10px; border-radius:50%; background:var(--bad); flex:none; }
+  #dot.on { background:var(--ok); }
+  #dot.wait { background:var(--warn); }
+  #view { grid-area:view; position:relative; min-height:0; background:var(--media); border-radius:var(--r-lg); overflow:hidden; border:1px solid var(--line2); box-shadow:var(--shadow-1); }
+  video { width:100%; height:100%; object-fit:contain; display:block; }
+  #idle { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--on-media); text-align:center; padding:24px; font-size:18px; line-height:1.4; }
+  #standby { position:absolute; inset:0; display:none; align-items:center; justify-content:center; text-align:center; padding:24px; background:var(--overlay); color:var(--text); font-size:22px; font-weight:600; line-height:1.3; cursor:pointer; border:0; border-radius:0; width:100%; }
+  #standby.on { display:flex; }
+  #banner { position:absolute; left:0; right:0; top:0; padding:14px 16px; background:var(--bad); color:var(--on-bad); font-size:22px; font-weight:700; line-height:1.25; display:none; max-height:55%; overflow:auto; box-shadow:var(--shadow-2); }
+  #banner > div + div { margin-top:10px; padding-top:10px; border-top:1px solid rgba(255,255,255,.35); }
+  #banner small { display:block; font-size:15px; font-weight:500; opacity:.9; margin-top:4px; }
+  #panel { grid-area:panel; display:flex; flex-direction:column; gap:10px; min-height:0; padding-bottom:8px; }
+  .row { display:flex; gap:10px; }
+  button { flex:1; min-height:56px; border-radius:var(--r-lg); border:1px solid var(--line); background:var(--panel); color:var(--text); font-size:17px; font-weight:600; padding:0 14px; touch-action:manipulation; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; transition:filter var(--dur) var(--ease), transform var(--dur) var(--ease); }
+  button:active { filter:brightness(.92); transform:translateY(1px); }
+  button:disabled { opacity:.45; }
+  #go { flex:2.2; min-height:72px; font-size:22px; font-weight:700; background:var(--accent); border-color:var(--accent); color:var(--on-accent); box-shadow:var(--shadow-1); }
+  #go.stop { background:var(--panel); border-color:var(--bad); color:var(--bad); }
+  #flip { flex:1; min-height:72px; font-size:15px; line-height:1.2; }
+  #stats { display:flex; justify-content:space-between; gap:8px; font-size:13px; color:var(--dim); flex-wrap:wrap; }
+  #stats b { color:var(--text); font-weight:600; }
+  #msg { color:var(--warn); min-height:0; font-size:16px; font-weight:500; }
+  #msg:empty { display:none; }
+  input[type=text] { flex:1; min-width:0; min-height:52px; border-radius:var(--r-lg); border:1px solid var(--line); background:var(--panel); color:var(--text); font-size:16px; padding:0 12px; }
+  .row.small button { min-height:52px; font-size:16px; }
+  #mic { touch-action:none; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+  #mic.rec { background:var(--bad); border-color:var(--bad); color:var(--on-bad); }
+  #icancel, #isend { flex:0 0 auto; }
+  .hidden { display:none !important; }
+  select { flex:1; min-width:0; min-height:52px; border-radius:var(--r-lg); border:1px solid var(--line); background:var(--panel); color:var(--text); font-size:16px; padding:0 8px; }
+  /* T213: example chips, the undo line, the sound tap, the hint, a tap to acknowledge */
+  #chips { flex-wrap:wrap; }
+  #chips button { flex:1 1 auto; min-height:44px; font-size:15px; border-radius:999px; padding:0 12px; border-color:var(--accent); background:var(--accent-soft); }
+  #undo { display:flex; align-items:center; gap:10px; padding:4px 4px 4px 12px; border:1px solid var(--accent); border-radius:var(--r-lg); background:var(--accent-soft); }
+  #undo span { flex:1; min-width:0; overflow-wrap:anywhere; }
+  #undo button { flex:0 0 auto; min-height:44px; min-width:72px; }
+  #soundtap { position:absolute; left:12px; right:12px; bottom:12px; min-height:56px; border:0; border-radius:var(--r-lg); background:var(--accent); color:var(--on-accent); font-size:18px; font-weight:700; }
+  #hint { color:var(--dim); font-size:14px; line-height:1.3; }
+  #hint:empty { display:none; }
+  #gatenote { color:var(--dim); font-size:13px; }
+  #banner::after { content:"Tap to say you saw it"; display:block; margin-top:10px; font-size:14px; font-weight:500; opacity:.85; }
+  /* T228: "Show how it works": the switch in the header, the bottom sheet (rows are styled by static/overlay.js) */
+  #how { flex:0 1 auto; min-height:44px; min-width:44px; font-size:15px; padding:0 14px; border-radius:999px; margin-left:auto; }
+  #how[aria-pressed="true"] { background:var(--accent-soft); border-color:var(--accent); }
+  /* T230: half the picture's height by default (the video stays visible above it), a drag handle to resize, a button to fold it to its bar */
+  #sheet { position:absolute; left:0; right:0; bottom:0; display:flex; flex-direction:column; height:calc(var(--sheet-h, 50) * 1%); max-height:58%; background:var(--panel); border-top:1px solid var(--line2); border-radius:var(--r-lg) var(--r-lg) 0 0; box-shadow:var(--shadow-2); }
+  #sheet.folded { height:auto; }
+  #sheetbar { flex:none; display:flex; align-items:center; gap:6px; min-height:44px; padding-left:10px; font-size:15px; font-weight:600; }
+  #sheetgrip { flex:1 1 auto; align-self:stretch; display:flex; align-items:center; gap:10px; min-width:0; touch-action:none; cursor:ns-resize; user-select:none; -webkit-user-select:none; }
+  #sheetgrip i { flex:none; width:36px; height:4px; border-radius:2px; background:var(--line2); }
+  #sheettext { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  #sheetn { color:var(--muted); font-weight:500; white-space:nowrap; }
+  #sheetfold { flex:none; min-height:44px; min-width:44px; margin-right:4px; padding:0 12px; border:0; background:none; border-radius:var(--r-lg); font-size:15px; }
+  #sheetbody { flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:0 10px 10px; }
+  #sheet.folded #sheetbody { display:none; }
+  /* T244: the states over the picture (No connection, Stopped, Signed out, The camera stopped), the heard line, the alerts list, Details */
+  #cover { position:absolute; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center; gap:14px; text-align:center; padding:24px; background:var(--overlay); color:var(--text); font-size:20px; font-weight:600; line-height:1.3; }
+  #cover.on { display:flex; }
+  #cover .acts { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
+  #cover button, #cover a { flex:0 0 auto; min-height:52px; min-width:120px; display:inline-flex; align-items:center; justify-content:center; text-decoration:none; border-radius:var(--r-lg); border:1px solid var(--accent); background:var(--accent); color:var(--on-accent); font-size:17px; padding:0 16px; }
+  #heard { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:6px 6px 6px 12px; border:1px solid var(--accent); border-radius:var(--r-lg); background:var(--accent-soft); }
+  #heard span { flex:1 1 100%; overflow-wrap:anywhere; }
+  #heard button { flex:1 1 0; min-height:48px; }
+  #banner .bmute { display:inline-block; margin-top:8px; min-height:44px; padding:0 14px; border-radius:var(--r-lg); border:1px solid rgba(255,255,255,.6); background:transparent; color:inherit; font-size:15px; font-weight:600; flex:none; }
+  #alist { display:flex; flex-direction:column; gap:6px; max-height:40vh; overflow-y:auto; }
+  #alist div { padding:8px 10px; border:1px solid var(--line); border-radius:var(--r-lg); background:var(--panel); font-size:15px; }
+  #alist div.acked { opacity:.55; }
+  #details { display:flex; flex-direction:column; gap:8px; }
+  .assist-sheet { position:fixed; left:0; right:0; bottom:0; max-height:62dvh; z-index:20; display:flex; flex-direction:column; gap:10px; padding:12px 14px calc(12px + env(safe-area-inset-bottom)); background:var(--panel); border-top:1px solid var(--line2); border-radius:var(--r-lg) var(--r-lg) 0 0; box-shadow:var(--shadow-2); overflow-y:auto; -webkit-overflow-scrolling:touch; }
+  .assist-head { display:flex; align-items:center; justify-content:space-between; gap:8px; font-weight:700; font-size:16px; }
+  .assist-head button { flex:0 0 auto; min-height:40px; padding:0 12px; font-size:14px; }
+  #cam-feed { display:flex; flex-direction:column; gap:6px; max-height:24dvh; overflow-y:auto; }
+  .cam-msg { padding:8px 10px; border:1px solid var(--line); border-radius:var(--r); background:var(--panel2); font-size:14px; line-height:1.35; }
+  .cam-msg.user { border-color:var(--accent); background:var(--accent-soft); align-self:flex-end; max-width:90%; }
+  .cam-msg.answer { border-left:3px solid var(--ok); }
+  .cam-msg.alert { border-left:3px solid var(--bad); background:var(--bad-soft); }
+  #assistbtn[aria-expanded="true"] { border-color:var(--accent); background:var(--accent-soft); }
+  @media (max-height:700px) { #stats { display:none; } }
+  /* a phone held sideways: the picture on the left, the controls in a column on the right */
+  @media (orientation:landscape) and (max-height:560px) {
+    #app { grid-template-columns:minmax(0, 1fr) minmax(250px, 340px); grid-template-rows:auto minmax(0, 1fr); grid-template-areas:"view head" "view panel"; column-gap:12px; }
+    #panel { overflow-y:auto; -webkit-overflow-scrolling:touch; }
+    #view { margin:8px 0; }
+    h1 { display:none; }
+    #go, #flip { min-height:60px; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+  <h1>SecondLook camera</h1>
+  <button id="how" class="hidden" type="button" aria-pressed="false" title="Show the masks, tracks and every decision on the picture">Show how it works</button>
+  <div id="conn" role="status" aria-live="polite"><span id="dot"></span><span id="connText">Not started</span></div>
+</header>
+<div id="view">
+  <video id="video" playsinline webkit-playsinline muted autoplay disablepictureinpicture></video>
+  <div id="idle">Tap Start camera below to stream to SecondLook. Allow camera access when prompted.</div>
+  <button id="standby" type="button"></button>
+  <div id="cover" role="alert"><span id="covertext"></span><div class="acts"><button type="button" id="coverbtn"></button><a id="coverapp" class="hidden" href="#">Open the app</a></div></div>
+  <div id="banner"></div>
+  <button id="soundtap" class="hidden" type="button">Tap to enable sound</button>
+  <!-- T228: the decisions, a bottom sheet over the lower part of the picture (collapsed to its bar until opened) -->
+  <section id="sheet" class="hidden" aria-label="How it works">
+    <div id="sheetbar">
+      <div id="sheetgrip" role="separator" aria-orientation="horizontal" aria-label="Drag to resize"><i></i><span id="sheettext">How it works</span><b id="sheetn"></b></div>
+      <button id="sheetfold" type="button" aria-expanded="true" aria-controls="sheetbody" title="Fold the list away so the whole picture shows">Hide</button>
+    </div>
+    <div id="sheetbody"></div>
+  </section>
+</div>
+<div id="panel">
+  <div id="msg" role="status" aria-live="polite"></div>
+  <div id="hint" role="note"></div>
+  <div id="gatenote" class="hidden" role="status">Saving data: still scene</div>
+  <div id="undo" class="hidden" role="status"><span id="undotext"></span><button type="button" id="undobtn">Undo</button></div>
+  <div id="heard" class="hidden" role="status" aria-live="polite"><span id="heardtext"></span><button type="button" id="heardgo">Send now</button><button type="button" id="heardno">Cancel</button></div>
+  <div class="row">
+    <button id="go" type="button">Start camera</button>
+    <button id="flip" type="button" class="hidden">Other camera</button>
+    <button type="button" id="mic" disabled>Hold to talk</button>
+    <button type="button" id="assistbtn" aria-expanded="false" aria-controls="assist-sheet">Assistant</button>
+  </div>
+</div>
+<section id="assist-sheet" class="assist-sheet hidden" aria-label="Assistant">
+  <div class="assist-head"><span>Assistant &amp; Controls</span><button type="button" id="assistclose">Close</button></div>
+  <div id="cam-feed" aria-live="polite"></div>
+  <form class="row small" id="ibar" autocomplete="off">
+    <input type="text" id="itext" placeholder="Ask a question or set a watch rule..." aria-label="Instruction" enterkeyhint="send" autocapitalize="sentences">
+    <button type="button" id="icancel" class="hidden">Cancel</button>
+    <button type="submit" id="isend">Send</button>
+  </form>
+  <div class="row small" id="chips" aria-label="Examples"></div>
+  <div class="row small">
+    <button type="button" id="speak" aria-pressed="false">Sound: off</button>
+    <button type="button" id="alertsbtn" aria-expanded="false" aria-controls="alist">Alerts (0)</button>
+    <button type="button" id="detailsbtn" aria-expanded="false" aria-controls="details">Details</button>
+    <button type="button" id="reportbtn">Report a problem</button>
+  </div>
+  <div id="reportmsg" class="small" role="status" aria-live="polite"></div>
+  <div id="alist" class="hidden" aria-label="Alerts"></div>
+  <ul id="rulelist" class="small hidden" aria-label="Rules"></ul>      <!-- T251: the rules; "Waiting for P1 to come back into view." -->
+  <div id="details" class="hidden">
+    <div class="row small"><select id="voice" aria-label="Voice" title="Voice"></select></div>
+    <div id="stats">
+      <span>Round trip <b id="rtt">-</b></span><span>sent <b id="sent">0</b></span>
+      <span>rules <b id="rules">-</b></span><span>people <b id="people">-</b></span><span>server fps <b id="fps">-</b></span>
+      <span title="frames a second over the last 3 s: shown on this screen, person boxes (tracker), SAM masks, AI model calls">shown <b id="shownfps">-</b> · tracker <b id="trkfps">-</b> · masks <b id="maskfps">-</b> · AI checks <b id="aips">-</b>/s</span>
+    </div>
+  </div>
+</section>
+</div>
+<canvas id="canvas" hidden></canvas>
+<script src="/static/lvlog.js" data-endpoint="/api/clientlog" data-page="cam" data-ver="t251"></script>      <!-- T251: the client log, first -->
+<script src="/speech.js"></script>
+<script src="/static/voice_out.js"></script>
+<script src="/static/overlay.js"></script>      <!-- T228: "Show how it works" -->
+<script src="/static/capture.js"></script>      <!-- T244 (C-85): the capture both pages use -->
+<script>
+"use strict";
+// T232: 16 frames a second (15 at least after timer jitter; it was 6). A frame is sent only while less than FRAME_BUFFERED waits in the send
+// buffer (about one frame): on a slow link frames are dropped, never queued (a queue is lag). Size and quality are unchanged (what the
+// models see is the same). MAX_BUFFERED stays the socket guard's stall limit.
+const $ = (id) => document.getElementById(id);
+const q = new URLSearchParams(location.search);
+// T235: ?fps=N (1-16) sends fewer frames a second (the e2e test's option); 16 without it
+const FPS = Math.max(1, Math.min(16, Math.round(+q.get("fps")) || 16)), QUALITY = 0.8, MAX_BUFFERED = 256 * 1024, PING_MS = 2000, RES = [640, 480];
+const video = $("video"), canvas = $("canvas");
+let stream = null, ws = null, running = false, starting = false, paused = false, seq = 0, sent = 0, rtt = null, wake = null;
+let captureTimer = null, retryTimer = null, audio = null;      // T232: the frames skipped by the back-pressure: sender.dropped
+let controlUrl = "", heardPong = false;      // T244: the app's address (C-82); the server answered since this socket opened (C-87)
+let facing = "environment", autoStartedAt = 0;
+let standby = false, lensId = null;      // T207: standby = another camera is the active one; lensId = a lens chosen by next_lens (else facing decides)
+const AUDIO_ON = q.get("audio") === "1", AUDIO_RATE = 16000, AUDIO_CHUNK = 4000;
+// T238: frames this screen shows a second (the preview's presented frames, where the browser says so: requestVideoFrameCallback), and the
+// server's rates from the status message
+const shownTimes = [];
+function countShown() {
+  if (!video.requestVideoFrameCallback) return;
+  video.requestVideoFrameCallback(() => { const t = performance.now(); shownTimes.push(t); while (shownTimes.length && t - shownTimes[0] > 3000) shownTimes.shift(); countShown(); });
+}
+countShown();
+function showRates(r) {
+  const f = (v) => (v == null || !Number.isFinite(v) ? "-" : v.toFixed(1)), now = performance.now();
+  r = r || {};
+  $("shownfps").textContent = video.requestVideoFrameCallback ? f(shownTimes.filter((t) => now - t <= 3000).length / 3) : "-";
+  $("trkfps").textContent = f(r.tracker_fps); $("maskfps").textContent = f(r.mask_fps); $("aips").textContent = f(r.ai_checks_per_s);
+}
+let actx = null, aproc = null, asrc = null, aseq = 0, abuf = [], aStartMs = 0;
+const seenAlerts = new Map();
+
+function say(text) { $("msg").textContent = text || ""; }
+function setConn(state, text) { $("dot").className = state; $("connText").textContent = text; }
+
+// ==== helpers: pure functions, loaded and tested through node by tests/unit/test_mobile_t206.py
+// T204: a short device name for the dashboard's camera tile ("Android phone", "iPhone", "Chrome on Linux").
+function deviceName(ua) {
+  if (/iPhone/.test(ua)) return "iPhone";
+  if (/iPad/.test(ua)) return "iPad";
+  if (/Android/.test(ua)) return /Mobile/.test(ua) ? "Android phone" : "Android tablet";
+  const os = /CrOS/.test(ua) ? "ChromeOS" : /Windows/.test(ua) ? "Windows" : /Mac OS X|Macintosh/.test(ua) ? "Mac" : /Linux|X11/.test(ua) ? "Linux" : "";
+  const br = /Edg\//.test(ua) ? "Edge" : /OPR\//.test(ua) ? "Opera" : /Firefox\//.test(ua) ? "Firefox" : /Chrome\//.test(ua) ? "Chrome" : /Safari\//.test(ua) ? "Safari" : "Browser";
+  return os ? br + " on " + os : br;
+}
+// T206: the plain sentence for a camera error (the name of the DOMException), with how to fix it.
+function cameraErrorText(name, secure, ua) {
+  const ios = /iPhone|iPad/.test(ua || "");
+  if (secure === false) return "The camera needs a secure link (https). Open the https link you were given.";
+  if (name === "NotAllowedError" || name === "SecurityError" || name === "PermissionDeniedError")
+    return "Camera blocked. To allow it: " + (ios ? "tap aA in the address bar, Website Settings, Camera, Allow" : "tap the lock icon next to the address, Permissions, Camera, Allow") + ". Then press Start.";
+  if (name === "NotFoundError" || name === "OverconstrainedError" || name === "DevicesNotFoundError") return "No camera found on this phone.";
+  if (name === "NotReadableError" || name === "TrackStartError" || name === "AbortError") return "The camera is in use by another app. Close that app, then press Start.";
+  return "The camera could not start" + (name ? " (" + name + ")" : "") + ". Press Start to try again.";
+}
+function nextFacing(f) { return f === "user" ? "environment" : "user"; }
+function flipText(f) { return f === "user" ? "Use back camera" : "Use front camera"; }      // the button names the camera it switches to
+function cameraConstraints(f, w, h, withAudio) {
+  return { video: { facingMode: { ideal: f }, width: { ideal: w }, height: { ideal: h } },
+           audio: withAudio ? { echoCancellation: false, noiseSuppression: false, autoGainControl: false } : false };
+}
+function closeText(code) {      // the sentence for a WebSocket close code that ends the stream
+  if (code === 4401) return "Signed out: the access key was not accepted. Sign in again.";
+  if (code === 4000) return "Another phone connected and took over.";
+  if (code === 4503) return STOPPED_TEXT + ".";      // T237: the server is stopping (Stop in the app): no reconnect until a tap on Start
+  return "";
+}
+const STOPPED_TEXT = "Stopped. Start it again from the SecondLook app";      // T237: = LVSpeech.STOPPED_TEXT (T244: screen F's words)
+// T207: the standby screen's sentence, and the video input after `currentId` in `devices` (enumerateDevices() entries; wraps round).
+const STANDBY_TEXT = "Standby: another camera is in use. Tap to use this one.";
+function nextVideoInput(devices, currentId) {
+  const ins = (devices || []).filter((d) => d && d.kind === "videoinput" && d.deviceId);
+  if (ins.length < 2) return null;      // one lens: nothing to switch to
+  const i = ins.findIndex((d) => d.deviceId === currentId);
+  return ins[(i + 1) % ins.length];
+}
+function lensConstraints(deviceId, w, h, withAudio) {
+  return { video: { deviceId: { exact: deviceId }, width: { ideal: w }, height: { ideal: h } },
+           audio: withAudio ? { echoCancellation: false, noiseSuppression: false, autoGainControl: false } : false };
+}
+function canVibrate(nav) { return !!(nav && nav.vibrate && (!nav.userActivation || nav.userActivation.hasBeenActive)); }
+// T232 (B5): a phone or tablet releases the camera while the page is hidden; a computer keeps streaming (its camera page sits in a window or
+// tab next to the dashboard, which hides it).
+function isMobile(nav) {
+  const ua = (nav && nav.userAgent) || "";
+  if (nav && nav.userAgentData && typeof nav.userAgentData.mobile === "boolean" && nav.userAgentData.mobile) return true;
+  return /Android|iPhone|iPad|iPod|Mobile/.test(ua) || (!!nav && nav.platform === "MacIntel" && nav.maxTouchPoints > 1);
+}
+// ==== end helpers
+// ==== t213 helpers (T213): pure functions, run through node by tests/unit/test_pages_t213.py
+const listText = (xs) => (xs.length <= 1 ? xs.join("") : xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1]);
+// A2: a socket that stays silent for 3 pings, or whose send buffer stays over the cap for stallMs, is dead (a half-open socket after sleep keeps
+// readyState 1): onDead(ws) closes it and reconnects. env: now, setInterval, clearInterval, getWs, ping, onDead, pingMs, bufferedCap, stallMs.
+// T276: a tick that comes more than 1.5 s late (the page was stalled: its queued messages have not run yet) restarts the silence and pings;
+// it does not close. onDead(ws, info): info = {why: "silence" | "buffer", silence_ms, stall} (stall: one was detected during this silence).
+const GUARD_LATE_MS = 1500;
+function makeSocketGuard(env) {
+  let lastHeard = env.now(), overSince = 0, timer = null, lastTick = env.now(), lastStall = null;
+  function tick() {
+    const ws = env.getWs();
+    const now = env.now(), late = now - lastTick > env.pingMs + GUARD_LATE_MS;
+    lastTick = now;
+    if (!ws || ws.readyState !== 1) { overSince = 0; return; }
+    if (late) { lastHeard = now; lastStall = now; overSince = 0; env.ping(); return; }
+    if (ws.bufferedAmount > env.bufferedCap) { if (!overSince) overSince = now; } else overSince = 0;
+    const silent = now - lastHeard >= 3 * env.pingMs;
+    if (silent || (overSince && now - overSince >= env.stallMs)) {
+      const info = { why: silent ? "silence" : "buffer", silence_ms: Math.round(now - lastHeard), stall: lastStall !== null && lastStall >= lastHeard };
+      overSince = 0; lastHeard = now; env.onDead(ws, info); return;
+    }
+    env.ping();
+  }
+  return {
+    tick,
+    start() { lastHeard = lastTick = env.now(); overSince = 0; timer = env.setInterval(tick, env.pingMs); },
+    stop() { if (timer !== null) env.clearInterval(timer); timer = null; },
+    heard() { lastHeard = env.now(); },      // any message from the server: a pong, a status
+    opened() { lastHeard = env.now(); overSince = 0; },
+    visible() { lastHeard = env.now(); overSince = 0; env.ping(); },      // the page is back: the 3-ping clock starts now and a ping goes out at once
+  };
+}
+// A7: which screen speaks (mode auto | here | other | both; role "dash" | "phone"); auto: the phone speaks, a dashboard only when no phone camera is active
+const SPEAK_MODES = ["auto", "here", "other", "both"];
+function speakHere(mode, role, phoneCamActive) {
+  if (mode === "here" || mode === "both") return true;
+  if (mode === "other") return false;
+  return role === "dash" ? !phoneCamActive : true;
+}
+// A8, S5: a suspended or interrupted (iOS) context is resumed; the "Tap to enable sound" line shows while it is not running
+const audioNeedsResume = (s) => s === "suspended" || s === "interrupted";
+function resumeAudio(c) {
+  if (!c || !audioNeedsResume(c.state)) return false;
+  try { const p = c.resume(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* needs a tap */ }
+  return true;
+}
+const soundOverlayVisible = (c, wantsSound) => !!wantsSound && (!c || c.state !== "running");
+// S6: acknowledging the alert that is being spoken stops its speech
+function ackSpeech(state, id, reset) {
+  if (state.id !== id) return false;
+  state.id = null; reset();
+  return true;
+}
+// S8: the reconnect countdown and the auto-lock hint
+const reconnectText = (ms) => "Reconnecting in " + Math.max(1, Math.ceil(ms / 1000)) + " s";
+const wakeLockHint = (nav) => (nav && nav.wakeLock ? "" : "Turn off auto-lock in Settings, or the camera stops when the screen sleeps.");
+// L3: the rule labels an "instruction" message added, for "Added: ... [Undo]"
+function instructionLabels(ev) {
+  if (!ev || ev.type !== "instruction") return [];
+  const mode = ev.mode || (ev.plan && ev.plan.mode);
+  if (mode && mode !== "add" && mode !== "replace") return [];
+  const fromPlan = ev.plan && Array.isArray(ev.plan.watch) ? ev.plan.watch.map((w) => w.label) : [];
+  return (fromPlan.length ? fromPlan : ev.labels || []).filter(Boolean).map(String);
+}
+const addedText = (labels) => "Watching for: " + listText(labels);      // T244: screen F's words
+const EXAMPLES = ["Tell me when someone drinks", "Stop watching everything"];      // S2
+// T251 (T244 left it): one line per rule of the status message's `watch`; a rule whose person is out of view (T242: waiting) says so
+const waitingText = (who) => "Waiting for " + who + " to come back into view.";
+function ruleLines(watch) {
+  return (Array.isArray(watch) ? watch : []).map((w) => {
+    const who = w.scope && w.scope !== "everyone" ? w.scope : "";
+    return (who ? who + ": " : "") + w.label + (w.waiting === true && who ? " - " + waitingText(who) : "");
+  });
+}
+// ==== end t213 helpers
+function renderRuleList(watch) {
+  const ul = $("rulelist"), lines = ruleLines(watch);
+  ul.textContent = "";
+  for (const t of lines) { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); }
+  ul.classList.toggle("hidden", !lines.length);
+}
+
+const MOBILE = isMobile(navigator);      // T232
+// T204: the phone's IANA zone goes with the spoken text, so an answer's times are in the asker's zone.
+const TZ = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { return ""; } })();
+
+function wsUrl() {
+  const scheme = location.protocol === "https:" ? "wss" : "ws";
+  return `${scheme}://${location.host}/ws/cam`;      // the session cookie is sent with the socket
+}
+
+// ---------------------------------------------------------------- camera
+async function openCamera() {
+  closeCamera();      // a phone opens one camera at a time: the old one goes first (also when flipping)
+  stream = await navigator.mediaDevices.getUserMedia(lensId ? lensConstraints(lensId, RES[0], RES[1], AUDIO_ON) : cameraConstraints(facing, RES[0], RES[1], AUDIO_ON));
+  // T244 (C-87): a camera track that ends (another app took the camera, a driver reset) is opened again once by itself; then [Start again]
+  stream.getVideoTracks().forEach((t) => { t.onended = () => { if (running && !paused) trackEnded(); }; });
+  countLenses();
+  video.srcObject = stream;
+  await video.play();
+  $("idle").style.display = "none";
+  if (AUDIO_ON) startAudio();
+}
+function closeCamera() {
+  stopAudio();
+  if (stream) stream.getTracks().forEach((t) => { t.onended = null; t.stop(); });
+  stream = null; video.srcObject = null; $("idle").style.display = "flex";
+}
+
+// ---------------------------------------------------------------- socket
+// T244 (C-78): a network gap does not stop the page: the camera stays open and the socket is tried again (LinkGuard: 1 s, then every 8 s,
+// then every 30 s, for 10 minutes), at once on "online" and when the page becomes visible. Only the server's word stops it ({"type":"stopping"},
+// close 4503), a closed session signs out (close 4401: the sign-in form once), and another phone that took over (4000) ends the stream.
+let retryAt = 0, reconnecting = false;
+function connect() {
+  clearTimeout(retryTimer);
+  if (!running || (link && !link.allowed())) return;
+  reconnecting = false;
+  if (!link || !link.down) setConn("wait", "Connecting");
+  const w = new WebSocket(wsUrl());
+  ws = w;
+  w.binaryType = "arraybuffer";
+  w.onopen = () => {
+    sender.resetSeq(); aseq = 0; heardPong = false; setStandby(false); updateMic();      // the server says "standby" when another camera is active
+    guard.opened();
+    w.send(JSON.stringify({ type: "hello", device: deviceName(navigator.userAgent), w: video.videoWidth, h: video.videoHeight, cam_id: (() => { try { return sessionStorage.lvCamId || (sessionStorage.lvCamId = "c" + Math.random().toString(36).slice(2, 12)); } catch (e) { return undefined; } })(), ack_each: true }));      // T278: an ack per frame (capture.js)
+    if (paused) sendPaused(true);
+    sentLocked = null; reportSound();      // T250 (C-32)
+    ping();
+    if (how) how.resub();      // T228
+  };
+  w.onmessage = (e) => { if (ws !== w) return; guard.heard(); if (typeof e.data === "string") onMessage(JSON.parse(e.data)); };
+  w.onclose = (e) => { if (ws !== w) return; afterClose(e.code); };
+  w.onerror = () => {};
+}
+// C-87: "Live" only once the server answered (a pong or a status), not when the socket opened
+function answered() {
+  if (heardPong) return;
+  heardPong = true;
+  if (link) link.ok();
+  if (window.LVLog) { LVLog.state("link", "live"); if (window.__lvStartT) { LVLog.timing("time_to_live", performance.now() - window.__lvStartT); window.__lvStartT = 0; } }
+  showCover(null);
+  if (running && !paused && !standby) { setConn("on", "Live"); say(""); }
+}
+// the socket is gone (closed by the server, the network, or the guard): the end of the stream, or another try after a wait
+function afterClose(code) {
+  ws = null; updateMic();
+  if (code === 4000) { setConn("", "Replaced"); say(closeText(code)); stop(true); return; }
+  if (!running) return;
+  if (link && link.closed(code)) return;      // T237: the server's word (4503), a closed session (4401), or 10 minutes without the server: onStop
+  if (!link && closeText(code)) { setConn("", "Stopped"); say(closeText(code)); stop(true); return; }
+  const wait = link ? link.nextDelay() : 8000;
+  reconnecting = !paused; retryAt = performance.now() + wait;      // S8: the line counts down
+  setConn("wait", paused ? "Camera paused" : link && link.fails <= 1 ? "Reconnecting" : "No connection");
+  if (!paused && link && link.fails > 1) showCover("offline");
+  retryTimer = setTimeout(connect, wait);
+}
+setInterval(() => {
+  if (!reconnecting || !running) return;
+  const left = retryAt - performance.now();
+  if (cover === "offline") $("covertext").textContent = V ? V.offlineText(left) : "No connection.";
+  else setConn("wait", reconnectText(left));
+}, 500);
+function tryNow() {      // C-78: "Try now", the network is back, the page is visible again
+  if (!running || paused || (ws && ws.readyState <= 1) || (link && !link.allowed())) return;
+  clearTimeout(retryTimer); connect();
+}
+window.addEventListener("online", tryNow);
+function ping() {
+  if (ws && ws.readyState === 1) ws.send(JSON.stringify({ type: "ping", t_ms: performance.now(), rtt_ms: rtt }));
+}
+// T250 (C-32, T243): {"type":"sound","locked":bool} when this page can or cannot speak an alert (Sound off: another page speaks it)
+let sentLocked = null;
+function reportSound() {
+  let locked = true;
+  try { locked = !soundOn(); } catch (e) { return; }      // before the voice is set up: sent at the next change or connect
+  if (!locked && speaker.checkLock && speaker.checkLock()) locked = true;      // T251 (C-32): no tap yet, or play() refused (onLock)
+  if (locked === sentLocked || !ws || ws.readyState !== 1) return;
+  ws.send(JSON.stringify({ type: "sound", locked })); sentLocked = locked;
+}
+function sendPaused(p) {      // A18: a hidden page tells the server, so the dashboard shows "Camera paused" and not a live camera
+  if (ws && ws.readyState === 1) ws.send(JSON.stringify({ type: "paused", paused: !!p }));
+}
+// A2: no message for 3 pings, or a send buffer stuck over the cap for 3 s: the socket is dropped and opened again
+const guard = makeSocketGuard({
+  now: () => performance.now(), setInterval: (f, ms) => setInterval(f, ms), clearInterval: (t) => clearInterval(t),
+  getWs: () => ws, ping, pingMs: PING_MS, bufferedCap: MAX_BUFFERED, stallMs: 3000,
+  onDead: (w, info) => {
+    if (window.LVLog && info) LVLog.add("ws_silence", info);      // T276: the silence in ms, why, and whether a stall was detected
+    w.onclose = null; w.onmessage = null; try { w.close(); } catch (e) { /* gone */ } afterClose(1006); },
+});
+function setStandby(on) {
+  if (standby === on) return;
+  standby = on;
+  $("standby").classList.toggle("on", on);
+  $("standby").textContent = on ? STANDBY_TEXT : "";
+  if (running && !paused) setConn(on ? "wait" : "on", on ? "Standby" : "Live");
+  if (!on) { sender.resetSeq(); ping(); }      // a new session on the server: the sequence starts again, the clock offset is measured at once
+}
+$("standby").onclick = () => { if (ws && ws.readyState === 1) ws.send(JSON.stringify({ type: "use" })); };
+// T244 (C-22): the lens changed on the same socket: the server resets the loop (no window spans two views, no track of the other view)
+function sendLens() { if (window.LVLog) LVLog.state("lens", "changed"); if (ws && ws.readyState === 1) ws.send(JSON.stringify({ type: "lens" })); }
+// T244 (C-85): the "Other camera" button only where there is another camera
+async function countLenses() {
+  try {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
+    const n = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === "videoinput").length;
+    $("flip").classList.toggle("hidden", n < 2);
+  } catch (e) { /* not allowed yet */ }
+}
+// T207: the next video input after the one in use (a laptop with several webcams, a phone's lenses)
+async function nextLens() {
+  if (!running || paused || !navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
+  const cur = stream && stream.getVideoTracks()[0] ? stream.getVideoTracks()[0].getSettings().deviceId : lensId;
+  const nxt = nextVideoInput(await navigator.mediaDevices.enumerateDevices(), cur);
+  if (!nxt) { say("This device has only one camera."); return; }
+  const before = lensId;
+  lensId = nxt.deviceId;
+  try { await openCamera(); say(""); sendLens(); }
+  catch (e) {
+    lensId = before;
+    say("That camera did not open. " + cameraErrorText(e && e.name, window.isSecureContext, navigator.userAgent));
+    try { await openCamera(); } catch (e2) { stop(true); }
+  }
+}
+function onCommand(cmd) {
+  if (cmd === "next_lens") nextLens();
+  else if (cmd === "start") start(false);
+  else if (cmd === "stop") stop();
+}
+let engineNote = "";      // T236: the last engine status shown
+// T237: the page stops (camera off, no reconnect) and says so; only a tap connects again
+function stopLink(extra) {
+  if (link) link.stopping();
+  setConn("", "Stopped"); stop(true); say(STOPPED_TEXT + "." + (extra || ""));
+  showCover("stopped");
+}
+// T244: the states over the picture: "offline" (No connection. Trying again in 8 s. [Try now]), "stopped" (Stopped. [Open the app]),
+// "signed_out" (Signed out. [Sign in]), "unreachable" ([Try again]), "track" (The camera stopped. [Start again]), null
+let cover = null;
+function showCover(kind) {
+  cover = kind;
+  const c = $("cover"), b = $("coverbtn"), app = $("coverapp");
+  c.classList.toggle("on", !!kind);
+  app.classList.add("hidden"); b.classList.remove("hidden");
+  if (!kind) return;
+  if (kind === "offline") { $("covertext").textContent = V ? V.offlineText(retryAt - performance.now()) : "No connection."; b.textContent = "Try now"; b.onclick = tryNow; }
+  else if (kind === "stopped") {
+    $("covertext").textContent = STOPPED_TEXT + ".";
+    b.classList.add("hidden");
+    if (controlUrl) { app.href = controlUrl; app.classList.remove("hidden"); }
+  } else if (kind === "signed_out") { $("covertext").textContent = "Signed out."; b.textContent = "Sign in"; b.onclick = () => location.assign("/cam"); }
+  else if (kind === "unreachable") { $("covertext").textContent = (V ? V.UNREACHABLE_TEXT : "No connection") + "."; b.textContent = "Try again"; b.onclick = () => { showCover(null); start(false); }; }
+  else if (kind === "track") { $("covertext").textContent = "The camera stopped."; b.textContent = "Start again"; b.onclick = () => { showCover(null); stop(true); start(false); }; }
+}
+function onLinkStop(why) {      // LinkGuard's onStop
+  if (why === "server") { stopLink(""); return; }
+  stop(true);
+  if (why === "signed_out") {
+    setConn("", "Signed out");
+    if (V && V.signInOnce(sessionStorage, "/cam", (p) => location.assign(p))) return;      // C-77: the sign-in form, once
+    showCover("signed_out");
+  } else { setConn("", "No connection"); showCover("unreachable"); }
+}
+// multi-camera (docs/MULTICAM_DESIGN.md step 7): the slot this page was given (the "active" message); the rule and focus calls act on it
+let camSlot = 0;
+function camApi(path) { return camSlot > 0 ? path + (path.includes("?") ? "&" : "?") + "cam=" + camSlot : path; }
+function onMessage(m) {
+  if (m.type === "stopping") { stopLink(""); return; }      // T237: Stop was pressed in the app
+  if (m.type === "ack") { sender.ack(m.seq); return; }      // T278: the frame round trip and the frames in flight (capture.js)
+  if (m.type === "pong" || m.type === "status") answered();
+  if (m.type === "standby") setStandby(true);
+  else if (m.type === "active") { camSlot = Number.isInteger(m.slot) && m.slot > 0 ? m.slot : 0; setStandby(false); }
+  else if (m.type === "camera_cmd") onCommand(m.cmd);
+  else if (m.type === "pong") { rtt = performance.now() - m.t_ms; $("rtt").textContent = Math.round(rtt) + " ms"; if (window.LVLog) LVLog.rtt(rtt); clockSample(m); }
+  else if (m.type === "status") {
+    $("rules").textContent = m.rules; $("people").textContent = m.people; $("fps").textContent = m.fps_in.toFixed(1);
+    if (Array.isArray(m.watch)) renderRuleList(m.watch);      // T251
+    showRates(m.rates);      // T238
+    sttOn = m.stt !== false; updateMic();
+    if (typeof m.control_url === "string" && /^https?:\/\//.test(m.control_url)) controlUrl = m.control_url;      // C-82
+    if (typeof m.engine_note === "string" && m.engine_note !== engineNote) {      // T236: shown, not spoken
+      engineNote = m.engine_note; say(engineNote ? "Server: " + engineNote : "");
+    }
+  }
+  else if (m.type === "alert") showAlert(m);
+  else if (m.type === "alert_ack") ackedElsewhere(m.id);      // C-84
+  else if (m.type === "instruction") {
+    pendingDone();
+    const txt = (V && V.confirmText(m)) || (m.text ? "Updated: " + m.text : "");
+    if (V && V.confirmText(m)) say(V.confirmText(m));
+    if (txt) pushCamFeed("answer", txt);
+    offerUndo(m);
+  }      // T237: the rule confirmation as text only
+  else if (m.type === "plan_error") {      // T191: the reason (m.say, else the generic sentence) is shown (T237: not read aloud: an error)
+    const why = m.say || m.error || (V ? V.confirmText(m) : "");
+    if (why) say(why);
+    if (why) { pushCamFeed("alert", why); setAssistOpen(true); }
+  }
+  else if (m.type === "memory_answer") onAnswer(m);      // C-33
+  else if (m.type === "transcript") onTranscript(m);
+  else if (m.type === "error") say("Server: " + m.reason);
+  else if ((m.type === "overlay" || m.type === "decision") && how) how.onMessage(m);      // T228
+}
+// T244 (C-33): the answer to a question; the page that asked (asker: true) shows it and speaks it whatever its sound switch says
+function setAssistOpen(on) {
+  $("assist-sheet").classList.toggle("hidden", !on);
+  $("assistbtn").setAttribute("aria-expanded", String(on));
+}
+$("assistbtn").onclick = () => setAssistOpen($("assist-sheet").classList.contains("hidden"));
+$("assistclose").onclick = () => setAssistOpen(false);
+function pushCamFeed(kind, body) {
+  const f = $("cam-feed"); if (!f || !body) return;
+  const d = document.createElement("div");
+  d.className = "cam-msg " + (kind || "answer");
+  d.textContent = body;
+  f.appendChild(d);
+  while (f.children.length > 30) f.removeChild(f.firstChild);
+  f.scrollTop = f.scrollHeight;
+}
+function onAnswer(m) {
+  if (m.asker === false) return;
+  pendingDone();
+  say(m.answer || "");
+  pushCamFeed("answer", m.answer || "");
+  if (m.asker === true) setAssistOpen(true);
+  if (m.asker === true || m.voice) announce("answer", m.say || m.answer, null, m.asker === true);
+}
+
+// ---------------------------------------------------------------- T228: "Show how it works" (static/overlay.js; off by default, remembered)
+// The masks and boxes are drawn on a canvas over the live picture, the decisions are in a bottom sheet. They belong to a frame the server
+// processed a moment ago, so on this page they trail the picture by the server's delay; the dashboard draws them on the matching frame.
+function videoRect() {      // where the picture is inside #view (object-fit: contain)
+  const view = $("view"), W = view.clientWidth, H = view.clientHeight, vw = video.videoWidth || 640, vh = video.videoHeight || 480;
+  const s = Math.min(W / vw, H / vh), w = vw * s, h = vh * s;
+  return { x: (W - w) / 2, y: (H - h) / 2, w, h };
+}
+async function pickPerson(t) {      // a tap on a person in the picture: the select flow of the dashboard (POST /api/focus/select)
+  try {
+    const r = await fetch(camApi("/api/focus/select"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(t.id != null ? { id: t.id } : t) });
+    const j = await r.json().catch(() => ({}));
+    say(r.ok ? "Named " + j.person + ". Now say: Watch " + j.person + " for drinking." : "Could not select: " + (j.detail || r.status));
+  } catch (e) { say("Could not select: no connection."); }
+}
+// T244 (C-85): a person can be tapped always (it needed "Show how it works" first): without the overlay the server finds the person under the
+// point in the picture, as for a click on the dashboard ({x, y, disp_w, disp_h} in the picture's own box)
+if (window.LVLog) LVLog.reportButton($("reportbtn"), $("reportmsg"));      // T251: "Report a problem"
+$("video").addEventListener("click", (e) => {
+  if (!running || paused || standby || (how && how.isOn())) return;      // with the overlay on, its own hit test answers
+  const v = $("view").getBoundingClientRect(), r = videoRect();
+  const x = e.clientX - v.left - r.x, y = e.clientY - v.top - r.y;
+  if (x < 0 || y < 0 || x > r.w || y > r.h) return;
+  pickPerson({ x, y, disp_w: r.w, disp_h: r.h });
+});
+const how = window.LVOverlay ? LVOverlay.create({
+  stage: $("view"), before: $("idle"), panel: $("sheetbody"), rect: videoRect, onPick: pickPerson,
+  send: (m) => { if (ws && ws.readyState === 1) ws.send(JSON.stringify(m)); },
+  onToggle: (on) => {
+    $("how").setAttribute("aria-pressed", String(on)); $("sheet").classList.toggle("hidden", !on);
+    if (on) how.resize();
+  },
+}) : null;
+if (how) {
+  $("how").classList.remove("hidden");
+  $("how").onclick = () => how.setOn(!how.isOn());
+  // T230: the sheet's size and fold are remembered on this phone
+  const SHEET_KEY = "lv-cam-sheet", SHEET_MIN = 20, SHEET_MAX = 58;      // % of the picture's height
+  const sheetState = { folded: false, h: 50 };
+  try {
+    const sv = JSON.parse(localStorage.getItem(SHEET_KEY) || "null");
+    if (sv && typeof sv.folded === "boolean") sheetState.folded = sv.folded;
+    if (sv && Number.isFinite(sv.h)) sheetState.h = Math.min(SHEET_MAX, Math.max(SHEET_MIN, sv.h));
+  } catch (e) { /* none */ }
+  const applySheet = (save) => {
+    $("sheet").classList.toggle("folded", sheetState.folded);
+    $("sheet").style.setProperty("--sheet-h", String(sheetState.h));
+    $("sheetfold").textContent = sheetState.folded ? "Show" : "Hide";
+    $("sheetfold").setAttribute("aria-expanded", String(!sheetState.folded));
+    if (save) { try { localStorage.setItem(SHEET_KEY, JSON.stringify(sheetState)); } catch (e) { /* private mode */ } }
+    how.resize();
+  };
+  const fold = () => { sheetState.folded = !sheetState.folded; applySheet(true); };
+  $("sheetfold").onclick = fold;
+  let drag = null;
+  $("sheetgrip").addEventListener("pointerdown", (e) => {
+    drag = { y: e.clientY, moved: false };
+    try { $("sheetgrip").setPointerCapture(e.pointerId); } catch (err) { /* none */ }
+  });
+  $("sheetgrip").addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    if (Math.abs(e.clientY - drag.y) > 6) drag.moved = true;
+    if (!drag.moved) return;
+    const r = $("view").getBoundingClientRect();
+    sheetState.folded = false;
+    sheetState.h = Math.round(Math.min(SHEET_MAX, Math.max(SHEET_MIN, ((r.bottom - e.clientY) / r.height) * 100)));
+    applySheet(false);
+  });
+  const endDrag = () => { if (drag && drag.moved) applySheet(true); else if (drag) fold(); drag = null; };      // a tap on the handle folds / unfolds
+  $("sheetgrip").addEventListener("pointerup", endDrag);
+  $("sheetgrip").addEventListener("pointercancel", () => { drag = null; });
+  applySheet(false);
+  setInterval(() => { if (how.isOn()) $("sheetn").textContent = how.rows().size ? how.rows().size + " rule" + (how.rows().size === 1 ? "" : "s") : ""; }, 1000);
+  how.setOn(LVOverlay.saved(), true);
+}
+
+// ---------------------------------------------------------------- frames
+// T244 (C-85): the frames go through static/capture.js (LVCapture.createSender), the code the dashboard's own camera uses too: the canvas,
+// the JPEG, the framing and the back-pressure (a frame only while less than FRAME_BUFFERED waits in the socket's buffer) live there.
+const sender = LVCapture.createSender({ video, canvas, fps: FPS, quality: QUALITY, getWs: () => ws,
+  ready: () => running && !paused && !standby, gate: q.get("gate") === "1",
+  onGate: (still) => $("gatenote").classList.toggle("hidden", !still), onSent: (n) => { sent = n; $("sent").textContent = n; } });
+function grab() { sender.grab(); }
+
+// ---------------------------------------------------------------- audio (T183, off unless the page is opened with ?audio=1)
+// 16 kHz mono int16 chunks of about 250 ms on the same socket: 4-byte header length, JSON {type:"audio", seq, t_capture_ms,
+// rate, n}, then n little-endian int16 samples. t_capture_ms is the phone clock (performance.now) at the first sample.
+function startAudio() {
+  if (window.LVLog) LVLog.state("ptt", "down");
+  if (!stream || !stream.getAudioTracks().length) { say("No microphone: audio is off."); return; }
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  actx = new Ctx();
+  const ratio = actx.sampleRate / AUDIO_RATE;
+  aproc = actx.createScriptProcessor(4096, 1, 1);
+  asrc = actx.createMediaStreamSource(new MediaStream(stream.getAudioTracks()));
+  aproc.onaudioprocess = (e) => {
+    const x = e.inputBuffer.getChannelData(0);
+    if (!abuf.length) aStartMs = performance.now() - (x.length / actx.sampleRate) * 1000;
+    const n = Math.floor(x.length / ratio);
+    for (let j = 0; j < n; j++) {
+      const lo = Math.floor(j * ratio), hi = Math.max(lo + 1, Math.floor((j + 1) * ratio));
+      let s = 0; for (let i = lo; i < hi && i < x.length; i++) s += x[i];
+      abuf.push(Math.max(-32768, Math.min(32767, Math.round((s / (hi - lo)) * 32767))));
+    }
+    if (abuf.length >= AUDIO_CHUNK) sendAudio();
+  };
+  asrc.connect(aproc); aproc.connect(actx.destination);      // the output is silent (the output buffer is never written)
+}
+function sendAudio() {
+  const pcm = Int16Array.from(abuf); abuf = [];
+  if (!running || !ws || ws.readyState !== 1 || ws.bufferedAmount > MAX_BUFFERED) return;      // behind: this chunk is lost
+  const head = new TextEncoder().encode(JSON.stringify({ type: "audio", seq: aseq++, t_capture_ms: aStartMs, rate: AUDIO_RATE, n: pcm.length }));
+  const prefix = new Uint8Array(4);
+  new DataView(prefix.buffer).setUint32(0, head.length, false);
+  ws.send(new Blob([prefix, head, pcm]));
+}
+function stopAudio() {
+  if (window.LVLog && asrc) LVLog.state("ptt", "up");
+  if (aproc) { aproc.disconnect(); aproc.onaudioprocess = null; aproc = null; }
+  if (asrc) { asrc.disconnect(); asrc = null; }
+  if (actx) { actx.close(); actx = null; }
+  abuf = [];
+}
+
+// ---------------------------------------------------------------- alerts
+function audioCtx() {
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    if (!audio.onstatechange) audio.onstatechange = updateSoundOverlay;
+    resumeAudio(audio);      // A8: suspended, and iOS's interrupted (a call, the lock screen)
+  } catch (e) { audio = null; }
+  return audio;
+}
+// S5: while the phone should make sound and the context is not running, a big tap target says so
+function updateSoundOverlay() {
+  $("soundtap").classList.toggle("hidden", !soundOverlayVisible(audio, running && speaker && speaker.enabled && speaksHere()));
+  reportSound();      // T250: the switch (setSound) and the unlock both pass here
+}
+$("soundtap").onclick = () => { unlockSound(); updateSoundOverlay(); };
+setInterval(updateSoundOverlay, 1000);
+function beep() {
+  if (micHeld) return;      // T235: a chime in the microphone garbles the recording (the echo canceller)
+  try {
+    const c = audioCtx();
+    if (!c) return;
+    const o = c.createOscillator(), g = c.createGain();
+    o.frequency.value = 880; g.gain.value = 0.2; o.connect(g); g.connect(c.destination);
+    o.start(); o.stop(c.currentTime + 0.25);
+    lastChimeAt = performance.now();      // L1: alert_seen sound_ms
+  } catch (e) { /* no audio */ }
+}
+// iOS plays sound and speech only after a touch: the first touch anywhere on the page unlocks both (a silent buffer, an empty utterance).
+function unlockSound() {
+  if (window.LVLog) LVLog.state("sound", "unlocked");
+  const c = audioCtx();
+  try { if (c) { const s = c.createBufferSource(); s.buffer = c.createBuffer(1, 1, 22050); s.connect(c.destination); s.start(0); } } catch (e) { /* none */ }
+  if (speaker && speaker.enabled) speaker.setEnabled(true);
+}
+for (const t of ["touchend", "pointerup", "click"]) document.addEventListener(t, unlockSound, { once: true, passive: true });
+const MAX_SHOWN = 4;       // T176: every alert gets its own line (newest first); one banner showed only the last
+// T244 (C-84): the banner stays until it is tapped (BANNER_MS at most; it went after 20 s), the last LIST_MAX alerts are under "Alerts (n)", and
+// a tap is an acknowledgement every device sees (POST /api/alerts/<id>/ack; the server's alert_ack event). (C-35): "Mute this for 10 min".
+const BANNER_MS = 60000, LIST_MAX = 20;
+const alertList = [];      // newest first: {id, rule, person, scope, sentence, at, acked}
+function renderAlertList() {
+  const box = $("alist");
+  box.replaceChildren();
+  for (const a of alertList) {
+    const d = document.createElement("div");
+    d.className = a.acked ? "acked" : "";
+    d.textContent = (V ? V.alertText(a) : a.rule) + " · " + new Date(a.at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false });
+    box.appendChild(d);
+  }
+  if (!alertList.length) { const d = document.createElement("div"); d.textContent = "No alerts yet."; box.appendChild(d); }
+  $("alertsbtn").textContent = "Alerts (" + alertList.length + ")";
+}
+$("alertsbtn").onclick = () => {
+  const open = $("alist").classList.toggle("hidden") === false;
+  $("alertsbtn").setAttribute("aria-expanded", String(open));
+  renderAlertList();
+};
+$("detailsbtn").onclick = () => {
+  const open = $("details").classList.toggle("hidden") === false;
+  $("detailsbtn").setAttribute("aria-expanded", String(open));
+};
+// Latency study L1: the server's monotonic clock against performance.now() (offset = server_ms - (t_send + rtt / 2), the median of the
+// last 9 pongs), and the {"type":"alert_seen","clock":"mono"} report of each new alert: received, shown (next frame), chimed.
+const clockOffs = [];
+let lastChimeAt = -Infinity;
+function clockSample(m) {
+  if (!Number.isFinite(m.server_ms) || !Number.isFinite(m.t_ms) || !Number.isFinite(rtt) || rtt < 0) return;
+  clockOffs.push(m.server_ms - (m.t_ms + rtt / 2));
+  while (clockOffs.length > 9) clockOffs.shift();
+}
+function clockOffset() {
+  if (!clockOffs.length) return null;
+  const v = clockOffs.slice().sort((x, y) => x - y), k = v.length >> 1;
+  return v.length % 2 ? v[k] : (v[k - 1] + v[k]) / 2;
+}
+function reportSeen(id, recvAt) {
+  requestAnimationFrame(() => {
+    const off = clockOffset();
+    if (off === null || !ws || ws.readyState !== 1) return;
+    const msg = { type: "alert_seen", id: String(id), clock: "mono", recv_ms: Math.round(recvAt + off), render_ms: Math.round(performance.now() + off),
+      offset_ms: Math.round(off) };
+    if (lastChimeAt >= recvAt) msg.sound_ms = Math.round(lastChimeAt + off);
+    try { ws.send(JSON.stringify(msg)); } catch (e) { /* closing */ }
+  });
+}
+function showAlert(a) {
+  const recvAt = performance.now();
+  const first = !a.replay && !seenAlerts.has(a.id);      // a replayed alert (sent again after a reconnect) is shown, not announced
+  seenAlerts.set(a.id, true);
+  let item = alertList.find((x) => x.id === a.id);
+  if (!item) { item = { id: a.id, rule: a.rule, person: a.person, scope: a.scope, at: Date.now(), acked: false }; alertList.unshift(item); alertList.length = Math.min(alertList.length, LIST_MAX); }
+  item.sentence = a.sentence || item.sentence;
+  renderAlertList();
+  const b = $("banner");
+  let line = b.querySelector('[data-id="' + CSS.escape(String(a.id)) + '"]');      // the sentence re-sends an alert with the same id
+  if (!line) {
+    line = document.createElement("div");
+    line.dataset.id = String(a.id);
+    b.insertBefore(line, b.firstChild);
+    while (b.children.length > MAX_SHOWN) b.removeChild(b.lastChild);
+  }
+  line.textContent = (V ? V.alertText(a) : a.rule || "Alert") + " · " + new Date(item.at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false });
+  if (a.sentence) { const s = document.createElement("small"); s.textContent = a.sentence; line.appendChild(s); }
+  const mute = document.createElement("button");
+  mute.type = "button"; mute.className = "bmute";
+  mute.textContent = announcer && announcer.muted(a) ? "Muted for 10 min" : "Mute this for 10 min";
+  mute.onclick = (ev) => { ev.stopPropagation(); if (announcer) announcer.mute(a); mute.textContent = "Muted for 10 min"; };
+  line.appendChild(mute);
+  b.style.display = "block";
+  if (first) {
+    pushCamFeed("alert", (V ? V.alertText(a) : a.rule || "Alert") + (a.sentence ? " — " + a.sentence : ""));
+    if (canVibrate(navigator)) navigator.vibrate([250, 120, 250]);
+    // T237: through the announcer (the allow-list, the repeat steps, the mutes); the chime comes before the sentence.
+    // T244 (C-83): the server names the one screen that speaks (a.speak); an older server: this phone speaks unless it is a laptop
+    if (speaksHere(a) && announce("alert", V ? V.alertText(a) : a.rule || "Alert", a) === "spoken") ackState.id = a.id;
+    reportSeen(a.id, recvAt);
+  }
+  clearTimeout(showAlert.timer);
+  showAlert.timer = setTimeout(() => { b.style.display = "none"; b.replaceChildren(); }, BANNER_MS);
+}
+// S6: a tap on the banner acknowledges: it goes away and the sentence being spoken stops (T244: and every device is told)
+const ackState = { id: null };
+function resetSpeech() { if (!speaker) return; const on = speaker.enabled; speaker.setEnabled(false); if (on) speaker.setEnabled(true); }
+function ackedElsewhere(id) {      // an alert_ack event: OK was pressed on this or another device
+  const item = alertList.find((x) => String(x.id) === String(id));
+  if (item) { item.acked = true; renderAlertList(); }
+  const line = $("banner").querySelector('[data-id="' + CSS.escape(String(id)) + '"]');
+  if (line) line.remove();
+  if (!$("banner").children.length) $("banner").style.display = "none";
+  if (String(ackState.id) === String(id)) ackSpeech(ackState, ackState.id, resetSpeech);
+}
+$("banner").onclick = () => {
+  const ids = [...$("banner").children].map((n) => n.dataset.id);
+  $("banner").style.display = "none"; $("banner").replaceChildren();
+  if (ids.includes(String(ackState.id))) ackSpeech(ackState, ackState.id, resetSpeech);
+  for (const id of ids) {
+    const item = alertList.find((x) => String(x.id) === id);
+    if (item) item.acked = true;
+    fetch("/api/alerts/" + encodeURIComponent(id) + "/ack", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" }).catch(() => {});
+  }
+  renderAlertList();
+};
+renderAlertList();
+
+// ---------------------------------------------------------------- voice (T187)
+// Hold the mic button: the recording goes over this socket as a "speech" message (4-byte header length, JSON {type, seq, mime,
+// dur_ms}, the audio); the server answers {type:"transcript", seq, text, stt_s} or {type:"transcript", seq, error}. The text sits in
+// the instruction box for 2 s (Cancel stops it), then goes the way typed text goes: POST /api/instruct.
+// T206: the recording type is chosen by the voice module (webm/opus in Chrome, mp4 in Safari); the microphone is asked for on the first
+// press only; touch handlers below keep the long-press menu, text selection and the iOS magnifier away from the button.
+const V = window.LVSpeech || null;
+const link = V && V.LinkGuard ? new V.LinkGuard({ onStop: (why) => onLinkStop(why) }) : null;      // T237: after Stop nothing reconnects until Start is tapped (T244: a gap is retried, C-78)
+let sttOn = true, sseq = 0, preview = null, ptt = null, micHeld = false;      // T235: micHeld = push-to-talk is recording
+const chimeFirst = (text) => { if (!announcer || !announcer.chimeBefore(text)) return 0; beep(); return 350; };      // T237: before an alert only
+// T208: the server's Kokoro voice (LVVoice: say / enabled / setEnabled / available as the old V.Speaker); the browser voice when voice_out.js is missing
+// T251 (T244 left it, C-32): a locked sound is reported on /ws/cam ({"type":"sound","locked":true}), and locked:false once sound plays
+const speaker = window.LVVoice ? LVVoice.configure({ audioContext: audioCtx, chime: chimeFirst, onLock: () => reportSound() }) : (V ? new V.Speaker({ enabled: false, chime: chimeFirst }) : null);
+// T237: every sound of this page goes through announce(kind, text, alert, force) (LVSpeech.Announcer: the allow-list, T244: the repeat steps
+// 20 s / 60 s / 300 s, four a minute, the mutes; kept across a reload). force: the answer to this page's own question (C-33).
+const announceStore = { get: () => { try { return JSON.parse(localStorage.getItem("lv-cam-announce") || "null"); } catch (e) { return null; } },
+  set: (o) => { try { localStorage.setItem("lv-cam-announce", JSON.stringify(o)); } catch (e) { /* private mode */ } } };
+const announcer = V && V.Announcer ? new V.Announcer({ say: (t, force) => !!(speaker && (speaker.enabled || force) && speaker.say(t, force)), chime: () => { if (micHeld || !soundOn()) return false; beep(); return true; }, store: announceStore }) : null;
+const announce = (kind, text, a, force) => (announcer ? announcer.announce(kind, text, a, force) : (kind === "alert" ? (beep(), "chimed") : false));
+if (window.LVVoice && speaker === LVVoice.instance) LVVoice.bindPicker($("voice"), speaker, (t) => announce("sample", t)); else $("voice").classList.add("hidden");
+function updateMic() {
+  $("mic").disabled = !V || !running || !ws || ws.readyState !== 1 || !sttOn;
+  $("mic").title = !sttOn ? "Speech recognition is off on the server" : "";
+  $("mic").hidden = !sttOn;      // T282 (Decision 51): the server says speech recognition is off: no push-to-talk button
+}
+// T244 (C-83): one "Sound" switch; which screen speaks an alert is the server's choice (the alert's speak field, C-32). An older server sends
+// no speak field: this page speaks (the phone), unless it runs on a computer (a laptop camera page starts with Sound off).
+let soundPref = null;
+const soundOn = () => !!(speaker && speaker.enabled);
+const speaksHere = (a) => !standby && soundOn() && (!a || typeof a.speak !== "boolean" || a.speak);
+// L3: "Watching for: ... [Undo]" for 5 s after an instruction from this page (Undo calls the rule-remove route); S2: one-tap examples
+let lastSubmitAt = 0, undoTimer = null;
+function offerUndo(m) {
+  const labels = instructionLabels(m);
+  if (!labels.length || Date.now() - lastSubmitAt > 15000) return;
+  lastSubmitAt = 0;
+  $("undotext").textContent = addedText(labels);
+  $("undo").classList.remove("hidden");
+  $("undobtn").onclick = async () => {
+    clearTimeout(undoTimer); $("undo").classList.add("hidden");
+    try { for (const label of labels) await fetch(camApi("/api/rules/remove"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ label }) }); say("Removed."); }
+    catch (e) { say("Undo failed: " + e.message); }
+  };
+  clearTimeout(undoTimer);
+  undoTimer = setTimeout(() => $("undo").classList.add("hidden"), 5000);
+}
+for (const t of EXAMPLES) {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = t;
+  b.onclick = () => submitInstruction(t);
+  $("chips").appendChild(b);
+}
+async function submitInstruction(text) {
+  text = (text || "").trim();
+  if (!text) return;
+  if (window.LVLog) LVLog.instr("instruction", text);      // T251 (C-31): its length and a hash only
+  lastSubmitAt = Date.now();
+  say("Adding: " + text);      // T220: at once; the instruction message turns it into "Watching for: ... [Undo]" (pendingDone), a plan_error replaces it
+  setTimeout(pendingDone, 20000);
+  try {
+    const r = await fetch(camApi("/api/instruct"), { method: "POST", headers: { "Content-Type": "application/json", ...(TZ ? { "X-LV-Tz": TZ } : {}) }, body: JSON.stringify({ text, tz_offset_min: new Date().getTimezoneOffset() }) });
+    if (!r.ok) { lastSubmitAt = 0; let j = null; try { j = await r.json(); } catch (e) { /* no body */ } say("Instruction failed: " + ((j && j.detail) || r.status)); return; }
+    $("itext").value = "";
+    let j = null; try { j = await r.json(); } catch (e) { /* no body */ }
+    if (j && j.kind === "question" && $("msg").textContent === "Adding: " + text) say(V ? V.sentLine("question", text) : "Asking: " + text);      // C-33
+  } catch (e) { lastSubmitAt = 0; say("Instruction failed: " + e.message); }
+}
+function pendingDone() { if ($("msg").textContent.startsWith("Adding: ") || $("msg").textContent.startsWith("Asking: ")) say(""); }      // T220: only the "Adding: ..." line goes; an error stays
+$("ibar").onsubmit = (ev) => { ev.preventDefault(); cancelPreview(); const v = $("itext").value.trim(); if (v) pushCamFeed("user", v); submitInstruction($("itext").value); $("itext").blur(); };
+let heardAct = null, noAnswer = null;
+function cancelPreview() { if (preview) { preview.cancel(); preview = null; } $("icancel").classList.add("hidden"); $("heard").classList.add("hidden"); heardAct = null; }
+$("icancel").onclick = () => { cancelPreview(); $("itext").value = ""; say("Cancelled."); };
+// T244 (C-34): the server labels the transcript; an instruction or a question is sent after 2 s ([Send now] [Cancel]); "unclear" waits for
+// [Send anyway]; an instruction that stops or replaces every rule asks [Yes] [No] (a spoken instruction never clears the rules without a tap)
+function showHeard(line, goText, noText, go) {
+  $("heardtext").textContent = line; $("heardgo").textContent = goText; $("heardno").textContent = noText;
+  heardAct = go; $("heard").classList.remove("hidden");
+}
+$("heardgo").onclick = () => { const go = heardAct; if (preview && preview.now()) return; cancelPreview(); if (go) go(); };
+$("heardno").onclick = () => { cancelPreview(); $("itext").value = ""; say("Cancelled."); };
+function onTranscript(m) {
+  clearTimeout(noAnswer);
+  if (m.error) { say("Voice: " + m.error); return; }
+  cancelPreview();
+  const plan = V.transcriptPlan(m);
+  if (plan.act === "none") { say(""); return; }
+  $("itext").value = plan.text; say("");
+  const send = () => { $("itext").value = ""; submitInstruction(plan.text); };
+  if (plan.act === "ask") { showHeard(plan.line, "Send anyway", "Cancel", send); return; }
+  if (plan.act === "confirm") { showHeard(plan.line, "Yes", "No", send); return; }
+  showHeard(plan.line, "Send now", "Cancel", send);
+  preview = V.startPreview(plan.text, () => { preview = null; cancelPreview(); send(); });
+}
+for (const t of ["touchstart", "touchend", "touchmove"]) $("mic").addEventListener(t, (e) => { if (e.cancelable) e.preventDefault(); }, { passive: false });      // no long-press menu, no selection
+$("mic").addEventListener("contextmenu", (e) => e.preventDefault());
+$("mic").addEventListener("selectstart", (e) => e.preventDefault());
+if (V) {
+  ptt = new V.PushToTalk({
+    button: $("mic"),
+    onState: (s) => { $("mic").classList.toggle("rec", s === "recording"); $("mic").textContent = s === "recording" ? "Listening..." : "Hold to talk"; },
+    onError: (t) => say(t),
+    onHold: (on) => { micHeld = on; if (speaker && speaker.hold) speaker.hold(on); },      // T235: no sound from this page while it records
+    onAudio: (blob, mime, durMs) => {
+      if (!ws || ws.readyState !== 1) { say("Not connected."); return; }
+      cancelPreview(); say("Transcribing...");
+      ws.send(V.speechFrame(sseq++, mime, durMs, blob));
+      clearTimeout(noAnswer);      // C-41: the socket may drop before the answer: "Transcribing..." does not stay for ever
+      noAnswer = setTimeout(() => { if ($("msg").textContent === "Transcribing...") say(V.NO_ANSWER_TEXT); }, V.NO_ANSWER_MS);
+    },
+  });
+}
+if (speaker) {
+  const setSound = (on) => {
+    speaker.setEnabled(on);
+    $("speak").textContent = "Sound: " + (on ? "on" : "off"); $("speak").setAttribute("aria-pressed", String(on));
+    try { localStorage.setItem("lv-cam-speak", on ? "on" : "off"); } catch (e) { /* private mode */ }
+    if (on) audioCtx();
+    updateSoundOverlay();
+  };
+  $("speak").onclick = () => setSound(!speaker.enabled);      // inside the tap: iOS lets speech start
+  try { soundPref = localStorage.getItem("lv-cam-speak"); } catch (e) { /* none */ }
+  const startOn = soundPref ? soundPref !== "off" : MOBILE;      // C-83: a camera page on a computer starts silent (the dashboard speaks)
+  if (startOn && speaker.available()) { speaker.enabled = true; $("speak").textContent = "Sound: on"; $("speak").setAttribute("aria-pressed", "true"); }
+} else { $("speak").classList.add("hidden"); }
+if (!V) $("mic").classList.add("hidden");
+// ---------------------------------------------------------------- wake lock, start and stop
+async function lockScreen() {
+  try {
+    if (navigator.wakeLock && document.visibilityState === "visible") {
+      if (wake) { try { await wake.release(); } catch (e) { /* gone */ } }
+      wake = await navigator.wakeLock.request("screen");
+    }
+  } catch (e) { /* refused */ }
+}
+// The page goes to the background (another app, locked screen): the camera is released, and opened again on return.
+async function onVisibility() {
+  if (!running) return;
+  if (document.visibilityState === "hidden" && !MOBILE) return;      // T232: a computer's camera page keeps streaming behind the dashboard
+  if (document.visibilityState === "hidden") {
+    paused = true; sendPaused(true); closeCamera(); setConn("wait", "Camera paused"); $("idle").textContent = "Camera paused while the page is hidden.";      // A18
+    return;
+  }
+  resumeAudio(audio); updateSoundOverlay();      // A8: back from a lock or a call: the sound context is resumed
+  guard.visible();      // A2: the socket may have died while the phone slept: a ping goes out, and 3 silent pings drop it
+  if (!paused) { lockScreen(); tryNow(); return; }      // T244 (C-78): a socket that was waiting to try again tries now
+  setConn("wait", "Connecting");
+  try { await openCamera(); } catch (e) { say(cameraErrorText(e && e.name, window.isSecureContext, navigator.userAgent)); stop(true); return; }
+  paused = false; sendPaused(false); say(""); lockScreen();
+  // T244 (C-87): "Live" once the server answered (answered(), on the pong), not before
+  if (!ws || ws.readyState > 1) connect(); else { heardPong = false; setConn("wait", "Connecting"); ping(); }
+}
+document.addEventListener("visibilitychange", onVisibility);
+window.addEventListener("pagehide", () => { if (running && !paused) { paused = true; closeCamera(); } });
+// T232: the capture clock (a Worker's timer keeps its rate in a background tab or window): LVCapture.makeTicker, static/capture.js (T244)
+const makeTicker = (ms, fn) => LVCapture.makeTicker(ms, fn);
+window.addEventListener("pageshow", (e) => { if (e.persisted && running && paused) onVisibility(); });
+
+async function start(auto) {
+  if (starting || running) return;
+  if (window.LVLog) { LVLog.state("camera", "starting", { auto: !!auto }); window.__lvStartT = performance.now(); }
+  starting = true; say(""); showCover(null); trackRetried = false;
+  if (link) link.resume();      // T237: a tap on Start (or the page opened again) may connect a stopped page
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { say(cameraErrorText("", window.isSecureContext)); starting = false; return; }
+  setConn("wait", "Connecting");
+  try { await openCamera(); }
+  catch (e) { say(cameraErrorText(e && e.name, window.isSecureContext, navigator.userAgent)); setConn("", "Camera blocked"); starting = false; return; }
+  running = true; paused = false; sender.resetSeq(); starting = false;
+  if (auto) autoStartedAt = performance.now();
+  audioCtx();      // created on the tap, so alerts may beep
+  if (speaker && speaker.enabled) speaker.setEnabled(true);
+  await lockScreen();
+  if (captureTimer) captureTimer.stop();
+  captureTimer = makeTicker(1000 / FPS, grab);
+  guard.start();
+  $("hint").textContent = wakeLockHint(navigator);      // S8: no wake lock: the phone's own auto-lock may stop the camera
+  connect();
+  $("go").textContent = "Stop camera"; $("go").classList.add("stop");
+}
+// T244 (C-87): the camera track ended while streaming: it is opened again once by itself; a second end shows [Start again]
+let trackRetried = false;
+async function trackEnded() {
+  if (!trackRetried) {
+    trackRetried = true;
+    try { await openCamera(); sendLens(); say(""); return; } catch (e) { /* the camera is gone: the cover says so */ }
+  }
+  stop(true); showCover("track");
+}
+// keep = the sentence in #msg stays (a rejected key, a camera error)
+function stop(keep) {
+  if (window.LVLog) LVLog.state("camera", "off", { keep: !!keep });
+  running = false; paused = false; starting = false; setStandby(false);
+  if (captureTimer) { captureTimer.stop(); captureTimer = null; }
+  guard.stop(); clearTimeout(retryTimer); reconnecting = false; $("hint").textContent = "";
+  if (ws) { const w = ws; ws = null; w.onclose = null; w.close(); }
+  if (wake) { wake.release().catch(() => {}); wake = null; }
+  closeCamera();
+  if (keep !== true) setConn("", "Stopped");
+  $("idle").textContent = "Press Start camera.";
+  $("go").textContent = "Start camera"; $("go").classList.remove("stop");
+  updateMic();
+}
+$("go").onclick = () => {
+  if (starting || (autoStartedAt && performance.now() - autoStartedAt < 3000)) return;      // the page started itself a moment ago: a tap meant for "Start" must not stop it
+  running || stream ? stop() : start(false);
+};
+$("flip").onclick = async () => {
+  const before = facing, beforeLens = lensId;
+  lensId = null;      // the flip button goes back to choosing by facing
+  facing = nextFacing(facing);
+  if (!running || paused) return;      // before Start only the choice changes
+  try { await openCamera(); say(""); sendLens(); }      // C-22: the server starts the loop again
+  catch (e) {
+    facing = before; lensId = beforeLens;
+    say("That camera did not open. " + cameraErrorText(e && e.name, window.isSecureContext, navigator.userAgent));
+    try { await openCamera(); } catch (e2) { stop(true); }
+  }
+};
+// T244 (C-85): "Other camera" (it named the facing: "Use front camera"); shown only when there are two cameras (countLenses)
+countLenses();
+
+// A camera that was allowed before opens at once; otherwise the big Start button asks (iPhone Safari cannot tell, so it always shows Start).
+(async () => {
+  try {
+    if (!navigator.permissions || !navigator.permissions.query) return;
+    const p = await navigator.permissions.query({ name: "camera" });
+    if (p.state === "granted" && !running) start(true);
+  } catch (e) { /* not supported */ }
+})();
+</script>
+</body>
+</html>

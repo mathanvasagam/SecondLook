@@ -1,0 +1,1019 @@
+{
+ "source": {
+  "M195": "logs/t305/20261128T051631/answers.json",
+  "M194": "logs/t305/20261128T042031/answers.json"
+ },
+ "M195": [
+  {
+   "id": "q01",
+   "kind": "before",
+   "text": "What was the person doing before they started fixing their hair?",
+   "plan": {
+    "intent": "what",
+    "person": "P1",
+    "who": null,
+    "verb": null,
+    "object": null,
+    "anchor": "they started fixing their hair",
+    "relation": "before",
+    "time": {
+     "kind": "relative",
+     "amount": null,
+     "unit": null,
+     "start": null,
+     "end": null
+    }
+   }
+  },
+  {
+   "id": "q02",
+   "kind": "after",
+   "text": "What was the person doing after they finished putting groceries somewhere?",
+   "plan": {
+    "intent": "what",
+    "person": "P1",
+    "who": null,
+    "verb": "doing",
+    "object": null,
+    "anchor": "they finished putting groceries somewhere",
+    "relation": "after",
+    "time": {
+     "kind": "relative",
+     "amount": null,
+     "unit": null,
+     "start": null,
+     "end": null
+    }
+   }
+  },
+  {
+   "id": "q03",
+   "kind": "before",
+   "text": "What was the person doing before they started throwing a blanket somewhere?",
+   "plan": {
+    "intent": "what",
+    "person": "P1",
+    "who": null,
+    "verb": "throwing",
+    "object": "blanket",
+    "anchor": "they started throwing a blanket somewhere",
+    "relation": "before",
+    "time": {
+     "kind": "relative",
+     "amount": null,
+     "unit": null,
+     "start": null,
+     "end": null
+    }
+   }
+  },
+  {
+   "id": "q04",
+   "kind": "after",
+   "text": "What was the person doing after they finished throwing food somewhere?",
+   "plan": {
+    "intent": "what",
+    "person": "P1",
+    "who": null,
+    "verb": "doing",
+    "object": null,
+    "anchor": "they finished throwing food somewhere",
+    "relation": "after",
+    "time": {
+     "kind": "relative",
+     "amount": null,
+     "unit": null,
+     "start": null,
+     "end": null
+    }
+   }
+  },
+  {
+   "id": "q05",
+   "kind": "before",
+   "text": "What was the person doing before they started closing a book?",
+   "plan": {
+    "intent": "what",
+    "person": "P1",
+    "who": null,
+    "verb": "closing",
+    "object": "a book",
+    "anchor": "they started closing a book",
+    "relation": "before",
+    "time": {
+     "kind": "relative",
+     "amount": null,
+     "unit": null,
+     "start": null,
+     "end": null
+    }
+   }
+  },
+  {
+   "id": "q06",
+   "kind": "after",
+   "text": "What was the person doing after they finished putting a dish somewhere?",
+   "plan": {
+    "intent": "what",
+    "person": "P1",
+    "who": null,
+    "verb": "doing",
+    "object": null,
+    "anchor": "they finished putting a dish somewhere",
+    "relation": "after",
+    "time": {
+     "kind": "relative",
+     "amount": null,
+     "unit": null,
+     "start": null,
+     "end": null
+    }
+   }
+  },
+  {
+   "id": "q07",
+   "kind": "after",
+   "text": "What was the person doing after they finished putting clothes somewhere?",
+   "plan": {
+    "intent": "what",
+    "person": "P1",
+    "who": null,
+    "verb": "doing",
+    "object": null,
+    "anchor": "they finished putting clothes somewhere",
+    "relation": "after",
+    "time": {
+     "kind": "relative",
+     "amount": null,
+     "unit": null,
+     "start": null,
+     "end": null
+    }
+   }
+  },
+  {
+   "id": "q08",
+   "kind": "after",
+   "text": "What was the person doing after they finished putting a box somewhere?",
+   "plan": {
+    "intent": "what",
+    "person": "P1",
+    "who": null,
+    "verb": "doing",
+    "object": null,
+    "anchor": "they finished putting a box somewhere",
+    "relation": "after",
+    "time": {
+     "kind": "relative",
+     "amount": null,
+     "unit": null,
+     "start": null,
+     "end": null
+    }
+   }
+  },
+  {
+   "id": "q09",
+   "kind": "before",
+   "text": "What was the person doing before they started opening a refrigerator?",
+   "plan": {
+    "intent": "what",
+    "person": "P1",
+    "who": null,
+    "verb": "opening",
+    "object": "a refrigerator",
+    "anchor": "they started opening a refrigerator",
+    "relation": "before",
+    "time": {
+     "kind": "relative",
+     "amount": null,
+     "unit": null,
+     "start": null,
+     "end": null
+    }
+   }
+  },
+  {
+   "id": "q10",
+   "kind": "after",
+   "text": "What was the person doing after they finished grasping onto a doorknob?",
+   "plan": {
+    "intent": "what",
+    "person": "P1",
+    "who": null,
+    "verb": "doing",
+    "object": null,
+    "anchor": "they finished grasping onto a doorknob",
+    "relation": "after",
+    "time": {
+     "kind": "relative",
+     "amount": null,
+     "unit": null,
+     "start": null,
+     "end": null
+    }
+   }
+  },
+  {
+   "id": "q11",
+   "kind": "when",
+   "text": "When was someone holding a shoe?",
+   "plan": {
+    "intent": "when",
+    "person": null,
+    "who": null,
+    "verb": "holding",
+    "object": "a shoe",
+    "anchor": null,
+    "relation": null,
+    "time": {
+     "kind": "relative",
+     "amount": null,
+     "unit": null,
+     "start": null,
+     "end": null
+    }
+   }
+  },
+  {
+   "id": "q12",
+   "kind": "when",
+   "text": "When was someone taking a bag from somewhere?",
+   "plan": {
+    "intent": "when",
+    "person": null,
+    "who": null,
+    "verb": "taking",
+    "object": "a bag",
+    "anchor": null,
+    "relation": null,
+    "time": {
+     "kind": "relative",
+     "amount": null,
+     "unit": null,
+     "start": null,
+     "end": null
+    }
+   }
+  },
+  {
+   "id": "q13",
+   "kind": "when",
+   "text": "When was someone taking a towel from somewhere?",
+   "plan": {
+    "intent": "when",
+    "person": null,
+    "who": null,
+    "verb": "taking",
+    "object": "a towel",
+    "anchor": null,
+    "relation": null,
+    "time": {
+     "kind": "relative",
+     "amount": null,
+     "unit": null,
+     "start": null,
+     "end": null
+    }
+   }
+  },
+  {
+   "id": "q14",
+   "kind": "when",
+   "text": "When was someone putting a sandwich somewhere?",
+   "plan": {
+    "intent": "when",
+    "person": null,
+    "who": null,
+    "verb": "putting",
+    "object": "a sandwich somewhere",
+    "anchor": null,
+    "relation": null,
+    "time": {
+     "kind": "relative",
+     "amount": null,
+     "unit": null,
+     "start": null,
+     "end": null
+    }
+   }
+  },
+  {
+   "id": "q15",
+   "kind": "when",
+   "text": "When was someone looking at a book?",
+   "plan": {
+    "intent": "when",
+    "person": null,
+    "who": null,
+    "verb": "looking",
+    "object": "a book",
+    "anchor": null,
+    "relation": null,
+    "time": {
+     "kind": "relative",
+     "amount": null,
+     "unit": null,
+     "start": null,
+     "end": null
+    }
+   }
+  },
+  {
+   "id": "q16",
+   "kind": "object",
+   "text": "What was someone washing?",
+   "plan": {
+    "intent": "what",
+    "person": null,
+    "who": null,
+    "verb": "washing",
+    "object": null,
+    "anchor": null,
+    "relation": null,
+    "time": {
+     "kind": "none",
+     "amount": null,
+     "unit": null,
+     "start": null,
+     "end": null
+    }
+   }
+  },
+  {
+   "id": "q17",
+   "kind": "object",
+   "text": "What was someone playing on?",
+   "plan": {
+    "intent": "what",
+    "person": null,
+    "who": null,
+    "verb": "playing",
+    "object": "on?",
+    "anchor": null,
+    "relation": null,
+    "time": {
+     "kind": "none",
+     "amount": null,
+     "unit": null,
+     "start": null,
+     "end": null
+    }
+   }
+  },
+  {
+   "id": "q18",
+   "kind": "object",
+   "text": "What was someone playing with?",
+   "plan": {
+    "intent": "what",
+    "person": null,
+    "who": null,
+    "verb": "playing",
+    "object": "with",
+    "anchor": null,
+    "relation": null,
+    "time": {
+     "kind": "none",
+     "amount": null,
+     "unit": null,
+     "start": null,
+     "end": null
+    }
+   }
+  },
+  {
+   "id": "q19",
+   "kind": "object",
+   "text": "What was someone snuggling with?",
+   "plan": {
+    "intent": "what",
+    "person": null,
+    "who": null,
+    "verb": "snuggling",
+    "object": null,
+    "anchor": null,
+    "relation": null,
+    "time": {
+     "kind": "none",
+     "amount": null,
+     "unit": null,
+     "start": null,
+     "end": null
+    }
+   }
+  },
+  {
+   "id": "q20",
+   "kind": "object",
+   "text": "What was someone turning on?",
+   "plan": {
+    "intent": "what",
+    "person": null,
+    "who": null,
+    "verb": "turning on",
+    "object": null,
+    "anchor": null,
+    "relation": null,
+    "time": {
+     "kind": "none",
+     "amount": null,
+     "unit": null,
+     "start": null,
+     "end": null
+    }
+   }
+  }
+ ],
+ "M194": [
+  {
+   "id": "q01",
+   "kind": "before",
+   "text": "What was the person doing before they started fixing their hair?",
+   "plan": {
+    "intent": "what",
+    "person": "P1",
+    "who": null,
+    "verb": null,
+    "object": null,
+    "anchor": null,
+    "relation": "before",
+    "time": {
+     "kind": "relative",
+     "amount": null,
+     "unit": null,
+     "start": null,
+     "end": null
+    }
+   }
+  },
+  {
+   "id": "q02",
+   "kind": "after",
+   "text": "What was the person doing after they finished putting groceries somewhere?",
+   "plan": {
+    "intent": "what",
+    "person": "P1",
+    "who": null,
+    "verb": "doing",
+    "object": null,
+    "anchor": "after they finished putting groceries somewhere",
+    "relation": "after",
+    "time": {
+     "kind": "relative",
+     "amount": null,
+     "unit": null,
+     "start": null,
+     "end": null
+    }
+   }
+  },
+  {
+   "id": "q03",
+   "kind": "before",
+   "text": "What was the person doing before they started throwing a blanket somewhere?",
+   "plan": {
+    "intent": "what",
+    "person": "P1",
+    "who": null,
+    "verb": "throwing",
+    "object": "blanket",
+    "anchor": "before they started throwing a blanket somewhere",
+    "relation": "before",
+    "time": {
+     "kind": "relative",
+     "amount": null,
+     "unit": null,
+     "start": null,
+     "end": null
+    }
+   }
+  },
+  {
+   "id": "q04",
+   "kind": "after",
+   "text": "What was the person doing after they finished throwing food somewhere?",
+   "plan": {
+    "intent": "what",
+    "person": "P1",
+    "who": null,
+    "verb": "doing",
+    "object": null,
+    "anchor": "after they finished throwing food somewhere",
+    "relation": "after",
+    "time": {
+     "kind": "relative",
+     "amount": null,
+     "unit": null,
+     "start": null,
+     "end": null
+    }
+   }
+  },
+  {
+   "id": "q05",
+   "kind": "before",
+   "text": "What was the person doing before they started closing a book?",
+   "plan": {
+    "intent": "what",
+    "person": "P1",
+    "who": null,
+    "verb": "closing",
+    "object": "a book",
+    "anchor": "before they started closing a book",
+    "relation": "before",
+    "time": {
+     "kind": "relative",
+     "amount": null,
+     "unit": null,
+     "start": null,
+     "end": null
+    }
+   }
+  },
+  {
+   "id": "q06",
+   "kind": "after",
+   "text": "What was the person doing after they finished putting a dish somewhere?",
+   "plan": {
+    "intent": "what",
+    "person": "P1",
+    "who": null,
+    "verb": "doing",
+    "object": null,
+    "anchor": "after they finished putting a dish somewhere",
+    "relation": "after",
+    "time": {
+     "kind": "relative",
+     "amount": null,
+     "unit": null,
+     "start": null,
+     "end": null
+    }
+   }
+  },
+  {
+   "id": "q07",
+   "kind": "after",
+   "text": "What was the person doing after they finished putting clothes somewhere?",
+   "plan": {
+    "intent": "what",
+    "person": "P1",
+    "who": null,
+    "verb": "doing",
+    "object": null,
+    "anchor": "after they finished putting clothes somewhere",
+    "relation": "after",
+    "time": {
+     "kind": "relative",
+     "amount": null,
+     "unit": null,
+     "start": null,
+     "end": null
+    }
+   }
+  },
+  {
+   "id": "q08",
+   "kind": "after",
+   "text": "What was the person doing after they finished putting a box somewhere?",
+   "plan": {
+    "intent": "what",
+    "person": "P1",
+    "who": null,
+    "verb": "doing",
+    "object": null,
+    "anchor": "after they finished putting a box somewhere",
+    "relation": "after",
+    "time": {
+     "kind": "relative",
+     "amount": null,
+     "unit": null,
+     "start": null,
+     "end": null
+    }
+   }
+  },
+  {
+   "id": "q09",
+   "kind": "before",
+   "text": "What was the person doing before they started opening a refrigerator?",
+   "plan": {
+    "intent": "what",
+    "person": "P1",
+    "who": null,
+    "verb": "opening",
+    "object": "a refrigerator",
+    "anchor": "before they started opening a refrigerator",
+    "relation": "before",
+    "time": {
+     "kind": "relative",
+     "amount": null,
+     "unit": null,
+     "start": null,
+     "end": null
+    }
+   }
+  },
+  {
+   "id": "q10",
+   "kind": "after",
+   "text": "What was the person doing after they finished grasping onto a doorknob?",
+   "plan": {
+    "intent": "what",
+    "person": "P1",
+    "who": null,
+    "verb": "doing",
+    "object": null,
+    "anchor": "after they finished grasping onto a doorknob",
+    "relation": "after",
+    "time": {
+     "kind": "relative",
+     "amount": null,
+     "unit": null,
+     "start": null,
+     "end": null
+    }
+   }
+  },
+  {
+   "id": "q11",
+   "kind": "when",
+   "text": "When was someone holding a shoe?",
+   "plan": {
+    "intent": "what",
+    "person": null,
+    "who": null,
+    "verb": "holding",
+    "object": "a shoe",
+    "anchor": null,
+    "relation": null,
+    "time": {
+     "kind": "relative",
+     "amount": null,
+     "unit": null,
+     "start": null,
+     "end": null
+    }
+   }
+  },
+  {
+   "id": "q12",
+   "kind": "when",
+   "text": "When was someone taking a bag from somewhere?",
+   "plan": {
+    "intent": "what",
+    "person": null,
+    "who": null,
+    "verb": "taking",
+    "object": "a bag",
+    "anchor": null,
+    "relation": null,
+    "time": {
+     "kind": "relative",
+     "amount": null,
+     "unit": null,
+     "start": null,
+     "end": null
+    }
+   }
+  },
+  {
+   "id": "q13",
+   "kind": "when",
+   "text": "When was someone taking a towel from somewhere?",
+   "plan": {
+    "intent": "what",
+    "person": null,
+    "who": null,
+    "verb": "taking",
+    "object": "a towel",
+    "anchor": null,
+    "relation": null,
+    "time": {
+     "kind": "relative",
+     "amount": null,
+     "unit": null,
+     "start": null,
+     "end": null
+    }
+   }
+  },
+  {
+   "id": "q14",
+   "kind": "when",
+   "text": "When was someone putting a sandwich somewhere?",
+   "plan": {
+    "intent": "what",
+    "person": null,
+    "who": null,
+    "verb": "putting",
+    "object": "a sandwich somewhere",
+    "anchor": null,
+    "relation": null,
+    "time": {
+     "kind": "relative",
+     "amount": null,
+     "unit": null,
+     "start": null,
+     "end": null
+    }
+   }
+  },
+  {
+   "id": "q15",
+   "kind": "when",
+   "text": "When was someone looking at a book?",
+   "plan": {
+    "intent": "what",
+    "person": null,
+    "who": null,
+    "verb": "looking",
+    "object": "a book",
+    "anchor": null,
+    "relation": null,
+    "time": {
+     "kind": "relative",
+     "amount": null,
+     "unit": null,
+     "start": null,
+     "end": null
+    }
+   }
+  },
+  {
+   "id": "q16",
+   "kind": "object",
+   "text": "What was someone washing?",
+   "plan": {
+    "intent": "what",
+    "person": null,
+    "who": null,
+    "verb": "washing",
+    "object": null,
+    "anchor": null,
+    "relation": null,
+    "time": {
+     "kind": "none",
+     "amount": null,
+     "unit": null,
+     "start": null,
+     "end": null
+    }
+   }
+  },
+  {
+   "id": "q17",
+   "kind": "object",
+   "text": "What was someone playing on?",
+   "plan": {
+    "intent": "what",
+    "person": null,
+    "who": null,
+    "verb": "playing",
+    "object": "on?",
+    "anchor": null,
+    "relation": null,
+    "time": {
+     "kind": "none",
+     "amount": null,
+     "unit": null,
+     "start": null,
+     "end": null
+    }
+   }
+  },
+  {
+   "id": "q18",
+   "kind": "object",
+   "text": "What was someone playing with?",
+   "plan": {
+    "intent": "what",
+    "person": null,
+    "who": null,
+    "verb": "playing",
+    "object": "with",
+    "anchor": null,
+    "relation": null,
+    "time": {
+     "kind": "none",
+     "amount": null,
+     "unit": null,
+     "start": null,
+     "end": null
+    }
+   }
+  },
+  {
+   "id": "q19",
+   "kind": "object",
+   "text": "What was someone snuggling with?",
+   "plan": {
+    "intent": "what",
+    "person": null,
+    "who": null,
+    "verb": "snuggling",
+    "object": null,
+    "anchor": null,
+    "relation": null,
+    "time": {
+     "kind": "none",
+     "amount": null,
+     "unit": null,
+     "start": null,
+     "end": null
+    }
+   }
+  },
+  {
+   "id": "q20",
+   "kind": "object",
+   "text": "What was someone turning on?",
+   "plan": {
+    "intent": "what",
+    "person": null,
+    "who": null,
+    "verb": "turning on",
+    "object": null,
+    "anchor": null,
+    "relation": null,
+    "time": {
+     "kind": "none",
+     "amount": null,
+     "unit": null,
+     "start": null,
+     "end": null
+    }
+   }
+  }
+ ],
+ "M195_q01_verify": {
+  "wall0_ms": 1795823389990,
+  "expected": {
+   "cls": "c097",
+   "name": "walking through a doorway",
+   "start": 6.9,
+   "end": 11.4,
+   "anchor": "c144",
+   "anchor_start": 12.2
+  },
+  "spans": [
+   [
+    1795823404657,
+    1795823426638
+   ],
+   [
+    1795823452682,
+    1795823466674
+   ],
+   [
+    1795823481087,
+    1795823493474
+   ],
+   [
+    1795823571431,
+    1795823579636
+   ],
+   [
+    1795823508776,
+    1795823522549
+   ],
+   [
+    1795823397657,
+    1795823400657
+   ],
+   [
+    1795823656595,
+    1795823663107
+   ],
+   [
+    1795823429662,
+    1795823430616
+   ],
+   [
+    1795823565636,
+    1795823565636
+   ],
+   [
+    1795823470678,
+    1795823477655
+   ],
+   [
+    1795823632630,
+    1795823638684
+   ],
+   [
+    1795823584710,
+    1795823594684
+   ],
+   [
+    1795823718685,
+    1795823726685
+   ],
+   [
+    1795823606668,
+    1795823606668
+   ],
+   [
+    1795823673032,
+    1795823679032
+   ],
+   [
+    1795823442685,
+    1795823446685
+   ],
+   [
+    1795823710685,
+    1795823714685
+   ],
+   [
+    1795823390657,
+    1795823391657
+   ],
+   [
+    1795823644453,
+    1795823650453
+   ],
+   [
+    1795823558665,
+    1795823558665
+   ],
+   [
+    1795823529666,
+    1795823530677
+   ],
+   [
+    1795823543657,
+    1795823543657
+   ],
+   [
+    1795823394657,
+    1795823394657
+   ],
+   [
+    1795823539679,
+    1795823539679
+   ],
+   [
+    1795823684680,
+    1795823684680
+   ]
+  ],
+  "frame_ms": [
+   1795823416657,
+   1795823458666,
+   1795823486674,
+   1795823571644,
+   1795823512674,
+   1795823397657,
+   1795823656595,
+   1795823429662,
+   1795823565636,
+   1795823470678,
+   1795823632630,
+   1795823593621,
+   1795823721646,
+   1795823606668,
+   1795823676680,
+   1795823445667,
+   1795823713664,
+   1795823390657,
+   1795823647607,
+   1795823558665,
+   1795823529666,
+   1795823543657,
+   1795823394657,
+   1795823539679,
+   1795823684680
+  ],
+  "p": [
+   0.0003,
+   0.0,
+   0.023,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0002,
+   0.0,
+   0.0009,
+   0.0,
+   0.0,
+   0.0,
+   0.0001,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.8182,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "used": 20,
+  "ms": 470
+ }
+}

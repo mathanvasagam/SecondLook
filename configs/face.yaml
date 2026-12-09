@@ -1,0 +1,48 @@
+# T229: passive face memory. Read by src/secondlook/watch/face.py only; an unknown key is an error.
+# Thresholds: scripts/face_eval_t229.py on public data (docs/FACE_MEMORY_T229.md); never tuned on own footage.
+models_dir: models/face            # relative to the repository (or FACE_DIR on the Modal Volume: LV_FACE_DIR)
+detector:
+  model: yunet_2023mar.onnx        # YuNet, OpenCV Zoo, MIT licence
+  size: 640                        # the network's fixed input side
+  score: 0.7                       # detector score floor
+  nms: 0.3
+  top_frac: 0.45                   # the face is searched in the top 45 % of a person's box
+embedder:
+  model: buffalo_l_w600k_r50.onnx  # InsightFace buffalo_l ArcFace (non-commercial research licence: the demo and the paper); the permissive
+                                   # alternative is auraface_glintr100.onnx (Apache-2.0), LV_FACE_EMBEDDER. docs/FACE_MEMORY_T229.md
+  preprocess: arcface              # arcface: RGB, (x-127.5)/127.5 | sface: BGR 0..255
+threads: 4                         # CPU threads of one ONNX Runtime session (live overrides with LV_FACE_THREADS=6)
+capture:
+  max_per_s: 2.0                   # face crops per person per second
+  stable_s: 1.0                    # a track must be in view this long (tracker time) before its faces are taken
+  min_det: 0.8                     # detector score of a stored face
+  min_face_px: 40                  # box width of a stored face in the frame
+  min_quality: 0.35                # quality score (size, blur, pose, detector) of a stored face
+  queue: 4                         # crops waiting for the worker; more are dropped (the live loop never waits)
+gallery:
+  quota: {frontal: 4, left34: 2, right34: 2, profile: 2}   # K = 10 embeddings per person, per pose bin
+  duplicate_cos: 0.97              # a new embedding this close to a stored one only replaces it when its quality is higher
+pose:
+  frontal_max: 0.18                # |nose offset / eye distance| bins
+  three_quarter_max: 0.5
+match:
+  min_faces: 2                     # good faces a track needs before it is compared
+  tau: 0.40                        # face score (median over the track's faces of the best cosine) to accept; LFW calibration half: 0 wrong
+                                   # matches at 0.40 (the 1 % pick was 0.26), so the live bar abstains more than it errs
+  margin: 0.08                     # best minus second best person
+  reject: 0.15                     # below this the faces say "not that person" and a body match is vetoed
+  store_floor:                     # T333 (F03 C6d): a labelled track's face joins the label's gallery only at or above this score;
+                                   # per embedder file, the tau column (<= 1 % wrong matches, LFW calibration half) of the embedder table
+                                   # in docs/FACE_MEMORY_T229.md: buffalo_l w600k_r50 0.26, AuraFace glintr100 0.32; an embedder not
+                                   # listed takes the highest value listed (one warning). Separate from `reject` (the veto, unchanged);
+                                   # never below `reject`, and off when `reject` <= -1.0 (rejection off)
+    buffalo_l_w600k_r50.onnx: 0.26
+    auraface_glintr100.onnx: 0.32
+  recent: 8                        # T333 (F03 C4): recent faces a track keeps (also once labelled) for score_vs
+  wait_s: 5.0                      # a new track waits this long for faces before it is a new person
+retention:
+  default: 1d                      # 1h..24h | 1d..6d | week | always
+  purge_every_s: 600
+save_every_s: 30
+log:
+  summary_every_s: 60              # T230: the face-decision summary line (and /api/faces/summary's last_minute)

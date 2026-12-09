@@ -1,0 +1,67 @@
+/* SecondLook design tokens (T226): the one place for colour, type, spacing, radius, elevation and motion.
+   app.css (the control app), dash.css (dashboard) and cam.html (phone camera) all read these names.
+   The copy at src/secondlook/watch/static/tokens.css must stay byte-identical (tests/unit/test_app_t226.py).
+   System fonts only, no third-party resources (strict CSP). Text pairs meet WCAG AA (4.5:1), checked by
+   scripts/t226_shots.py --contrast. Theme: dark by default; light follows the system unless data-theme is set. */
+:root {
+  /* colour: dark */
+  --bg: #0b0e14; --panel: #121720; --panel2: #1a212e; --line: #252f3f; --line2: #364358;
+  --text: #edf1f7; --muted: #a8b3c5; --faint: #8c98ac;
+  --accent: #60a5fa; --accent-soft: rgba(96, 165, 250, .15); --on-accent: #061224;
+  --ok: #4ade80; --bad: #f87171; --warn: #fbbf24;
+  --ok-soft: rgba(74, 222, 128, .14); --bad-soft: rgba(248, 113, 113, .14); --warn-soft: rgba(251, 191, 36, .14);
+  --on-bad: #1c0606;
+  --p1: #f5a524; --p2: #2dd4bf; --p3: #c084fc; --p4: #f472b6; --none: #9aa4b2;
+  --media: #05070b; --on-media: #c7d0dd; --overlay: rgba(11, 14, 20, .82);
+  --dim: var(--muted);
+  color-scheme: dark;
+
+  /* type scale (rem; the root size follows the user's setting) */
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --fs-xs: .75rem; --fs-sm: .875rem; --fs-md: 1rem; --fs-lg: 1.25rem; --fs-xl: 1.625rem; --fs-2xl: 2.25rem;
+  --lh: 1.45;
+
+  /* spacing (4 px base) and the 8 px unit older rules use */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
+  --u: 8px;
+
+  /* radius, touch target, elevation, motion */
+  --r: 10px; --r-lg: 16px; --r-pill: 999px;
+  --touch: 44px;
+  --shadow-1: 0 2px 6px rgba(0, 0, 0, .35);
+  --shadow-2: 0 12px 32px rgba(0, 0, 0, .55);
+  --dur: 160ms; --ease: cubic-bezier(.2, .7, .2, 1);
+}
+:root[data-theme="light"] {
+  --bg: #f4f6fa; --panel: #ffffff; --panel2: #edf1f7; --line: #d8dfe9; --line2: #b8c3d4;
+  --text: #111827; --muted: #475569; --faint: #5b6778;
+  --accent: #1d5fd6; --accent-soft: rgba(29, 95, 214, .10); --on-accent: #ffffff;
+  --ok: #12703a; --bad: #b3261e; --warn: #8a5300;
+  --ok-soft: rgba(18, 112, 58, .10); --bad-soft: rgba(179, 38, 30, .10); --warn-soft: rgba(138, 83, 0, .12);
+  --on-bad: #ffffff;
+  --p1: #a65f00; --p2: #0b7a6e; --p3: #7b3fb3; --p4: #b02a6b; --none: #5b6573;
+  --overlay: rgba(255, 255, 255, .88);
+  --shadow-1: 0 2px 6px rgba(15, 23, 42, .08);
+  --shadow-2: 0 12px 28px rgba(15, 23, 42, .16);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f4f6fa; --panel: #ffffff; --panel2: #edf1f7; --line: #d8dfe9; --line2: #b8c3d4;
+    --text: #111827; --muted: #475569; --faint: #5b6778;
+    --accent: #1d5fd6; --accent-soft: rgba(29, 95, 214, .10); --on-accent: #ffffff;
+    --ok: #12703a; --bad: #b3261e; --warn: #8a5300;
+    --ok-soft: rgba(18, 112, 58, .10); --bad-soft: rgba(179, 38, 30, .10); --warn-soft: rgba(138, 83, 0, .12);
+    --on-bad: #ffffff;
+    --p1: #a65f00; --p2: #0b7a6e; --p3: #7b3fb3; --p4: #b02a6b; --none: #5b6573;
+    --overlay: rgba(255, 255, 255, .88);
+    --shadow-1: 0 2px 6px rgba(15, 23, 42, .08);
+    --shadow-2: 0 12px 28px rgba(15, 23, 42, .16);
+    color-scheme: light;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur: 0ms; }
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+}

@@ -1,0 +1,3751 @@
+{
+ "name": "bench_charades_v1",
+ "source": {
+  "dataset": "Charades v1 (Allen AI), CC BY-NC 4.0",
+  "split": "official validation, Charades_v1_test.csv",
+  "csv_sha256": "8b8b207b55fb95b949018027f69d83bd46cd844d15834f8f592ee8e7446173eb",
+  "volume": "lv-bench",
+  "videos": "/charades/Charades_v1_480/<video>.mp4"
+ },
+ "draw": {
+  "seed": 297,
+  "positives_per_rule": 10,
+  "negatives_per_rule": 5,
+  "filter": "verified == Yes, at least one labelled action, length > 0; each video used once",
+  "negatives": "no interval of the rule's classes or near classes; same scene as the rule's positives in turn"
+ },
+ "scoring": {
+  "before_s": 1.0,
+  "after_s": 2.0
+ },
+ "rules": [
+  {
+   "id": "sit_down",
+   "classes": [
+    "c151"
+   ],
+   "class_names": [
+    "someone is going from standing to sitting"
+   ],
+   "sentence": "sits down",
+   "near": [
+    "c059",
+    "c011",
+    "c123",
+    "c125",
+    "c135",
+    "c010"
+   ]
+  },
+  {
+   "id": "stand_up",
+   "classes": [
+    "c154"
+   ],
+   "class_names": [
+    "someone is standing up from somewhere"
+   ],
+   "sentence": "stands up",
+   "near": [
+    "c059",
+    "c011",
+    "c123",
+    "c125",
+    "c135",
+    "c010",
+    "c060"
+   ]
+  },
+  {
+   "id": "lie_floor",
+   "classes": [
+    "c124"
+   ],
+   "class_names": [
+    "lying on the floor"
+   ],
+   "sentence": "is lying on the floor",
+   "near": [
+    "c125"
+   ]
+  },
+  {
+   "id": "lie_bed",
+   "classes": [
+    "c134"
+   ],
+   "class_names": [
+    "lying on a bed"
+   ],
+   "sentence": "is lying on a bed",
+   "near": [
+    "c133",
+    "c135",
+    "c146"
+   ]
+  },
+  {
+   "id": "lie_sofa",
+   "classes": [
+    "c122"
+   ],
+   "class_names": [
+    "lying on a sofa/couch"
+   ],
+   "sentence": "is lying on a sofa",
+   "near": [
+    "c123",
+    "c072",
+    "c078"
+   ]
+  },
+  {
+   "id": "drink",
+   "classes": [
+    "c106"
+   ],
+   "class_names": [
+    "drinking from a cup/glass/bottle"
+   ],
+   "sentence": "drinks from a cup, glass or bottle",
+   "near": [
+    "c107",
+    "c108"
+   ]
+  },
+  {
+   "id": "eat",
+   "classes": [
+    "c156",
+    "c065"
+   ],
+   "class_names": [
+    "someone is eating something",
+    "eating a sandwich"
+   ],
+   "sentence": "eats something",
+   "near": [
+    "c061",
+    "c063",
+    "c067"
+   ]
+  },
+  {
+   "id": "open_door",
+   "classes": [
+    "c008"
+   ],
+   "class_names": [
+    "opening a door"
+   ],
+   "sentence": "opens a door",
+   "near": [
+    "c006",
+    "c097",
+    "c140",
+    "c141"
+   ]
+  },
+  {
+   "id": "doorway",
+   "classes": [
+    "c097"
+   ],
+   "class_names": [
+    "walking through a doorway"
+   ],
+   "sentence": "walks through a doorway",
+   "near": [
+    "c006",
+    "c008",
+    "c141"
+   ]
+  },
+  {
+   "id": "medicine",
+   "classes": [
+    "c129"
+   ],
+   "class_names": [
+    "taking/consuming some medicine"
+   ],
+   "sentence": "takes medicine",
+   "near": [
+    "c128"
+   ]
+  },
+  {
+   "id": "hold_phone",
+   "classes": [
+    "c015"
+   ],
+   "class_names": [
+    "holding a phone/camera"
+   ],
+   "sentence": "is holding a phone",
+   "near": [
+    "c016",
+    "c017",
+    "c018",
+    "c019"
+   ]
+  },
+  {
+   "id": "talk_phone",
+   "classes": [
+    "c019"
+   ],
+   "class_names": [
+    "talking on a phone/camera"
+   ],
+   "sentence": "is talking on a phone",
+   "near": [
+    "c015",
+    "c016"
+   ]
+  },
+  {
+   "id": "shoes_on",
+   "classes": [
+    "c055"
+   ],
+   "class_names": [
+    "putting on shoe/shoes"
+   ],
+   "sentence": "puts on shoes",
+   "near": [
+    "c053",
+    "c054",
+    "c056",
+    "c057"
+   ]
+  },
+  {
+   "id": "fridge",
+   "classes": [
+    "c143"
+   ],
+   "class_names": [
+    "opening a refrigerator"
+   ],
+   "sentence": "opens a refrigerator",
+   "near": [
+    "c142"
+   ]
+  },
+  {
+   "id": "wash_hands",
+   "classes": [
+    "c139"
+   ],
+   "class_names": [
+    "washing their hands"
+   ],
+   "sentence": "washes their hands",
+   "near": [
+    "c111",
+    "c121"
+   ]
+  },
+  {
+   "id": "cook",
+   "classes": [
+    "c147"
+   ],
+   "class_names": [
+    "someone is cooking something"
+   ],
+   "sentence": "is cooking something",
+   "near": [
+    "c066"
+   ]
+  },
+  {
+   "id": "wake_bed",
+   "classes": [
+    "c133"
+   ],
+   "class_names": [
+    "someone is awakening in bed"
+   ],
+   "sentence": "wakes up in bed",
+   "near": [
+    "c134",
+    "c135",
+    "c146"
+   ]
+  },
+  {
+   "id": "light_on",
+   "classes": [
+    "c104"
+   ],
+   "class_names": [
+    "turning on a light"
+   ],
+   "sentence": "turns on a light",
+   "near": [
+    "c103",
+    "c105"
+   ]
+  },
+  {
+   "id": "dressing",
+   "classes": [
+    "c148"
+   ],
+   "class_names": [
+    "someone is dressing"
+   ],
+   "sentence": "is getting dressed",
+   "near": [
+    "c155"
+   ]
+  },
+  {
+   "id": "run",
+   "classes": [
+    "c150"
+   ],
+   "class_names": [
+    "someone is running somewhere"
+   ],
+   "sentence": "is running",
+   "near": []
+  }
+ ],
+ "pairs": [
+  {
+   "video": "SBBJG",
+   "rule": "sit_down",
+   "label": "pos",
+   "length_s": 30.42,
+   "scene": "Bathroom",
+   "intervals": [
+    [
+     5.2,
+     11.0
+    ]
+   ]
+  },
+  {
+   "video": "27DCQ",
+   "rule": "stand_up",
+   "label": "pos",
+   "length_s": 31.0,
+   "scene": "Bedroom",
+   "intervals": [
+    [
+     16.0,
+     21.9
+    ]
+   ]
+  },
+  {
+   "video": "W8P6Q",
+   "rule": "lie_floor",
+   "label": "pos",
+   "length_s": 34.71,
+   "scene": "Living room",
+   "intervals": [
+    [
+     15.2,
+     33.4
+    ]
+   ]
+  },
+  {
+   "video": "KT2SV",
+   "rule": "lie_bed",
+   "label": "pos",
+   "length_s": 40.33,
+   "scene": "Bedroom",
+   "intervals": [
+    [
+     0.0,
+     25.3
+    ]
+   ]
+  },
+  {
+   "video": "BM9NZ",
+   "rule": "lie_sofa",
+   "label": "pos",
+   "length_s": 33.67,
+   "scene": "Bedroom",
+   "intervals": [
+    [
+     0.0,
+     18.1
+    ]
+   ]
+  },
+  {
+   "video": "7XCAP",
+   "rule": "drink",
+   "label": "pos",
+   "length_s": 30.54,
+   "scene": "Dining room",
+   "intervals": [
+    [
+     18.1,
+     32.0
+    ]
+   ]
+  },
+  {
+   "video": "EK5K1",
+   "rule": "eat",
+   "label": "pos",
+   "length_s": 42.79,
+   "scene": "Bedroom",
+   "intervals": [
+    [
+     31.5,
+     39.8
+    ]
+   ]
+  },
+  {
+   "video": "YT2C3",
+   "rule": "open_door",
+   "label": "pos",
+   "length_s": 30.42,
+   "scene": "Pantry",
+   "intervals": [
+    [
+     0.7,
+     10.2
+    ]
+   ]
+  },
+  {
+   "video": "1NJOQ",
+   "rule": "doorway",
+   "label": "pos",
+   "length_s": 34.96,
+   "scene": "Pantry",
+   "intervals": [
+    [
+     0.0,
+     5.9
+    ]
+   ]
+  },
+  {
+   "video": "WX711",
+   "rule": "medicine",
+   "label": "pos",
+   "length_s": 30.75,
+   "scene": "Living room",
+   "intervals": [
+    [
+     9.4,
+     18.0
+    ]
+   ]
+  },
+  {
+   "video": "O5V8D",
+   "rule": "hold_phone",
+   "label": "pos",
+   "length_s": 17.92,
+   "scene": "Stairs",
+   "intervals": [
+    [
+     0.0,
+     19.0
+    ]
+   ]
+  },
+  {
+   "video": "U08M9",
+   "rule": "talk_phone",
+   "label": "pos",
+   "length_s": 32.04,
+   "scene": "Hallway",
+   "intervals": [
+    [
+     1.2,
+     30.1
+    ]
+   ]
+  },
+  {
+   "video": "OWRDE",
+   "rule": "shoes_on",
+   "label": "pos",
+   "length_s": 43.79,
+   "scene": "Stairs",
+   "intervals": [
+    [
+     20.8,
+     36.9
+    ]
+   ]
+  },
+  {
+   "video": "ZFT06",
+   "rule": "fridge",
+   "label": "pos",
+   "length_s": 30.42,
+   "scene": "Kitchen",
+   "intervals": [
+    [
+     8.7,
+     16.1
+    ]
+   ]
+  },
+  {
+   "video": "YWS08",
+   "rule": "wash_hands",
+   "label": "pos",
+   "length_s": 9.29,
+   "scene": "Bathroom",
+   "intervals": [
+    [
+     3.7,
+     10.0
+    ]
+   ]
+  },
+  {
+   "video": "PRHR7",
+   "rule": "cook",
+   "label": "pos",
+   "length_s": 26.54,
+   "scene": "Kitchen",
+   "intervals": [
+    [
+     0.0,
+     25.4
+    ]
+   ]
+  },
+  {
+   "video": "SW5TC",
+   "rule": "wake_bed",
+   "label": "pos",
+   "length_s": 29.04,
+   "scene": "Bedroom",
+   "intervals": [
+    [
+     10.1,
+     24.8
+    ]
+   ]
+  },
+  {
+   "video": "G2JR9",
+   "rule": "light_on",
+   "label": "pos",
+   "length_s": 31.0,
+   "scene": "Pantry",
+   "intervals": [
+    [
+     20.7,
+     25.6
+    ]
+   ]
+  },
+  {
+   "video": "9U82D",
+   "rule": "dressing",
+   "label": "pos",
+   "length_s": 34.58,
+   "scene": "Stairs",
+   "intervals": [
+    [
+     0.0,
+     16.2
+    ]
+   ]
+  },
+  {
+   "video": "RIZ7Y",
+   "rule": "run",
+   "label": "pos",
+   "length_s": 31.25,
+   "scene": "Bedroom",
+   "intervals": [
+    [
+     12.7,
+     18.6
+    ]
+   ]
+  },
+  {
+   "video": "35LUV",
+   "rule": "sit_down",
+   "label": "neg",
+   "length_s": 34.29,
+   "scene": "Bathroom",
+   "intervals": []
+  },
+  {
+   "video": "QQMY8",
+   "rule": "stand_up",
+   "label": "neg",
+   "length_s": 13.29,
+   "scene": "Bedroom",
+   "intervals": []
+  },
+  {
+   "video": "QLFR5",
+   "rule": "lie_floor",
+   "label": "neg",
+   "length_s": 38.25,
+   "scene": "Living room",
+   "intervals": []
+  },
+  {
+   "video": "R4SJJ",
+   "rule": "lie_bed",
+   "label": "neg",
+   "length_s": 46.67,
+   "scene": "Bedroom",
+   "intervals": []
+  },
+  {
+   "video": "D1NT7",
+   "rule": "lie_sofa",
+   "label": "neg",
+   "length_s": 32.42,
+   "scene": "Bedroom",
+   "intervals": []
+  },
+  {
+   "video": "BAZWG",
+   "rule": "drink",
+   "label": "neg",
+   "length_s": 30.58,
+   "scene": "Dining room",
+   "intervals": []
+  },
+  {
+   "video": "H0L5S",
+   "rule": "eat",
+   "label": "neg",
+   "length_s": 29.75,
+   "scene": "Bedroom",
+   "intervals": []
+  },
+  {
+   "video": "4LNPN",
+   "rule": "open_door",
+   "label": "neg",
+   "length_s": 33.04,
+   "scene": "Pantry",
+   "intervals": []
+  },
+  {
+   "video": "SH20Q",
+   "rule": "doorway",
+   "label": "neg",
+   "length_s": 27.25,
+   "scene": "Pantry",
+   "intervals": []
+  },
+  {
+   "video": "X2JBJ",
+   "rule": "medicine",
+   "label": "neg",
+   "length_s": 30.75,
+   "scene": "Living room",
+   "intervals": []
+  },
+  {
+   "video": "MA6GY",
+   "rule": "hold_phone",
+   "label": "neg",
+   "length_s": 33.33,
+   "scene": "Stairs",
+   "intervals": []
+  },
+  {
+   "video": "8Q7ZI",
+   "rule": "talk_phone",
+   "label": "neg",
+   "length_s": 18.92,
+   "scene": "Hallway",
+   "intervals": []
+  },
+  {
+   "video": "T9EHP",
+   "rule": "shoes_on",
+   "label": "neg",
+   "length_s": 30.67,
+   "scene": "Stairs",
+   "intervals": []
+  },
+  {
+   "video": "M8OYC",
+   "rule": "fridge",
+   "label": "neg",
+   "length_s": 33.79,
+   "scene": "Kitchen",
+   "intervals": []
+  },
+  {
+   "video": "0KTWY",
+   "rule": "wash_hands",
+   "label": "neg",
+   "length_s": 23.08,
+   "scene": "Bathroom",
+   "intervals": []
+  },
+  {
+   "video": "XPXWY",
+   "rule": "cook",
+   "label": "neg",
+   "length_s": 33.08,
+   "scene": "Kitchen",
+   "intervals": []
+  },
+  {
+   "video": "IUETR",
+   "rule": "wake_bed",
+   "label": "neg",
+   "length_s": 20.67,
+   "scene": "Bedroom",
+   "intervals": []
+  },
+  {
+   "video": "NB0IB",
+   "rule": "light_on",
+   "label": "neg",
+   "length_s": 38.46,
+   "scene": "Pantry",
+   "intervals": []
+  },
+  {
+   "video": "Q7TXX",
+   "rule": "dressing",
+   "label": "neg",
+   "length_s": 30.71,
+   "scene": "Stairs",
+   "intervals": []
+  },
+  {
+   "video": "T6K23",
+   "rule": "run",
+   "label": "neg",
+   "length_s": 32.88,
+   "scene": "Bedroom",
+   "intervals": []
+  },
+  {
+   "video": "JMPKP",
+   "rule": "sit_down",
+   "label": "pos",
+   "length_s": 35.58,
+   "scene": "Stairs",
+   "intervals": [
+    [
+     13.1,
+     20.5
+    ]
+   ]
+  },
+  {
+   "video": "X9LP4",
+   "rule": "stand_up",
+   "label": "pos",
+   "length_s": 30.88,
+   "scene": "Closet / Walk-in closet / Spear closet",
+   "intervals": [
+    [
+     27.5,
+     32.0
+    ]
+   ]
+  },
+  {
+   "video": "9SJZ9",
+   "rule": "lie_floor",
+   "label": "pos",
+   "length_s": 30.33,
+   "scene": "Hallway",
+   "intervals": [
+    [
+     0.0,
+     31.0
+    ]
+   ]
+  },
+  {
+   "video": "AKU63",
+   "rule": "lie_bed",
+   "label": "pos",
+   "length_s": 34.88,
+   "scene": "Bedroom",
+   "intervals": [
+    [
+     0.6,
+     10.7
+    ]
+   ]
+  },
+  {
+   "video": "RKJFZ",
+   "rule": "lie_sofa",
+   "label": "pos",
+   "length_s": 30.5,
+   "scene": "Living room",
+   "intervals": [
+    [
+     0.0,
+     31.0
+    ]
+   ]
+  },
+  {
+   "video": "OETY6",
+   "rule": "drink",
+   "label": "pos",
+   "length_s": 30.67,
+   "scene": "Entryway (A hall that is generally located at the entrance of a house)",
+   "intervals": [
+    [
+     8.6,
+     18.1
+    ]
+   ]
+  },
+  {
+   "video": "BFCU9",
+   "rule": "eat",
+   "label": "pos",
+   "length_s": 17.46,
+   "scene": "Home Office / Study (A room in a house used for work)",
+   "intervals": [
+    [
+     0.2,
+     5.3
+    ]
+   ]
+  },
+  {
+   "video": "8MQH6",
+   "rule": "open_door",
+   "label": "pos",
+   "length_s": 33.08,
+   "scene": "Closet / Walk-in closet / Spear closet",
+   "intervals": [
+    [
+     0.0,
+     8.1
+    ]
+   ]
+  },
+  {
+   "video": "GYFM4",
+   "rule": "doorway",
+   "label": "pos",
+   "length_s": 33.75,
+   "scene": "Laundry room",
+   "intervals": [
+    [
+     0.5,
+     6.2
+    ]
+   ]
+  },
+  {
+   "video": "QLEN3",
+   "rule": "medicine",
+   "label": "pos",
+   "length_s": 35.08,
+   "scene": "Bathroom",
+   "intervals": [
+    [
+     17.1,
+     24.8
+    ]
+   ]
+  },
+  {
+   "video": "QSVXJ",
+   "rule": "hold_phone",
+   "label": "pos",
+   "length_s": 32.33,
+   "scene": "Recreation room / Man cave",
+   "intervals": [
+    [
+     0.0,
+     33.0
+    ]
+   ]
+  },
+  {
+   "video": "27ZT9",
+   "rule": "talk_phone",
+   "label": "pos",
+   "length_s": 32.96,
+   "scene": "Closet / Walk-in closet / Spear closet",
+   "intervals": [
+    [
+     1.0,
+     28.7
+    ]
+   ]
+  },
+  {
+   "video": "YMD74",
+   "rule": "shoes_on",
+   "label": "pos",
+   "length_s": 30.67,
+   "scene": "Bedroom",
+   "intervals": [
+    [
+     16.0,
+     23.2
+    ]
+   ]
+  },
+  {
+   "video": "H5CJD",
+   "rule": "fridge",
+   "label": "pos",
+   "length_s": 26.38,
+   "scene": "Kitchen",
+   "intervals": [
+    [
+     14.6,
+     20.8
+    ]
+   ]
+  },
+  {
+   "video": "C46TD",
+   "rule": "wash_hands",
+   "label": "pos",
+   "length_s": 31.67,
+   "scene": "Kitchen",
+   "intervals": [
+    [
+     0.0,
+     12.1
+    ]
+   ]
+  },
+  {
+   "video": "ETDTU",
+   "rule": "cook",
+   "label": "pos",
+   "length_s": 12.29,
+   "scene": "Kitchen",
+   "intervals": [
+    [
+     3.3,
+     9.8
+    ]
+   ]
+  },
+  {
+   "video": "HMA8E",
+   "rule": "wake_bed",
+   "label": "pos",
+   "length_s": 17.04,
+   "scene": "Bedroom",
+   "intervals": [
+    [
+     2.7,
+     7.6
+    ]
+   ]
+  },
+  {
+   "video": "4RT06",
+   "rule": "light_on",
+   "label": "pos",
+   "length_s": 31.08,
+   "scene": "Kitchen",
+   "intervals": [
+    [
+     0.0,
+     4.3
+    ]
+   ]
+  },
+  {
+   "video": "WVG97",
+   "rule": "dressing",
+   "label": "pos",
+   "length_s": 31.29,
+   "scene": "Living room",
+   "intervals": [
+    [
+     8.0,
+     30.2
+    ]
+   ]
+  },
+  {
+   "video": "1BGZ0",
+   "rule": "run",
+   "label": "pos",
+   "length_s": 21.46,
+   "scene": "Hallway",
+   "intervals": [
+    [
+     0.0,
+     6.2
+    ]
+   ]
+  },
+  {
+   "video": "YONR1",
+   "rule": "sit_down",
+   "label": "pos",
+   "length_s": 31.79,
+   "scene": "Closet / Walk-in closet / Spear closet",
+   "intervals": [
+    [
+     5.5,
+     13.8
+    ]
+   ]
+  },
+  {
+   "video": "EJY5V",
+   "rule": "stand_up",
+   "label": "pos",
+   "length_s": 21.08,
+   "scene": "Bedroom",
+   "intervals": [
+    [
+     5.1,
+     12.6
+    ]
+   ]
+  },
+  {
+   "video": "FYHTC",
+   "rule": "lie_floor",
+   "label": "pos",
+   "length_s": 28.46,
+   "scene": "Bathroom",
+   "intervals": [
+    [
+     13.5,
+     19.0
+    ]
+   ]
+  },
+  {
+   "video": "9VF2C",
+   "rule": "lie_bed",
+   "label": "pos",
+   "length_s": 23.62,
+   "scene": "Bedroom",
+   "intervals": [
+    [
+     0.0,
+     19.8
+    ]
+   ]
+  },
+  {
+   "video": "VE6GK",
+   "rule": "lie_sofa",
+   "label": "pos",
+   "length_s": 31.0,
+   "scene": "Recreation room / Man cave",
+   "intervals": [
+    [
+     1.0,
+     6.2
+    ]
+   ]
+  },
+  {
+   "video": "N8913",
+   "rule": "drink",
+   "label": "pos",
+   "length_s": 31.79,
+   "scene": "Bedroom",
+   "intervals": [
+    [
+     7.3,
+     24.4
+    ]
+   ]
+  },
+  {
+   "video": "DJVKE",
+   "rule": "eat",
+   "label": "pos",
+   "length_s": 31.75,
+   "scene": "Stairs",
+   "intervals": [
+    [
+     14.1,
+     26.5
+    ]
+   ]
+  },
+  {
+   "video": "JCT0K",
+   "rule": "open_door",
+   "label": "pos",
+   "length_s": 29.83,
+   "scene": "Closet / Walk-in closet / Spear closet",
+   "intervals": [
+    [
+     0.1,
+     6.3
+    ]
+   ]
+  },
+  {
+   "video": "9OCQT",
+   "rule": "doorway",
+   "label": "pos",
+   "length_s": 12.29,
+   "scene": "Closet / Walk-in closet / Spear closet",
+   "intervals": [
+    [
+     0.3,
+     5.1
+    ]
+   ]
+  },
+  {
+   "video": "UUF84",
+   "rule": "medicine",
+   "label": "pos",
+   "length_s": 31.92,
+   "scene": "Living room",
+   "intervals": [
+    [
+     12.2,
+     22.8
+    ]
+   ]
+  },
+  {
+   "video": "KZ36U",
+   "rule": "hold_phone",
+   "label": "pos",
+   "length_s": 30.58,
+   "scene": "Garage",
+   "intervals": [
+    [
+     3.0,
+     32.0
+    ]
+   ]
+  },
+  {
+   "video": "MZ3I3",
+   "rule": "talk_phone",
+   "label": "pos",
+   "length_s": 42.5,
+   "scene": "Hallway",
+   "intervals": [
+    [
+     17.8,
+     31.2
+    ]
+   ]
+  },
+  {
+   "video": "4VJDU",
+   "rule": "shoes_on",
+   "label": "pos",
+   "length_s": 30.71,
+   "scene": "Kitchen",
+   "intervals": [
+    [
+     0.0,
+     13.3
+    ]
+   ]
+  },
+  {
+   "video": "FDDDG",
+   "rule": "fridge",
+   "label": "pos",
+   "length_s": 15.25,
+   "scene": "Kitchen",
+   "intervals": [
+    [
+     7.9,
+     16.0
+    ]
+   ]
+  },
+  {
+   "video": "3G991",
+   "rule": "wash_hands",
+   "label": "pos",
+   "length_s": 30.79,
+   "scene": "Living room",
+   "intervals": [
+    [
+     3.2,
+     23.3
+    ]
+   ]
+  },
+  {
+   "video": "O0349",
+   "rule": "cook",
+   "label": "pos",
+   "length_s": 31.04,
+   "scene": "Kitchen",
+   "intervals": [
+    [
+     0.0,
+     10.7
+    ]
+   ]
+  },
+  {
+   "video": "OVD84",
+   "rule": "wake_bed",
+   "label": "pos",
+   "length_s": 30.67,
+   "scene": "Bedroom",
+   "intervals": [
+    [
+     7.5,
+     14.1
+    ]
+   ]
+  },
+  {
+   "video": "DR1ZU",
+   "rule": "light_on",
+   "label": "pos",
+   "length_s": 13.54,
+   "scene": "Hallway",
+   "intervals": [
+    [
+     2.1,
+     7.6
+    ]
+   ]
+  },
+  {
+   "video": "15PMU",
+   "rule": "dressing",
+   "label": "pos",
+   "length_s": 30.88,
+   "scene": "Home Office / Study (A room in a house used for work)",
+   "intervals": [
+    [
+     0.2,
+     11.0
+    ]
+   ]
+  },
+  {
+   "video": "0HGNK",
+   "rule": "run",
+   "label": "pos",
+   "length_s": 35.21,
+   "scene": "Kitchen",
+   "intervals": [
+    [
+     8.4,
+     13.6
+    ]
+   ]
+  },
+  {
+   "video": "7DEBA",
+   "rule": "sit_down",
+   "label": "neg",
+   "length_s": 10.08,
+   "scene": "Stairs",
+   "intervals": []
+  },
+  {
+   "video": "OE2OX",
+   "rule": "stand_up",
+   "label": "neg",
+   "length_s": 33.38,
+   "scene": "Closet / Walk-in closet / Spear closet",
+   "intervals": []
+  },
+  {
+   "video": "J3LY1",
+   "rule": "lie_floor",
+   "label": "neg",
+   "length_s": 36.12,
+   "scene": "Hallway",
+   "intervals": []
+  },
+  {
+   "video": "MEHNH",
+   "rule": "lie_bed",
+   "label": "neg",
+   "length_s": 33.25,
+   "scene": "Bedroom",
+   "intervals": []
+  },
+  {
+   "video": "J7BOV",
+   "rule": "lie_sofa",
+   "label": "neg",
+   "length_s": 32.38,
+   "scene": "Living room",
+   "intervals": []
+  },
+  {
+   "video": "T96JC",
+   "rule": "drink",
+   "label": "neg",
+   "length_s": 29.42,
+   "scene": "Entryway (A hall that is generally located at the entrance of a house)",
+   "intervals": []
+  },
+  {
+   "video": "1FX8Q",
+   "rule": "eat",
+   "label": "neg",
+   "length_s": 28.12,
+   "scene": "Home Office / Study (A room in a house used for work)",
+   "intervals": []
+  },
+  {
+   "video": "BRBWJ",
+   "rule": "open_door",
+   "label": "neg",
+   "length_s": 22.04,
+   "scene": "Closet / Walk-in closet / Spear closet",
+   "intervals": []
+  },
+  {
+   "video": "1E1EN",
+   "rule": "doorway",
+   "label": "neg",
+   "length_s": 31.46,
+   "scene": "Laundry room",
+   "intervals": []
+  },
+  {
+   "video": "UQJ5W",
+   "rule": "medicine",
+   "label": "neg",
+   "length_s": 26.88,
+   "scene": "Bathroom",
+   "intervals": []
+  },
+  {
+   "video": "NJANX",
+   "rule": "hold_phone",
+   "label": "neg",
+   "length_s": 21.38,
+   "scene": "Recreation room / Man cave",
+   "intervals": []
+  },
+  {
+   "video": "79VVK",
+   "rule": "talk_phone",
+   "label": "neg",
+   "length_s": 40.08,
+   "scene": "Closet / Walk-in closet / Spear closet",
+   "intervals": []
+  },
+  {
+   "video": "5SBEY",
+   "rule": "shoes_on",
+   "label": "neg",
+   "length_s": 15.08,
+   "scene": "Bedroom",
+   "intervals": []
+  },
+  {
+   "video": "ZVRBL",
+   "rule": "fridge",
+   "label": "neg",
+   "length_s": 31.62,
+   "scene": "Kitchen",
+   "intervals": []
+  },
+  {
+   "video": "OP2SS",
+   "rule": "wash_hands",
+   "label": "neg",
+   "length_s": 31.42,
+   "scene": "Kitchen",
+   "intervals": []
+  },
+  {
+   "video": "K8MZH",
+   "rule": "cook",
+   "label": "neg",
+   "length_s": 30.38,
+   "scene": "Kitchen",
+   "intervals": []
+  },
+  {
+   "video": "G7K5A",
+   "rule": "wake_bed",
+   "label": "neg",
+   "length_s": 11.0,
+   "scene": "Bedroom",
+   "intervals": []
+  },
+  {
+   "video": "L0HDB",
+   "rule": "light_on",
+   "label": "neg",
+   "length_s": 30.29,
+   "scene": "Kitchen",
+   "intervals": []
+  },
+  {
+   "video": "LQMXW",
+   "rule": "dressing",
+   "label": "neg",
+   "length_s": 36.04,
+   "scene": "Living room",
+   "intervals": []
+  },
+  {
+   "video": "IAHN3",
+   "rule": "run",
+   "label": "neg",
+   "length_s": 31.25,
+   "scene": "Hallway",
+   "intervals": []
+  },
+  {
+   "video": "1L5D3",
+   "rule": "sit_down",
+   "label": "pos",
+   "length_s": 30.67,
+   "scene": "Bedroom",
+   "intervals": [
+    [
+     18.0,
+     27.3
+    ]
+   ]
+  },
+  {
+   "video": "USPJK",
+   "rule": "stand_up",
+   "label": "pos",
+   "length_s": 31.38,
+   "scene": "Closet / Walk-in closet / Spear closet",
+   "intervals": [
+    [
+     3.2,
+     9.6
+    ]
+   ]
+  },
+  {
+   "video": "DPLMM",
+   "rule": "lie_floor",
+   "label": "pos",
+   "length_s": 15.17,
+   "scene": "Closet / Walk-in closet / Spear closet",
+   "intervals": [
+    [
+     4.1,
+     13.6
+    ]
+   ]
+  },
+  {
+   "video": "WD35N",
+   "rule": "lie_bed",
+   "label": "pos",
+   "length_s": 30.29,
+   "scene": "Recreation room / Man cave",
+   "intervals": [
+    [
+     24.2,
+     31.0
+    ]
+   ]
+  },
+  {
+   "video": "QMIKJ",
+   "rule": "lie_sofa",
+   "label": "pos",
+   "length_s": 29.92,
+   "scene": "Living room",
+   "intervals": [
+    [
+     8.0,
+     31.0
+    ]
+   ]
+  },
+  {
+   "video": "YOCRB",
+   "rule": "drink",
+   "label": "pos",
+   "length_s": 34.62,
+   "scene": "Entryway (A hall that is generally located at the entrance of a house)",
+   "intervals": [
+    [
+     30.1,
+     36.0
+    ]
+   ]
+  },
+  {
+   "video": "3AVAH",
+   "rule": "eat",
+   "label": "pos",
+   "length_s": 11.08,
+   "scene": "Living room",
+   "intervals": [
+    [
+     0.1,
+     6.3
+    ],
+    [
+     0.1,
+     7.2
+    ]
+   ]
+  },
+  {
+   "video": "LKNZD",
+   "rule": "open_door",
+   "label": "pos",
+   "length_s": 33.17,
+   "scene": "Closet / Walk-in closet / Spear closet",
+   "intervals": [
+    [
+     4.8,
+     11.8
+    ]
+   ]
+  },
+  {
+   "video": "GBD1Y",
+   "rule": "doorway",
+   "label": "pos",
+   "length_s": 32.88,
+   "scene": "Entryway (A hall that is generally located at the entrance of a house)",
+   "intervals": [
+    [
+     29.4,
+     34.0
+    ]
+   ]
+  },
+  {
+   "video": "GL7E6",
+   "rule": "medicine",
+   "label": "pos",
+   "length_s": 30.17,
+   "scene": "Living room",
+   "intervals": [
+    [
+     19.4,
+     25.3
+    ]
+   ]
+  },
+  {
+   "video": "U502L",
+   "rule": "hold_phone",
+   "label": "pos",
+   "length_s": 35.42,
+   "scene": "Bathroom",
+   "intervals": [
+    [
+     0.0,
+     36.0
+    ]
+   ]
+  },
+  {
+   "video": "3VWSP",
+   "rule": "talk_phone",
+   "label": "pos",
+   "length_s": 28.83,
+   "scene": "Bedroom",
+   "intervals": [
+    [
+     16.1,
+     30.0
+    ]
+   ]
+  },
+  {
+   "video": "O6DJW",
+   "rule": "shoes_on",
+   "label": "pos",
+   "length_s": 12.17,
+   "scene": "Bathroom",
+   "intervals": [
+    [
+     0.0,
+     9.6
+    ]
+   ]
+  },
+  {
+   "video": "VWFJA",
+   "rule": "fridge",
+   "label": "pos",
+   "length_s": 25.67,
+   "scene": "Kitchen",
+   "intervals": [
+    [
+     1.2,
+     7.2
+    ]
+   ]
+  },
+  {
+   "video": "EFUTW",
+   "rule": "wash_hands",
+   "label": "pos",
+   "length_s": 17.08,
+   "scene": "Kitchen",
+   "intervals": [
+    [
+     11.9,
+     17.8
+    ]
+   ]
+  },
+  {
+   "video": "W0QSB",
+   "rule": "cook",
+   "label": "pos",
+   "length_s": 33.92,
+   "scene": "Kitchen",
+   "intervals": [
+    [
+     0.0,
+     14.4
+    ]
+   ]
+  },
+  {
+   "video": "1VRH1",
+   "rule": "wake_bed",
+   "label": "pos",
+   "length_s": 30.33,
+   "scene": "Bedroom",
+   "intervals": [
+    [
+     16.2,
+     27.2
+    ]
+   ]
+  },
+  {
+   "video": "SKZUG",
+   "rule": "light_on",
+   "label": "pos",
+   "length_s": 15.58,
+   "scene": "Kitchen",
+   "intervals": [
+    [
+     4.5,
+     12.0
+    ]
+   ]
+  },
+  {
+   "video": "8NEYJ",
+   "rule": "dressing",
+   "label": "pos",
+   "length_s": 30.88,
+   "scene": "Bathroom",
+   "intervals": [
+    [
+     6.4,
+     15.4
+    ]
+   ]
+  },
+  {
+   "video": "UEVVN",
+   "rule": "run",
+   "label": "pos",
+   "length_s": 17.75,
+   "scene": "Entryway (A hall that is generally located at the entrance of a house)",
+   "intervals": [
+    [
+     1.2,
+     8.7
+    ]
+   ]
+  },
+  {
+   "video": "2P7A9",
+   "rule": "sit_down",
+   "label": "pos",
+   "length_s": 36.08,
+   "scene": "Home Office / Study (A room in a house used for work)",
+   "intervals": [
+    [
+     24.4,
+     31.1
+    ]
+   ]
+  },
+  {
+   "video": "UETQS",
+   "rule": "stand_up",
+   "label": "pos",
+   "length_s": 30.96,
+   "scene": "Kitchen",
+   "intervals": [
+    [
+     7.2,
+     15.2
+    ]
+   ]
+  },
+  {
+   "video": "OEM65",
+   "rule": "lie_floor",
+   "label": "pos",
+   "length_s": 35.38,
+   "scene": "Bedroom",
+   "intervals": [
+    [
+     0.0,
+     36.0
+    ]
+   ]
+  },
+  {
+   "video": "7AB3X",
+   "rule": "lie_bed",
+   "label": "pos",
+   "length_s": 27.58,
+   "scene": "Bedroom",
+   "intervals": [
+    [
+     0.0,
+     7.9
+    ]
+   ]
+  },
+  {
+   "video": "GV0L7",
+   "rule": "lie_sofa",
+   "label": "pos",
+   "length_s": 30.33,
+   "scene": "Living room",
+   "intervals": [
+    [
+     4.1,
+     31.0
+    ]
+   ]
+  },
+  {
+   "video": "HSWPR",
+   "rule": "drink",
+   "label": "pos",
+   "length_s": 33.04,
+   "scene": "Bedroom",
+   "intervals": [
+    [
+     0.0,
+     5.5
+    ]
+   ]
+  },
+  {
+   "video": "RFH6M",
+   "rule": "eat",
+   "label": "pos",
+   "length_s": 32.42,
+   "scene": "Kitchen",
+   "intervals": [
+    [
+     8.6,
+     19.5
+    ],
+    [
+     11.8,
+     33.0
+    ]
+   ]
+  },
+  {
+   "video": "GGN5G",
+   "rule": "open_door",
+   "label": "pos",
+   "length_s": 30.25,
+   "scene": "Pantry",
+   "intervals": [
+    [
+     0.0,
+     9.6
+    ]
+   ]
+  },
+  {
+   "video": "448J4",
+   "rule": "doorway",
+   "label": "pos",
+   "length_s": 31.04,
+   "scene": "Dining room",
+   "intervals": [
+    [
+     1.3,
+     7.3
+    ]
+   ]
+  },
+  {
+   "video": "874F1",
+   "rule": "medicine",
+   "label": "pos",
+   "length_s": 32.62,
+   "scene": "Bathroom",
+   "intervals": [
+    [
+     0.0,
+     7.2
+    ]
+   ]
+  },
+  {
+   "video": "3G1OQ",
+   "rule": "hold_phone",
+   "label": "pos",
+   "length_s": 27.46,
+   "scene": "Bedroom",
+   "intervals": [
+    [
+     0.0,
+     17.3
+    ]
+   ]
+  },
+  {
+   "video": "S2FUO",
+   "rule": "talk_phone",
+   "label": "pos",
+   "length_s": 23.83,
+   "scene": "Kitchen",
+   "intervals": [
+    [
+     0.0,
+     8.4
+    ]
+   ]
+  },
+  {
+   "video": "BQOLV",
+   "rule": "shoes_on",
+   "label": "pos",
+   "length_s": 36.42,
+   "scene": "Closet / Walk-in closet / Spear closet",
+   "intervals": [
+    [
+     20.3,
+     33.4
+    ]
+   ]
+  },
+  {
+   "video": "D0AGO",
+   "rule": "fridge",
+   "label": "pos",
+   "length_s": 39.04,
+   "scene": "Kitchen",
+   "intervals": [
+    [
+     16.0,
+     23.9
+    ]
+   ]
+  },
+  {
+   "video": "VW4UD",
+   "rule": "wash_hands",
+   "label": "pos",
+   "length_s": 26.88,
+   "scene": "Kitchen",
+   "intervals": [
+    [
+     21.4,
+     28.0
+    ]
+   ]
+  },
+  {
+   "video": "H7WMW",
+   "rule": "cook",
+   "label": "pos",
+   "length_s": 30.21,
+   "scene": "Laundry room",
+   "intervals": [
+    [
+     0.0,
+     31.0
+    ]
+   ]
+  },
+  {
+   "video": "W97NR",
+   "rule": "wake_bed",
+   "label": "pos",
+   "length_s": 31.5,
+   "scene": "Living room",
+   "intervals": [
+    [
+     10.3,
+     18.4
+    ]
+   ]
+  },
+  {
+   "video": "E002I",
+   "rule": "light_on",
+   "label": "pos",
+   "length_s": 23.75,
+   "scene": "Bedroom",
+   "intervals": [
+    [
+     0.0,
+     4.1
+    ]
+   ]
+  },
+  {
+   "video": "TKAUR",
+   "rule": "dressing",
+   "label": "pos",
+   "length_s": 41.5,
+   "scene": "Kitchen",
+   "intervals": [
+    [
+     27.0,
+     40.3
+    ]
+   ]
+  },
+  {
+   "video": "XSVLL",
+   "rule": "run",
+   "label": "pos",
+   "length_s": 31.83,
+   "scene": "Living room",
+   "intervals": [
+    [
+     0.0,
+     10.8
+    ]
+   ]
+  },
+  {
+   "video": "541JP",
+   "rule": "sit_down",
+   "label": "neg",
+   "length_s": 13.04,
+   "scene": "Closet / Walk-in closet / Spear closet",
+   "intervals": []
+  },
+  {
+   "video": "3Q92U",
+   "rule": "stand_up",
+   "label": "neg",
+   "length_s": 30.08,
+   "scene": "Bedroom",
+   "intervals": []
+  },
+  {
+   "video": "1HYO4",
+   "rule": "lie_floor",
+   "label": "neg",
+   "length_s": 33.04,
+   "scene": "Bathroom",
+   "intervals": []
+  },
+  {
+   "video": "RQRRD",
+   "rule": "lie_bed",
+   "label": "neg",
+   "length_s": 46.5,
+   "scene": "Bedroom",
+   "intervals": []
+  },
+  {
+   "video": "WF7P3",
+   "rule": "lie_sofa",
+   "label": "neg",
+   "length_s": 16.0,
+   "scene": "Recreation room / Man cave",
+   "intervals": []
+  },
+  {
+   "video": "DAA3F",
+   "rule": "drink",
+   "label": "neg",
+   "length_s": 32.0,
+   "scene": "Bedroom",
+   "intervals": []
+  },
+  {
+   "video": "C0CMQ",
+   "rule": "eat",
+   "label": "neg",
+   "length_s": 19.17,
+   "scene": "Stairs",
+   "intervals": []
+  },
+  {
+   "video": "BDY1V",
+   "rule": "open_door",
+   "label": "neg",
+   "length_s": 30.5,
+   "scene": "Closet / Walk-in closet / Spear closet",
+   "intervals": []
+  },
+  {
+   "video": "FFYL6",
+   "rule": "doorway",
+   "label": "neg",
+   "length_s": 13.71,
+   "scene": "Closet / Walk-in closet / Spear closet",
+   "intervals": []
+  },
+  {
+   "video": "YE47Y",
+   "rule": "medicine",
+   "label": "neg",
+   "length_s": 36.0,
+   "scene": "Living room",
+   "intervals": []
+  },
+  {
+   "video": "GI61S",
+   "rule": "hold_phone",
+   "label": "neg",
+   "length_s": 23.08,
+   "scene": "Garage",
+   "intervals": []
+  },
+  {
+   "video": "AF8I2",
+   "rule": "talk_phone",
+   "label": "neg",
+   "length_s": 33.96,
+   "scene": "Hallway",
+   "intervals": []
+  },
+  {
+   "video": "QXGK5",
+   "rule": "shoes_on",
+   "label": "neg",
+   "length_s": 29.04,
+   "scene": "Kitchen",
+   "intervals": []
+  },
+  {
+   "video": "4UXE3",
+   "rule": "fridge",
+   "label": "neg",
+   "length_s": 32.88,
+   "scene": "Kitchen",
+   "intervals": []
+  },
+  {
+   "video": "WKSFS",
+   "rule": "wash_hands",
+   "label": "neg",
+   "length_s": 29.12,
+   "scene": "Living room",
+   "intervals": []
+  },
+  {
+   "video": "C7G1S",
+   "rule": "cook",
+   "label": "neg",
+   "length_s": 18.62,
+   "scene": "Kitchen",
+   "intervals": []
+  },
+  {
+   "video": "3SKWW",
+   "rule": "wake_bed",
+   "label": "neg",
+   "length_s": 35.92,
+   "scene": "Bedroom",
+   "intervals": []
+  },
+  {
+   "video": "K6KNC",
+   "rule": "light_on",
+   "label": "neg",
+   "length_s": 6.5,
+   "scene": "Hallway",
+   "intervals": []
+  },
+  {
+   "video": "IFRT0",
+   "rule": "dressing",
+   "label": "neg",
+   "length_s": 30.58,
+   "scene": "Home Office / Study (A room in a house used for work)",
+   "intervals": []
+  },
+  {
+   "video": "SE2K2",
+   "rule": "run",
+   "label": "neg",
+   "length_s": 32.96,
+   "scene": "Kitchen",
+   "intervals": []
+  },
+  {
+   "video": "VSLJG",
+   "rule": "sit_down",
+   "label": "pos",
+   "length_s": 24.62,
+   "scene": "Recreation room / Man cave",
+   "intervals": [
+    [
+     12.6,
+     18.3
+    ]
+   ]
+  },
+  {
+   "video": "1LBUG",
+   "rule": "stand_up",
+   "label": "pos",
+   "length_s": 31.46,
+   "scene": "Pantry",
+   "intervals": [
+    [
+     29.5,
+     32.0
+    ]
+   ]
+  },
+  {
+   "video": "Y3M3W",
+   "rule": "lie_floor",
+   "label": "pos",
+   "length_s": 35.17,
+   "scene": "Living room",
+   "intervals": [
+    [
+     0.0,
+     22.4
+    ]
+   ]
+  },
+  {
+   "video": "TKJCI",
+   "rule": "lie_bed",
+   "label": "pos",
+   "length_s": 30.25,
+   "scene": "Bedroom",
+   "intervals": [
+    [
+     16.3,
+     31.0
+    ]
+   ]
+  },
+  {
+   "video": "HLB3J",
+   "rule": "lie_sofa",
+   "label": "pos",
+   "length_s": 31.04,
+   "scene": "Living room",
+   "intervals": [
+    [
+     0.0,
+     4.2
+    ]
+   ]
+  },
+  {
+   "video": "ZKNPV",
+   "rule": "drink",
+   "label": "pos",
+   "length_s": 3.71,
+   "scene": "Living room",
+   "intervals": [
+    [
+     0.0,
+     3.7
+    ]
+   ]
+  },
+  {
+   "video": "UVLL9",
+   "rule": "eat",
+   "label": "pos",
+   "length_s": 20.54,
+   "scene": "Living room",
+   "intervals": [
+    [
+     0.0,
+     3.3
+    ]
+   ]
+  },
+  {
+   "video": "QMHK8",
+   "rule": "open_door",
+   "label": "pos",
+   "length_s": 58.71,
+   "scene": "Entryway (A hall that is generally located at the entrance of a house)",
+   "intervals": [
+    [
+     50.4,
+     60.0
+    ]
+   ]
+  },
+  {
+   "video": "J4QHT",
+   "rule": "doorway",
+   "label": "pos",
+   "length_s": 31.0,
+   "scene": "Closet / Walk-in closet / Spear closet",
+   "intervals": [
+    [
+     0.0,
+     3.2
+    ]
+   ]
+  },
+  {
+   "video": "UMO9T",
+   "rule": "medicine",
+   "label": "pos",
+   "length_s": 25.21,
+   "scene": "Other",
+   "intervals": [
+    [
+     0.0,
+     26.0
+    ]
+   ]
+  },
+  {
+   "video": "K64GM",
+   "rule": "hold_phone",
+   "label": "pos",
+   "length_s": 30.54,
+   "scene": "Stairs",
+   "intervals": [
+    [
+     0.0,
+     19.6
+    ]
+   ]
+  },
+  {
+   "video": "JT1XT",
+   "rule": "talk_phone",
+   "label": "pos",
+   "length_s": 30.0,
+   "scene": "Hallway",
+   "intervals": [
+    [
+     0.0,
+     30.4
+    ]
+   ]
+  },
+  {
+   "video": "7229M",
+   "rule": "shoes_on",
+   "label": "pos",
+   "length_s": 34.58,
+   "scene": "Bathroom",
+   "intervals": [
+    [
+     8.6,
+     15.2
+    ]
+   ]
+  },
+  {
+   "video": "4KYZH",
+   "rule": "fridge",
+   "label": "pos",
+   "length_s": 36.58,
+   "scene": "Kitchen",
+   "intervals": [
+    [
+     0.0,
+     4.2
+    ]
+   ]
+  },
+  {
+   "video": "DJ87X",
+   "rule": "wash_hands",
+   "label": "pos",
+   "length_s": 32.12,
+   "scene": "Bathroom",
+   "intervals": [
+    [
+     6.4,
+     11.8
+    ]
+   ]
+  },
+  {
+   "video": "VNUPE",
+   "rule": "cook",
+   "label": "pos",
+   "length_s": 30.54,
+   "scene": "Kitchen",
+   "intervals": [
+    [
+     17.4,
+     25.7
+    ]
+   ]
+  },
+  {
+   "video": "XXS99",
+   "rule": "wake_bed",
+   "label": "pos",
+   "length_s": 28.96,
+   "scene": "Bedroom",
+   "intervals": [
+    [
+     6.9,
+     16.2
+    ]
+   ]
+  },
+  {
+   "video": "LKH9A",
+   "rule": "light_on",
+   "label": "pos",
+   "length_s": 33.08,
+   "scene": "Closet / Walk-in closet / Spear closet",
+   "intervals": [
+    [
+     0.0,
+     6.0
+    ]
+   ]
+  },
+  {
+   "video": "NDDHA",
+   "rule": "dressing",
+   "label": "pos",
+   "length_s": 25.92,
+   "scene": "Bathroom",
+   "intervals": [
+    [
+     12.2,
+     24.0
+    ]
+   ]
+  },
+  {
+   "video": "MLHCK",
+   "rule": "run",
+   "label": "pos",
+   "length_s": 31.08,
+   "scene": "Laundry room",
+   "intervals": [
+    [
+     0.0,
+     7.9
+    ]
+   ]
+  },
+  {
+   "video": "DLOS7",
+   "rule": "sit_down",
+   "label": "pos",
+   "length_s": 41.42,
+   "scene": "Bathroom",
+   "intervals": [
+    [
+     7.1,
+     14.6
+    ]
+   ]
+  },
+  {
+   "video": "QACLT",
+   "rule": "stand_up",
+   "label": "pos",
+   "length_s": 26.17,
+   "scene": "Laundry room",
+   "intervals": [
+    [
+     1.0,
+     27.0
+    ]
+   ]
+  },
+  {
+   "video": "0J471",
+   "rule": "lie_floor",
+   "label": "pos",
+   "length_s": 21.71,
+   "scene": "Hallway",
+   "intervals": [
+    [
+     0.0,
+     10.4
+    ]
+   ]
+  },
+  {
+   "video": "4H935",
+   "rule": "lie_bed",
+   "label": "pos",
+   "length_s": 32.17,
+   "scene": "Bedroom",
+   "intervals": [
+    [
+     0.0,
+     2.5
+    ]
+   ]
+  },
+  {
+   "video": "HJ4B1",
+   "rule": "lie_sofa",
+   "label": "pos",
+   "length_s": 28.92,
+   "scene": "Bedroom",
+   "intervals": [
+    [
+     0.0,
+     7.1
+    ]
+   ]
+  },
+  {
+   "video": "NKE77",
+   "rule": "drink",
+   "label": "pos",
+   "length_s": 30.75,
+   "scene": "Bedroom",
+   "intervals": [
+    [
+     19.1,
+     27.9
+    ]
+   ]
+  },
+  {
+   "video": "OHNUQ",
+   "rule": "eat",
+   "label": "pos",
+   "length_s": 37.29,
+   "scene": "Living room",
+   "intervals": [
+    [
+     6.5,
+     13.5
+    ]
+   ]
+  },
+  {
+   "video": "8O07M",
+   "rule": "open_door",
+   "label": "pos",
+   "length_s": 30.25,
+   "scene": "Stairs",
+   "intervals": [
+    [
+     16.2,
+     26.7
+    ]
+   ]
+  },
+  {
+   "video": "7XMBM",
+   "rule": "doorway",
+   "label": "pos",
+   "length_s": 30.5,
+   "scene": "Bedroom",
+   "intervals": [
+    [
+     8.2,
+     13.6
+    ]
+   ]
+  },
+  {
+   "video": "MCMTH",
+   "rule": "medicine",
+   "label": "pos",
+   "length_s": 33.79,
+   "scene": "Kitchen",
+   "intervals": [
+    [
+     11.4,
+     23.8
+    ]
+   ]
+  },
+  {
+   "video": "TTVN5",
+   "rule": "hold_phone",
+   "label": "pos",
+   "length_s": 32.88,
+   "scene": "Living room",
+   "intervals": [
+    [
+     0.0,
+     13.5
+    ]
+   ]
+  },
+  {
+   "video": "A59CN",
+   "rule": "talk_phone",
+   "label": "pos",
+   "length_s": 24.21,
+   "scene": "Hallway",
+   "intervals": [
+    [
+     0.0,
+     25.0
+    ]
+   ]
+  },
+  {
+   "video": "J5DOP",
+   "rule": "shoes_on",
+   "label": "pos",
+   "length_s": 30.29,
+   "scene": "Kitchen",
+   "intervals": [
+    [
+     0.0,
+     11.3
+    ],
+    [
+     0.0,
+     24.2
+    ]
+   ]
+  },
+  {
+   "video": "IKJGO",
+   "rule": "fridge",
+   "label": "pos",
+   "length_s": 45.79,
+   "scene": "Stairs",
+   "intervals": [
+    [
+     40.9,
+     46.5
+    ]
+   ]
+  },
+  {
+   "video": "SX248",
+   "rule": "wash_hands",
+   "label": "pos",
+   "length_s": 43.25,
+   "scene": "Bathroom",
+   "intervals": [
+    [
+     6.0,
+     28.4
+    ]
+   ]
+  },
+  {
+   "video": "83JOK",
+   "rule": "cook",
+   "label": "pos",
+   "length_s": 29.75,
+   "scene": "Kitchen",
+   "intervals": [
+    [
+     0.0,
+     31.0
+    ]
+   ]
+  },
+  {
+   "video": "T63X2",
+   "rule": "wake_bed",
+   "label": "pos",
+   "length_s": 35.21,
+   "scene": "Bedroom",
+   "intervals": [
+    [
+     3.5,
+     36.0
+    ]
+   ]
+  },
+  {
+   "video": "L5YHH",
+   "rule": "light_on",
+   "label": "pos",
+   "length_s": 36.42,
+   "scene": "Closet / Walk-in closet / Spear closet",
+   "intervals": [
+    [
+     0.6,
+     5.7
+    ]
+   ]
+  },
+  {
+   "video": "OPMF7",
+   "rule": "dressing",
+   "label": "pos",
+   "length_s": 17.75,
+   "scene": "Bedroom",
+   "intervals": [
+    [
+     0.0,
+     13.3
+    ]
+   ]
+  },
+  {
+   "video": "IV1S7",
+   "rule": "run",
+   "label": "pos",
+   "length_s": 16.75,
+   "scene": "Dining room",
+   "intervals": [
+    [
+     0.5,
+     6.4
+    ]
+   ]
+  },
+  {
+   "video": "31LW5",
+   "rule": "sit_down",
+   "label": "neg",
+   "length_s": 9.08,
+   "scene": "Bedroom",
+   "intervals": []
+  },
+  {
+   "video": "ECW3E",
+   "rule": "stand_up",
+   "label": "neg",
+   "length_s": 39.62,
+   "scene": "Closet / Walk-in closet / Spear closet",
+   "intervals": []
+  },
+  {
+   "video": "TUD6M",
+   "rule": "lie_floor",
+   "label": "neg",
+   "length_s": 7.5,
+   "scene": "Closet / Walk-in closet / Spear closet",
+   "intervals": []
+  },
+  {
+   "video": "76TOK",
+   "rule": "lie_bed",
+   "label": "neg",
+   "length_s": 32.75,
+   "scene": "Recreation room / Man cave",
+   "intervals": []
+  },
+  {
+   "video": "PXVRF",
+   "rule": "lie_sofa",
+   "label": "neg",
+   "length_s": 29.08,
+   "scene": "Living room",
+   "intervals": []
+  },
+  {
+   "video": "977PN",
+   "rule": "drink",
+   "label": "neg",
+   "length_s": 19.42,
+   "scene": "Entryway (A hall that is generally located at the entrance of a house)",
+   "intervals": []
+  },
+  {
+   "video": "WT46G",
+   "rule": "eat",
+   "label": "neg",
+   "length_s": 34.67,
+   "scene": "Living room",
+   "intervals": []
+  },
+  {
+   "video": "72M7T",
+   "rule": "open_door",
+   "label": "neg",
+   "length_s": 17.25,
+   "scene": "Closet / Walk-in closet / Spear closet",
+   "intervals": []
+  },
+  {
+   "video": "BL7OF",
+   "rule": "doorway",
+   "label": "neg",
+   "length_s": 36.0,
+   "scene": "Entryway (A hall that is generally located at the entrance of a house)",
+   "intervals": []
+  },
+  {
+   "video": "YSE1G",
+   "rule": "medicine",
+   "label": "neg",
+   "length_s": 28.62,
+   "scene": "Living room",
+   "intervals": []
+  },
+  {
+   "video": "LFPWI",
+   "rule": "hold_phone",
+   "label": "neg",
+   "length_s": 31.46,
+   "scene": "Bathroom",
+   "intervals": []
+  },
+  {
+   "video": "QBUAT",
+   "rule": "talk_phone",
+   "label": "neg",
+   "length_s": 30.25,
+   "scene": "Bedroom",
+   "intervals": []
+  },
+  {
+   "video": "XF2ZM",
+   "rule": "shoes_on",
+   "label": "neg",
+   "length_s": 30.58,
+   "scene": "Bathroom",
+   "intervals": []
+  },
+  {
+   "video": "LQD66",
+   "rule": "fridge",
+   "label": "neg",
+   "length_s": 36.21,
+   "scene": "Kitchen",
+   "intervals": []
+  },
+  {
+   "video": "E84XY",
+   "rule": "wash_hands",
+   "label": "neg",
+   "length_s": 27.08,
+   "scene": "Kitchen",
+   "intervals": []
+  },
+  {
+   "video": "C10FA",
+   "rule": "cook",
+   "label": "neg",
+   "length_s": 36.75,
+   "scene": "Kitchen",
+   "intervals": []
+  },
+  {
+   "video": "5D85P",
+   "rule": "wake_bed",
+   "label": "neg",
+   "length_s": 11.96,
+   "scene": "Bedroom",
+   "intervals": []
+  },
+  {
+   "video": "H7UYR",
+   "rule": "light_on",
+   "label": "neg",
+   "length_s": 30.54,
+   "scene": "Kitchen",
+   "intervals": []
+  },
+  {
+   "video": "A42EF",
+   "rule": "dressing",
+   "label": "neg",
+   "length_s": 26.92,
+   "scene": "Bathroom",
+   "intervals": []
+  },
+  {
+   "video": "U1DE4",
+   "rule": "run",
+   "label": "neg",
+   "length_s": 31.42,
+   "scene": "Entryway (A hall that is generally located at the entrance of a house)",
+   "intervals": []
+  },
+  {
+   "video": "07QNG",
+   "rule": "sit_down",
+   "label": "pos",
+   "length_s": 55.04,
+   "scene": "Bedroom",
+   "intervals": [
+    [
+     41.0,
+     49.4
+    ]
+   ]
+  },
+  {
+   "video": "T42A2",
+   "rule": "stand_up",
+   "label": "pos",
+   "length_s": 32.75,
+   "scene": "Bedroom",
+   "intervals": [
+    [
+     20.6,
+     25.9
+    ]
+   ]
+  },
+  {
+   "video": "I87SH",
+   "rule": "lie_floor",
+   "label": "pos",
+   "length_s": 31.04,
+   "scene": "Home Office / Study (A room in a house used for work)",
+   "intervals": [
+    [
+     0.0,
+     8.1
+    ]
+   ]
+  },
+  {
+   "video": "QH3WP",
+   "rule": "lie_bed",
+   "label": "pos",
+   "length_s": 30.75,
+   "scene": "Bedroom",
+   "intervals": [
+    [
+     3.6,
+     32.0
+    ]
+   ]
+  },
+  {
+   "video": "RT1JY",
+   "rule": "lie_sofa",
+   "label": "pos",
+   "length_s": 16.42,
+   "scene": "Bedroom",
+   "intervals": [
+    [
+     11.8,
+     17.0
+    ]
+   ]
+  },
+  {
+   "video": "8YFD1",
+   "rule": "drink",
+   "label": "pos",
+   "length_s": 31.38,
+   "scene": "Laundry room",
+   "intervals": [
+    [
+     15.1,
+     32.0
+    ]
+   ]
+  },
+  {
+   "video": "ZMY8M",
+   "rule": "eat",
+   "label": "pos",
+   "length_s": 30.54,
+   "scene": "Kitchen",
+   "intervals": [
+    [
+     8.1,
+     13.8
+    ],
+    [
+     8.7,
+     16.9
+    ]
+   ]
+  },
+  {
+   "video": "W8CWW",
+   "rule": "open_door",
+   "label": "pos",
+   "length_s": 30.38,
+   "scene": "Dining room",
+   "intervals": [
+    [
+     16.8,
+     30.4
+    ]
+   ]
+  },
+  {
+   "video": "MOTWW",
+   "rule": "doorway",
+   "label": "pos",
+   "length_s": 32.25,
+   "scene": "Kitchen",
+   "intervals": [
+    [
+     25.3,
+     30.7
+    ]
+   ]
+  },
+  {
+   "video": "OPSF8",
+   "rule": "medicine",
+   "label": "pos",
+   "length_s": 30.46,
+   "scene": "Home Office / Study (A room in a house used for work)",
+   "intervals": [
+    [
+     1.8,
+     13.5
+    ]
+   ]
+  },
+  {
+   "video": "AFCDN",
+   "rule": "hold_phone",
+   "label": "pos",
+   "length_s": 29.42,
+   "scene": "Kitchen",
+   "intervals": [
+    [
+     0.0,
+     13.5
+    ]
+   ]
+  },
+  {
+   "video": "2443O",
+   "rule": "talk_phone",
+   "label": "pos",
+   "length_s": 31.58,
+   "scene": "Hallway",
+   "intervals": [
+    [
+     24.4,
+     33.0
+    ]
+   ]
+  },
+  {
+   "video": "00T1E",
+   "rule": "shoes_on",
+   "label": "pos",
+   "length_s": 19.04,
+   "scene": "Bedroom",
+   "intervals": [
+    [
+     4.3,
+     12.0
+    ]
+   ]
+  },
+  {
+   "video": "CIUVA",
+   "rule": "fridge",
+   "label": "pos",
+   "length_s": 54.0,
+   "scene": "Kitchen",
+   "intervals": [
+    [
+     46.5,
+     55.0
+    ],
+    [
+     52.1,
+     55.0
+    ]
+   ]
+  },
+  {
+   "video": "HNDA6",
+   "rule": "wash_hands",
+   "label": "pos",
+   "length_s": 30.25,
+   "scene": "Bathroom",
+   "intervals": [
+    [
+     3.5,
+     10.5
+    ]
+   ]
+  },
+  {
+   "video": "HDCT0",
+   "rule": "cook",
+   "label": "pos",
+   "length_s": 30.88,
+   "scene": "Kitchen",
+   "intervals": [
+    [
+     28.9,
+     32.0
+    ]
+   ]
+  },
+  {
+   "video": "1QP1S",
+   "rule": "wake_bed",
+   "label": "pos",
+   "length_s": 33.67,
+   "scene": "Bedroom",
+   "intervals": [
+    [
+     14.8,
+     22.3
+    ]
+   ]
+  },
+  {
+   "video": "GT43R",
+   "rule": "light_on",
+   "label": "pos",
+   "length_s": 34.0,
+   "scene": "Bathroom",
+   "intervals": [
+    [
+     2.1,
+     9.3
+    ]
+   ]
+  },
+  {
+   "video": "65ULK",
+   "rule": "dressing",
+   "label": "pos",
+   "length_s": 30.42,
+   "scene": "Closet / Walk-in closet / Spear closet",
+   "intervals": [
+    [
+     16.0,
+     31.0
+    ]
+   ]
+  },
+  {
+   "video": "3MZZI",
+   "rule": "run",
+   "label": "pos",
+   "length_s": 39.08,
+   "scene": "Stairs",
+   "intervals": [
+    [
+     12.3,
+     40.0
+    ]
+   ]
+  },
+  {
+   "video": "OKHVL",
+   "rule": "sit_down",
+   "label": "pos",
+   "length_s": 36.04,
+   "scene": "Dining room",
+   "intervals": [
+    [
+     0.0,
+     10.1
+    ]
+   ]
+  },
+  {
+   "video": "Z7KC1",
+   "rule": "stand_up",
+   "label": "pos",
+   "length_s": 30.17,
+   "scene": "Kitchen",
+   "intervals": [
+    [
+     14.5,
+     19.3
+    ]
+   ]
+  },
+  {
+   "video": "IOGR7",
+   "rule": "lie_floor",
+   "label": "pos",
+   "length_s": 30.38,
+   "scene": "Kitchen",
+   "intervals": [
+    [
+     0.0,
+     20.4
+    ]
+   ]
+  },
+  {
+   "video": "FBOF0",
+   "rule": "lie_bed",
+   "label": "pos",
+   "length_s": 33.38,
+   "scene": "Bedroom",
+   "intervals": [
+    [
+     0.0,
+     30.9
+    ]
+   ]
+  },
+  {
+   "video": "AVL8A",
+   "rule": "lie_sofa",
+   "label": "pos",
+   "length_s": 33.96,
+   "scene": "Living room",
+   "intervals": [
+    [
+     3.1,
+     33.6
+    ]
+   ]
+  },
+  {
+   "video": "SY5QP",
+   "rule": "drink",
+   "label": "pos",
+   "length_s": 30.71,
+   "scene": "Recreation room / Man cave",
+   "intervals": [
+    [
+     23.2,
+     30.7
+    ]
+   ]
+  },
+  {
+   "video": "TQO6O",
+   "rule": "eat",
+   "label": "pos",
+   "length_s": 34.08,
+   "scene": "Recreation room / Man cave",
+   "intervals": [
+    [
+     0.0,
+     19.9
+    ],
+    [
+     0.0,
+     20.4
+    ]
+   ]
+  },
+  {
+   "video": "F1LTO",
+   "rule": "open_door",
+   "label": "pos",
+   "length_s": 29.04,
+   "scene": "Dining room",
+   "intervals": [
+    [
+     0.5,
+     8.7
+    ]
+   ]
+  },
+  {
+   "video": "2U3X0",
+   "rule": "doorway",
+   "label": "pos",
+   "length_s": 29.08,
+   "scene": "Bathroom",
+   "intervals": [
+    [
+     0.2,
+     5.5
+    ]
+   ]
+  },
+  {
+   "video": "FAJEA",
+   "rule": "medicine",
+   "label": "pos",
+   "length_s": 30.08,
+   "scene": "Home Office / Study (A room in a house used for work)",
+   "intervals": [
+    [
+     14.3,
+     23.5
+    ]
+   ]
+  },
+  {
+   "video": "V2ZO4",
+   "rule": "hold_phone",
+   "label": "pos",
+   "length_s": 30.71,
+   "scene": "Dining room",
+   "intervals": [
+    [
+     0.0,
+     32.0
+    ]
+   ]
+  },
+  {
+   "video": "JSIRZ",
+   "rule": "talk_phone",
+   "label": "pos",
+   "length_s": 28.83,
+   "scene": "Kitchen",
+   "intervals": [
+    [
+     0.0,
+     30.0
+    ]
+   ]
+  },
+  {
+   "video": "GCI2J",
+   "rule": "shoes_on",
+   "label": "pos",
+   "length_s": 30.62,
+   "scene": "Living room",
+   "intervals": [
+    [
+     15.6,
+     32.0
+    ]
+   ]
+  },
+  {
+   "video": "4CAB5",
+   "rule": "fridge",
+   "label": "pos",
+   "length_s": 30.5,
+   "scene": "Kitchen",
+   "intervals": [
+    [
+     13.0,
+     20.2
+    ]
+   ]
+  },
+  {
+   "video": "MNNJS",
+   "rule": "wash_hands",
+   "label": "pos",
+   "length_s": 31.67,
+   "scene": "Kitchen",
+   "intervals": [
+    [
+     0.0,
+     19.0
+    ]
+   ]
+  },
+  {
+   "video": "74GN1",
+   "rule": "cook",
+   "label": "pos",
+   "length_s": 38.96,
+   "scene": "Kitchen",
+   "intervals": [
+    [
+     0.0,
+     22.1
+    ]
+   ]
+  },
+  {
+   "video": "DCV2M",
+   "rule": "wake_bed",
+   "label": "pos",
+   "length_s": 31.42,
+   "scene": "Bedroom",
+   "intervals": [
+    [
+     0.0,
+     15.4
+    ]
+   ]
+  },
+  {
+   "video": "HRASP",
+   "rule": "light_on",
+   "label": "pos",
+   "length_s": 31.96,
+   "scene": "Entryway (A hall that is generally located at the entrance of a house)",
+   "intervals": [
+    [
+     2.7,
+     7.9
+    ],
+    [
+     17.4,
+     26.6
+    ]
+   ]
+  },
+  {
+   "video": "V1WN7",
+   "rule": "dressing",
+   "label": "pos",
+   "length_s": 36.0,
+   "scene": "Bedroom",
+   "intervals": [
+    [
+     0.0,
+     14.4
+    ],
+    [
+     24.1,
+     37.0
+    ]
+   ]
+  },
+  {
+   "video": "RJZ3I",
+   "rule": "run",
+   "label": "pos",
+   "length_s": 25.71,
+   "scene": "Bedroom",
+   "intervals": [
+    [
+     20.4,
+     27.0
+    ]
+   ]
+  },
+  {
+   "video": "TYWHY",
+   "rule": "sit_down",
+   "label": "neg",
+   "length_s": 31.96,
+   "scene": "Home Office / Study (A room in a house used for work)",
+   "intervals": []
+  },
+  {
+   "video": "735W9",
+   "rule": "stand_up",
+   "label": "neg",
+   "length_s": 31.08,
+   "scene": "Kitchen",
+   "intervals": []
+  },
+  {
+   "video": "WC5QK",
+   "rule": "lie_floor",
+   "label": "neg",
+   "length_s": 30.38,
+   "scene": "Bedroom",
+   "intervals": []
+  },
+  {
+   "video": "FRSBQ",
+   "rule": "lie_bed",
+   "label": "neg",
+   "length_s": 31.96,
+   "scene": "Bedroom",
+   "intervals": []
+  },
+  {
+   "video": "A7KHN",
+   "rule": "lie_sofa",
+   "label": "neg",
+   "length_s": 18.42,
+   "scene": "Living room",
+   "intervals": []
+  },
+  {
+   "video": "81R72",
+   "rule": "drink",
+   "label": "neg",
+   "length_s": 32.42,
+   "scene": "Bedroom",
+   "intervals": []
+  },
+  {
+   "video": "8UCK1",
+   "rule": "eat",
+   "label": "neg",
+   "length_s": 14.83,
+   "scene": "Kitchen",
+   "intervals": []
+  },
+  {
+   "video": "WBJC3",
+   "rule": "open_door",
+   "label": "neg",
+   "length_s": 14.46,
+   "scene": "Pantry",
+   "intervals": []
+  },
+  {
+   "video": "AYZS4",
+   "rule": "doorway",
+   "label": "neg",
+   "length_s": 49.62,
+   "scene": "Dining room",
+   "intervals": []
+  },
+  {
+   "video": "RO8Y6",
+   "rule": "medicine",
+   "label": "neg",
+   "length_s": 36.04,
+   "scene": "Bathroom",
+   "intervals": []
+  },
+  {
+   "video": "T56KO",
+   "rule": "hold_phone",
+   "label": "neg",
+   "length_s": 33.04,
+   "scene": "Bedroom",
+   "intervals": []
+  },
+  {
+   "video": "I4ON2",
+   "rule": "talk_phone",
+   "label": "neg",
+   "length_s": 8.71,
+   "scene": "Kitchen",
+   "intervals": []
+  },
+  {
+   "video": "GH19N",
+   "rule": "shoes_on",
+   "label": "neg",
+   "length_s": 27.71,
+   "scene": "Closet / Walk-in closet / Spear closet",
+   "intervals": []
+  },
+  {
+   "video": "GL2JW",
+   "rule": "fridge",
+   "label": "neg",
+   "length_s": 30.33,
+   "scene": "Kitchen",
+   "intervals": []
+  },
+  {
+   "video": "N0G70",
+   "rule": "wash_hands",
+   "label": "neg",
+   "length_s": 31.0,
+   "scene": "Kitchen",
+   "intervals": []
+  },
+  {
+   "video": "I52A6",
+   "rule": "cook",
+   "label": "neg",
+   "length_s": 37.29,
+   "scene": "Laundry room",
+   "intervals": []
+  },
+  {
+   "video": "SM8Y0",
+   "rule": "wake_bed",
+   "label": "neg",
+   "length_s": 21.71,
+   "scene": "Living room",
+   "intervals": []
+  },
+  {
+   "video": "XO8NL",
+   "rule": "light_on",
+   "label": "neg",
+   "length_s": 30.75,
+   "scene": "Bedroom",
+   "intervals": []
+  },
+  {
+   "video": "3MV13",
+   "rule": "dressing",
+   "label": "neg",
+   "length_s": 24.71,
+   "scene": "Kitchen",
+   "intervals": []
+  },
+  {
+   "video": "MLWB5",
+   "rule": "run",
+   "label": "neg",
+   "length_s": 30.79,
+   "scene": "Living room",
+   "intervals": []
+  },
+  {
+   "video": "U5QJR",
+   "rule": "sit_down",
+   "label": "pos",
+   "length_s": 20.38,
+   "scene": "Home Office / Study (A room in a house used for work)",
+   "intervals": [
+    [
+     0.0,
+     5.2
+    ]
+   ]
+  },
+  {
+   "video": "5R8BL",
+   "rule": "stand_up",
+   "label": "pos",
+   "length_s": 21.17,
+   "scene": "Closet / Walk-in closet / Spear closet",
+   "intervals": [
+    [
+     4.5,
+     10.9
+    ]
+   ]
+  },
+  {
+   "video": "YQ2M5",
+   "rule": "lie_floor",
+   "label": "pos",
+   "length_s": 29.96,
+   "scene": "Hallway",
+   "intervals": [
+    [
+     9.1,
+     31.0
+    ]
+   ]
+  },
+  {
+   "video": "DUZDL",
+   "rule": "lie_bed",
+   "label": "pos",
+   "length_s": 39.67,
+   "scene": "Bedroom",
+   "intervals": [
+    [
+     0.0,
+     5.2
+    ]
+   ]
+  },
+  {
+   "video": "KOVTR",
+   "rule": "lie_sofa",
+   "label": "pos",
+   "length_s": 35.25,
+   "scene": "Recreation room / Man cave",
+   "intervals": [
+    [
+     0.0,
+     8.7
+    ]
+   ]
+  },
+  {
+   "video": "FQGW4",
+   "rule": "drink",
+   "label": "pos",
+   "length_s": 25.08,
+   "scene": "Recreation room / Man cave",
+   "intervals": [
+    [
+     22.0,
+     26.0
+    ]
+   ]
+  },
+  {
+   "video": "PEWH4",
+   "rule": "eat",
+   "label": "pos",
+   "length_s": 31.62,
+   "scene": "Stairs",
+   "intervals": [
+    [
+     9.7,
+     24.5
+    ]
+   ]
+  },
+  {
+   "video": "WSKTN",
+   "rule": "open_door",
+   "label": "pos",
+   "length_s": 31.71,
+   "scene": "Kitchen",
+   "intervals": [
+    [
+     0.0,
+     5.0
+    ]
+   ]
+  },
+  {
+   "video": "D8K7T",
+   "rule": "doorway",
+   "label": "pos",
+   "length_s": 4.29,
+   "scene": "Bedroom",
+   "intervals": [
+    [
+     0.9,
+     5.0
+    ]
+   ]
+  },
+  {
+   "video": "EFADI",
+   "rule": "medicine",
+   "label": "pos",
+   "length_s": 19.75,
+   "scene": "Closet / Walk-in closet / Spear closet",
+   "intervals": [
+    [
+     5.2,
+     11.0
+    ]
+   ]
+  },
+  {
+   "video": "V53GK",
+   "rule": "hold_phone",
+   "label": "pos",
+   "length_s": 31.83,
+   "scene": "Garage",
+   "intervals": [
+    [
+     0.0,
+     33.0
+    ]
+   ]
+  },
+  {
+   "video": "3LMTS",
+   "rule": "talk_phone",
+   "label": "pos",
+   "length_s": 30.29,
+   "scene": "Kitchen",
+   "intervals": [
+    [
+     16.2,
+     31.0
+    ]
+   ]
+  },
+  {
+   "video": "13IS9",
+   "rule": "shoes_on",
+   "label": "pos",
+   "length_s": 27.04,
+   "scene": "Bedroom",
+   "intervals": [
+    [
+     3.0,
+     14.2
+    ]
+   ]
+  },
+  {
+   "video": "Y80PJ",
+   "rule": "fridge",
+   "label": "pos",
+   "length_s": 30.46,
+   "scene": "Kitchen",
+   "intervals": [
+    [
+     0.0,
+     5.7
+    ]
+   ]
+  },
+  {
+   "video": "SJ4QF",
+   "rule": "wash_hands",
+   "label": "pos",
+   "length_s": 30.92,
+   "scene": "Kitchen",
+   "intervals": [
+    [
+     0.0,
+     8.7
+    ]
+   ]
+  },
+  {
+   "video": "OSK3Y",
+   "rule": "cook",
+   "label": "pos",
+   "length_s": 31.17,
+   "scene": "Kitchen",
+   "intervals": [
+    [
+     0.0,
+     32.0
+    ]
+   ]
+  },
+  {
+   "video": "FQ8FN",
+   "rule": "wake_bed",
+   "label": "pos",
+   "length_s": 31.25,
+   "scene": "Bedroom",
+   "intervals": [
+    [
+     6.6,
+     17.0
+    ]
+   ]
+  },
+  {
+   "video": "PCNUP",
+   "rule": "light_on",
+   "label": "pos",
+   "length_s": 23.58,
+   "scene": "Closet / Walk-in closet / Spear closet",
+   "intervals": [
+    [
+     2.0,
+     7.1
+    ]
+   ]
+  },
+  {
+   "video": "YFJ9U",
+   "rule": "dressing",
+   "label": "pos",
+   "length_s": 30.29,
+   "scene": "Stairs",
+   "intervals": [
+    [
+     1.8,
+     13.2
+    ]
+   ]
+  },
+  {
+   "video": "OB660",
+   "rule": "run",
+   "label": "pos",
+   "length_s": 14.42,
+   "scene": "Dining room",
+   "intervals": [
+    [
+     0.0,
+     5.6
+    ]
+   ]
+  }
+ ]
+}

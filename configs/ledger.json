@@ -1,0 +1,11 @@
+{
+ "state_actions": ["sit", "stand", "lie", "hold", "carry", "watch", "talk to", "listen to"],
+ "hi": 0.8,
+ "lo": 0.5,
+ "k_enter": 1,
+ "m_exit": 1,
+ "gap_s": 4.0,
+ "reid_min": 0.6,
+ "hold_s": 10.0,
+ "grid": {"hi": [0.8], "lo": [0.3, 0.5], "hold_s": [6.0, 10.0, 20.0]}
+}

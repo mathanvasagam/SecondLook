@@ -1,0 +1,1865 @@
+{
+ "ticket": "T323",
+ "set": "D",
+ "role": "held_out_decision",
+ "rule": "T323 set D (fixed before any run): Charades v1 validation videos that no earlier memory set used (the T305 set, set A, set B, set C) and that are not in configs/bench_charades_v1.json; a stream of 600-720 s from 16-24 videos; the first complete draw of `pick_videos` (seed 323, Random(323 + k)). Kinds and counts (82): 8 before / after (the T308 rule: an anchor's class occurs once in the stream; at least 3 of each direction), 16 when and 2 object (the T308 rule; in a 20-video stream few classes occur once, so these are fewer than in sets A-C), 14 who (a class that occurs in exactly one video, labelled there for at least 2 s; the expected answer is that video's person; round robin over the videos), 14 negative (a Charades class that never occurs in the stream, none of whose object words is an object word of a stream class or a word of a stream video's description or objects, and, for a class without an object, whose verb is no stream class's verb; asked as a 'when' question; the correct answer is 'not seen'), 14 time-window (a 12 s window at the middle of a video, spread evenly over the videos that have an action overlapping it by at least 1 s; asked with the window's two local clock times; the right answers are the classes labelled inside it), 14 repeat (a class that occurs in 2-4 videos, exactly once in each; the answer must give every occurrence's time). A class is asked about once (no two questions share an asked class or an anchor). The negative and repeat classes are taken in one fixed order of the 157 classes (Random(323) shuffle of the sorted ids). The list is written to assets/eval/memory_t323_questions.json and committed before any run; no question is changed after it is written, and no question is chosen by reading an arm's answers.",
+ "seed": 323,
+ "draw": 4,
+ "stream_s": 610.14,
+ "excluded_videos": [
+  "00T1E",
+  "02SKC",
+  "07QNG",
+  "0HGNK",
+  "0J471",
+  "0KTWY",
+  "136V6",
+  "13IS9",
+  "15PMU",
+  "1BGZ0",
+  "1E1EN",
+  "1FX8Q",
+  "1HYO4",
+  "1L5D3",
+  "1LBUG",
+  "1NJOQ",
+  "1QP1S",
+  "1VRH1",
+  "2443O",
+  "27DCQ",
+  "27ZT9",
+  "2AIP4",
+  "2P7A9",
+  "2PZBY",
+  "2U3X0",
+  "31LW5",
+  "35LUV",
+  "3AVAH",
+  "3G1OQ",
+  "3G991",
+  "3LMTS",
+  "3MV13",
+  "3MZZI",
+  "3Q92U",
+  "3SKWW",
+  "3VWSP",
+  "41F2M",
+  "41T8C",
+  "448J4",
+  "4CAB5",
+  "4H935",
+  "4KYZH",
+  "4LNPN",
+  "4PEL7",
+  "4RT06",
+  "4UXE3",
+  "4VJDU",
+  "541JP",
+  "5D85P",
+  "5R8BL",
+  "5SBEY",
+  "5WS7U",
+  "65ULK",
+  "65UVU",
+  "6KGZA",
+  "6U47G",
+  "6XB10",
+  "7229M",
+  "72M7T",
+  "735W9",
+  "74GN1",
+  "76TOK",
+  "79VVK",
+  "7AB3X",
+  "7DEBA",
+  "7XCAP",
+  "7XMBM",
+  "81R72",
+  "83JOK",
+  "874F1",
+  "8MQH6",
+  "8NEYJ",
+  "8O07M",
+  "8Q7ZI",
+  "8UCK1",
+  "8YFD1",
+  "977PN",
+  "9OCQT",
+  "9SJZ9",
+  "9U82D",
+  "9VF2C",
+  "A42EF",
+  "A59CN",
+  "A7KHN",
+  "AF8I2",
+  "AFCDN",
+  "AKU63",
+  "AOK1L",
+  "AVL8A",
+  "AYZS4",
+  "BAZWG",
+  "BDY1V",
+  "BFCU9",
+  "BL7OF",
+  "BM9NZ",
+  "BQOLV",
+  "BRBWJ",
+  "C0CMQ",
+  "C10FA",
+  "C46TD",
+  "C6V75",
+  "C7G1S",
+  "CIUVA",
+  "D0AGO",
+  "D1NT7",
+  "D8K7T",
+  "DAA3F",
+  "DCV2M",
+  "DJ87X",
+  "DJVKE",
+  "DLOS7",
+  "DPLMM",
+  "DR1ZU",
+  "DUZDL",
+  "E002I",
+  "E84XY",
+  "ECW3E",
+  "EFADI",
+  "EFUTW",
+  "EJY5V",
+  "EK5K1",
+  "ETDTU",
+  "F1LTO",
+  "FAJEA",
+  "FBOF0",
+  "FDDDG",
+  "FFYL6",
+  "FJYWX",
+  "FQ8FN",
+  "FQGW4",
+  "FRSBQ",
+  "FYHTC",
+  "G2JR9",
+  "G7K5A",
+  "GBD1Y",
+  "GCI2J",
+  "GGN5G",
+  "GH19N",
+  "GI61S",
+  "GL2JW",
+  "GL7E6",
+  "GT43R",
+  "GV0L7",
+  "GYFM4",
+  "GYVK9",
+  "H0L5S",
+  "H0P5D",
+  "H5CJD",
+  "H7UYR",
+  "H7WMW",
+  "HDCT0",
+  "HJ4B1",
+  "HLB3J",
+  "HMA8E",
+  "HNDA6",
+  "HRASP",
+  "HSWPR",
+  "I4ON2",
+  "I52A6",
+  "I87SH",
+  "IAHN3",
+  "IFRT0",
+  "IKJGO",
+  "IOGR7",
+  "IUETR",
+  "IV1S7",
+  "J3LY1",
+  "J4QHT",
+  "J5DOP",
+  "J7BOV",
+  "J95U1",
+  "JCT0K",
+  "JMCBE",
+  "JMPKP",
+  "JSIRZ",
+  "JT1XT",
+  "K64GM",
+  "K6KNC",
+  "K8MZH",
+  "KOVTR",
+  "KT2SV",
+  "KZ36U",
+  "L0HDB",
+  "L39A4",
+  "L5YHH",
+  "LD6TD",
+  "LFPWI",
+  "LKH9A",
+  "LKNZD",
+  "LQD66",
+  "LQMXW",
+  "LSFJG",
+  "M4FOP",
+  "M8OYC",
+  "MA6GY",
+  "MCMTH",
+  "MEHNH",
+  "MLHCK",
+  "MLWB5",
+  "MNNJS",
+  "MOTWW",
+  "MSVWC",
+  "MZ3I3",
+  "N0G70",
+  "N0ZPI",
+  "N8913",
+  "NB0IB",
+  "NBSPH",
+  "NDDHA",
+  "NJANX",
+  "NKE77",
+  "O0349",
+  "O5V8D",
+  "O6DJW",
+  "OB660",
+  "OE2OX",
+  "OEM65",
+  "OETY6",
+  "OHNUQ",
+  "OKHVL",
+  "OP2SS",
+  "OPMF7",
+  "OPSF8",
+  "OSK3Y",
+  "OVD84",
+  "OWRDE",
+  "PCNUP",
+  "PEWH4",
+  "PRHR7",
+  "PXVRF",
+  "Q7TXX",
+  "QACLT",
+  "QBUAT",
+  "QH3WP",
+  "QLEN3",
+  "QLFR5",
+  "QMHK8",
+  "QMIKJ",
+  "QQMY8",
+  "QSVXJ",
+  "QUXYH",
+  "QXGK5",
+  "R4SJJ",
+  "RFH6M",
+  "RIZ7Y",
+  "RJZ3I",
+  "RKJFZ",
+  "RO8Y6",
+  "RPXAC",
+  "RQRRD",
+  "RT1JY",
+  "S2FUO",
+  "SBBJG",
+  "SE2K2",
+  "SH20Q",
+  "SJ4QF",
+  "SKZUG",
+  "SM8Y0",
+  "SU26P",
+  "SW5TC",
+  "SX248",
+  "SY5QP",
+  "T42A2",
+  "T56KO",
+  "T63X2",
+  "T6K23",
+  "T96JC",
+  "T9EHP",
+  "TKAUR",
+  "TKJCI",
+  "TQO6O",
+  "TTVN5",
+  "TUD6M",
+  "TYWHY",
+  "U08M9",
+  "U1DE4",
+  "U502L",
+  "U5QJR",
+  "UETQS",
+  "UEVVN",
+  "UMO9T",
+  "UQJ5W",
+  "UR5TU",
+  "USPJK",
+  "UUF84",
+  "UVLL9",
+  "V1WN7",
+  "V2ZO4",
+  "V53GK",
+  "VE6GK",
+  "VNUPE",
+  "VSLJG",
+  "VW4UD",
+  "VWFJA",
+  "W0QSB",
+  "W8CWW",
+  "W8P6Q",
+  "W97NR",
+  "WBJC3",
+  "WC5QK",
+  "WD35N",
+  "WF7P3",
+  "WKSFS",
+  "WSKTN",
+  "WT46G",
+  "WUTHF",
+  "WVG97",
+  "WX711",
+  "X06Z6",
+  "X2JBJ",
+  "X9LP4",
+  "XF2ZM",
+  "XO8NL",
+  "XPXWY",
+  "XSVLL",
+  "XXS99",
+  "Y0MCG",
+  "Y3M3W",
+  "Y80PJ",
+  "YE47Y",
+  "YFJ9U",
+  "YMD74",
+  "YN3AA",
+  "YOCRB",
+  "YONR1",
+  "YPRUL",
+  "YQ2M5",
+  "YSE1G",
+  "YT2C3",
+  "YWS08",
+  "Z7KC1",
+  "ZFT06",
+  "ZKNPV",
+  "ZMY8M",
+  "ZSAQG",
+  "ZVRBL"
+ ],
+ "kinds": {
+  "before": 5,
+  "after": 3,
+  "when": 16,
+  "object": 2,
+  "who": 14,
+  "negative": 14,
+  "time_window": 14,
+  "repeat": 14
+ },
+ "videos": [
+  {
+   "video": "8LVCL",
+   "offset_s": 0.0,
+   "length_s": 34.54,
+   "actions": 8
+  },
+  {
+   "video": "LLE9B",
+   "offset_s": 34.54,
+   "length_s": 25.71,
+   "actions": 15
+  },
+  {
+   "video": "7HSZJ",
+   "offset_s": 60.25,
+   "length_s": 25.0,
+   "actions": 9
+  },
+  {
+   "video": "RLQ9K",
+   "offset_s": 85.25,
+   "length_s": 31.62,
+   "actions": 6
+  },
+  {
+   "video": "6B2FN",
+   "offset_s": 116.87,
+   "length_s": 23.92,
+   "actions": 8
+  },
+  {
+   "video": "MIAE4",
+   "offset_s": 140.79,
+   "length_s": 29.29,
+   "actions": 6
+  },
+  {
+   "video": "NQMMJ",
+   "offset_s": 170.08,
+   "length_s": 33.71,
+   "actions": 8
+  },
+  {
+   "video": "AMT7R",
+   "offset_s": 203.79,
+   "length_s": 30.08,
+   "actions": 7
+  },
+  {
+   "video": "JIUH7",
+   "offset_s": 233.87,
+   "length_s": 27.88,
+   "actions": 9
+  },
+  {
+   "video": "NYHD7",
+   "offset_s": 261.75,
+   "length_s": 30.33,
+   "actions": 8
+  },
+  {
+   "video": "ZDV60",
+   "offset_s": 292.08,
+   "length_s": 30.67,
+   "actions": 10
+  },
+  {
+   "video": "1KC11",
+   "offset_s": 322.75,
+   "length_s": 36.04,
+   "actions": 14
+  },
+  {
+   "video": "IGF81",
+   "offset_s": 358.79,
+   "length_s": 31.96,
+   "actions": 9
+  },
+  {
+   "video": "D6MZ4",
+   "offset_s": 390.75,
+   "length_s": 23.08,
+   "actions": 7
+  },
+  {
+   "video": "4ZJXR",
+   "offset_s": 413.83,
+   "length_s": 31.67,
+   "actions": 15
+  },
+  {
+   "video": "9LRJZ",
+   "offset_s": 445.5,
+   "length_s": 38.75,
+   "actions": 7
+  },
+  {
+   "video": "F9VSQ",
+   "offset_s": 484.25,
+   "length_s": 35.17,
+   "actions": 4
+  },
+  {
+   "video": "S7JTZ",
+   "offset_s": 519.42,
+   "length_s": 28.38,
+   "actions": 10
+  },
+  {
+   "video": "6JLD4",
+   "offset_s": 547.8,
+   "length_s": 30.67,
+   "actions": 9
+  },
+  {
+   "video": "F1V30",
+   "offset_s": 578.47,
+   "length_s": 31.67,
+   "actions": 6
+  }
+ ],
+ "questions": [
+  {
+   "id": "q01",
+   "kind": "after",
+   "text": "What was the person doing after they finished putting clothes somewhere?",
+   "expected": {
+    "cls": "c126",
+    "name": "throwing something on the floor",
+    "start": 17.1,
+    "end": 22.7,
+    "anchor": "c001",
+    "anchor_start": 6.9
+   }
+  },
+  {
+   "id": "q02",
+   "kind": "before",
+   "text": "What was the person doing before they started closing a laptop?",
+   "expected": {
+    "cls": "c062",
+    "name": "putting some food somewhere",
+    "start": 39.94,
+    "end": 47.34,
+    "anchor": "c046",
+    "anchor_start": 48.84
+   }
+  },
+  {
+   "id": "q03",
+   "kind": "before",
+   "text": "What was the person doing before they started throwing a towel somewhere?",
+   "expected": {
+    "cls": "c147",
+    "name": "someone is cooking something",
+    "start": 60.25,
+    "end": 74.35,
+    "anchor": "c036",
+    "anchor_start": 75.25
+   }
+  },
+  {
+   "id": "q04",
+   "kind": "before",
+   "text": "What was the person doing before they started holding a broom?",
+   "expected": {
+    "cls": "c081",
+    "name": "putting something on a shelf",
+    "start": 119.07,
+    "end": 123.57,
+    "anchor": "c098",
+    "anchor_start": 131.17
+   }
+  },
+  {
+   "id": "q05",
+   "kind": "after",
+   "text": "What was the person doing after they finished putting a picture somewhere?",
+   "expected": {
+    "cls": "c152",
+    "name": "someone is smiling",
+    "start": 220.19,
+    "end": 233.87,
+    "anchor": "c086",
+    "anchor_start": 208.09
+   }
+  },
+  {
+   "id": "q06",
+   "kind": "before",
+   "text": "What was the person doing before they started taking a phone from somewhere?",
+   "expected": {
+    "cls": "c152",
+    "name": "someone is smiling",
+    "start": 267.45,
+    "end": 274.25,
+    "anchor": "c018",
+    "anchor_start": 279.75
+   }
+  },
+  {
+   "id": "q07",
+   "kind": "before",
+   "text": "What was the person doing before they started taking shoes from somewhere?",
+   "expected": {
+    "cls": "c148",
+    "name": "someone is dressing",
+    "start": 302.68,
+    "end": 312.78,
+    "anchor": "c056",
+    "anchor_start": 315.08
+   }
+  },
+  {
+   "id": "q08",
+   "kind": "after",
+   "text": "What was the person doing after they finished opening a bag?",
+   "expected": {
+    "cls": "c061",
+    "name": "holding some food",
+    "start": 426.93,
+    "end": 432.33,
+    "anchor": "c021",
+    "anchor_start": 416.23
+   }
+  },
+  {
+   "id": "q09",
+   "kind": "when",
+   "text": "When was someone undressing?",
+   "expected": {
+    "cls": "c155",
+    "name": "someone is undressing",
+    "start": 0.0,
+    "end": 10.2
+   }
+  },
+  {
+   "id": "q10",
+   "kind": "when",
+   "text": "When was someone playing on a laptop?",
+   "expected": {
+    "cls": "c052",
+    "name": "working/playing on a laptop",
+    "start": 34.54,
+    "end": 56.04
+   }
+  },
+  {
+   "id": "q11",
+   "kind": "when",
+   "text": "When was someone cooking something?",
+   "expected": {
+    "cls": "c147",
+    "name": "someone is cooking something",
+    "start": 60.25,
+    "end": 74.35
+   }
+  },
+  {
+   "id": "q12",
+   "kind": "when",
+   "text": "When was someone smiling in a mirror?",
+   "expected": {
+    "cls": "c094",
+    "name": "smiling in a mirror",
+    "start": 117.37,
+    "end": 124.47
+   }
+  },
+  {
+   "id": "q13",
+   "kind": "when",
+   "text": "When was someone putting a bag somewhere?",
+   "expected": {
+    "cls": "c022",
+    "name": "putting a bag somewhere",
+    "start": 143.09,
+    "end": 148.19
+   }
+  },
+  {
+   "id": "q14",
+   "kind": "when",
+   "text": "When was someone standing on a chair?",
+   "expected": {
+    "cls": "c060",
+    "name": "standing on a chair",
+    "start": 170.08,
+    "end": 203.79
+   }
+  },
+  {
+   "id": "q15",
+   "kind": "when",
+   "text": "When was someone reaching for and grabbing a picture?",
+   "expected": {
+    "cls": "c083",
+    "name": "reaching for and grabbing a picture",
+    "start": 203.79,
+    "end": 208.69
+   }
+  },
+  {
+   "id": "q16",
+   "kind": "when",
+   "text": "When was someone talking on a phone?",
+   "expected": {
+    "cls": "c019",
+    "name": "talking on a phone/camera",
+    "start": 265.25,
+    "end": 286.25
+   }
+  },
+  {
+   "id": "q17",
+   "kind": "when",
+   "text": "When was someone tidying up a towel?",
+   "expected": {
+    "cls": "c037",
+    "name": "tidying up a towel/s",
+    "start": 358.79,
+    "end": 374.59
+   }
+  },
+  {
+   "id": "q18",
+   "kind": "when",
+   "text": "When was someone taking a bag from somewhere?",
+   "expected": {
+    "cls": "c023",
+    "name": "taking a bag from somewhere",
+    "start": 413.83,
+    "end": 417.43
+   }
+  },
+  {
+   "id": "q19",
+   "kind": "when",
+   "text": "When was someone holding a book?",
+   "expected": {
+    "cls": "c026",
+    "name": "holding a book",
+    "start": 445.5,
+    "end": 484.25
+   }
+  },
+  {
+   "id": "q20",
+   "kind": "when",
+   "text": "When was someone sneezing?",
+   "expected": {
+    "cls": "c153",
+    "name": "someone is sneezing",
+    "start": 491.25,
+    "end": 499.95
+   }
+  },
+  {
+   "id": "q21",
+   "kind": "when",
+   "text": "When was someone playing with a phone?",
+   "expected": {
+    "cls": "c016",
+    "name": "playing with a phone/camera",
+    "start": 520.12,
+    "end": 535.62
+   }
+  },
+  {
+   "id": "q22",
+   "kind": "when",
+   "text": "When was someone turning on a light?",
+   "expected": {
+    "cls": "c104",
+    "name": "turning on a light",
+    "start": 550.9,
+    "end": 555.0
+   }
+  },
+  {
+   "id": "q23",
+   "kind": "when",
+   "text": "When was someone washing a cup?",
+   "expected": {
+    "cls": "c111",
+    "name": "washing a cup/glass/bottle",
+    "start": 601.57,
+    "end": 610.14
+   }
+  },
+  {
+   "id": "q24",
+   "kind": "when",
+   "text": "When was someone tidying some clothes?",
+   "expected": {
+    "cls": "c004",
+    "name": "tidying some clothes",
+    "start": 0.0,
+    "end": 13.1
+   }
+  },
+  {
+   "id": "q25",
+   "kind": "object",
+   "text": "What was someone snuggling with?",
+   "expected": {
+    "cls": "c072",
+    "name": "snuggling with a blanket",
+    "start": 413.83,
+    "end": 445.5,
+    "objects": [
+     "blanket"
+    ]
+   }
+  },
+  {
+   "id": "q26",
+   "kind": "object",
+   "text": "What was someone washing?",
+   "expected": {
+    "cls": "c121",
+    "name": "wash a dish/dishes",
+    "start": 604.17,
+    "end": 610.14,
+    "objects": [
+     "dish",
+     "dishes"
+    ]
+   }
+  },
+  {
+   "id": "q27",
+   "kind": "who",
+   "text": "Who was working at a table?",
+   "expected": {
+    "cls": "c014",
+    "name": "working at a table",
+    "start": 34.54,
+    "end": 57.44,
+    "video": "LLE9B",
+    "video_s": [
+     34.54,
+     60.25
+    ],
+    "instances": [
+     [
+      34.54,
+      57.44
+     ]
+    ]
+   }
+  },
+  {
+   "id": "q28",
+   "kind": "who",
+   "text": "Who was holding a dish?",
+   "expected": {
+    "cls": "c118",
+    "name": "holding a dish",
+    "start": 170.98,
+    "end": 175.78,
+    "video": "NQMMJ",
+    "video_s": [
+     170.08,
+     203.79
+    ],
+    "instances": [
+     [
+      170.98,
+      175.78
+     ]
+    ]
+   }
+  },
+  {
+   "id": "q29",
+   "kind": "who",
+   "text": "Who was looking at a picture?",
+   "expected": {
+    "cls": "c088",
+    "name": "watching/looking at a picture",
+    "start": 204.39,
+    "end": 208.99,
+    "video": "AMT7R",
+    "video_s": [
+     203.79,
+     233.87
+    ],
+    "instances": [
+     [
+      204.39,
+      208.99
+     ]
+    ]
+   }
+  },
+  {
+   "id": "q30",
+   "kind": "who",
+   "text": "Who was putting on shoe?",
+   "expected": {
+    "cls": "c055",
+    "name": "putting on shoe/shoes",
+    "start": 317.48,
+    "end": 322.75,
+    "video": "ZDV60",
+    "video_s": [
+     292.08,
+     322.75
+    ],
+    "instances": [
+     [
+      317.48,
+      322.75
+     ]
+    ]
+   }
+  },
+  {
+   "id": "q31",
+   "kind": "who",
+   "text": "Who was tidying up a table?",
+   "expected": {
+    "cls": "c012",
+    "name": "tidying up a table",
+    "start": 358.89,
+    "end": 371.19,
+    "video": "IGF81",
+    "video_s": [
+     358.79,
+     390.75
+    ],
+    "instances": [
+     [
+      358.89,
+      371.19
+     ]
+    ]
+   }
+  },
+  {
+   "id": "q32",
+   "kind": "who",
+   "text": "Who was holding a box?",
+   "expected": {
+    "cls": "c040",
+    "name": "holding a box",
+    "start": 445.5,
+    "end": 484.25,
+    "video": "9LRJZ",
+    "video_s": [
+     445.5,
+     484.25
+    ],
+    "instances": [
+     [
+      445.5,
+      484.25
+     ]
+    ]
+   }
+  },
+  {
+   "id": "q33",
+   "kind": "who",
+   "text": "Who was taking a picture of something?",
+   "expected": {
+    "cls": "c087",
+    "name": "taking a picture of something",
+    "start": 522.42,
+    "end": 533.92,
+    "video": "S7JTZ",
+    "video_s": [
+     519.42,
+     547.8
+    ],
+    "instances": [
+     [
+      522.42,
+      533.92
+     ]
+    ]
+   }
+  },
+  {
+   "id": "q34",
+   "kind": "who",
+   "text": "Who was turning off a light?",
+   "expected": {
+    "cls": "c105",
+    "name": "turning off a light",
+    "start": 568.8,
+    "end": 573.1,
+    "video": "6JLD4",
+    "video_s": [
+     547.8,
+     578.47
+    ],
+    "instances": [
+     [
+      568.8,
+      573.1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "q35",
+   "kind": "who",
+   "text": "Who was taking a towel from somewhere?",
+   "expected": {
+    "cls": "c035",
+    "name": "taking a towel/s from somewhere",
+    "start": 75.45,
+    "end": 80.35,
+    "video": "7HSZJ",
+    "video_s": [
+     60.25,
+     85.25
+    ],
+    "instances": [
+     [
+      75.45,
+      80.35
+     ],
+     [
+      79.15,
+      83.65
+     ]
+    ]
+   }
+  },
+  {
+   "id": "q36",
+   "kind": "who",
+   "text": "Who was taking a broom from somewhere?",
+   "expected": {
+    "cls": "c100",
+    "name": "taking a broom from somewhere",
+    "start": 133.97,
+    "end": 140.79,
+    "video": "6B2FN",
+    "video_s": [
+     116.87,
+     140.79
+    ],
+    "instances": [
+     [
+      133.97,
+      140.79
+     ]
+    ]
+   }
+  },
+  {
+   "id": "q37",
+   "kind": "who",
+   "text": "Who was holding a picture?",
+   "expected": {
+    "cls": "c084",
+    "name": "holding a picture",
+    "start": 205.59,
+    "end": 212.29,
+    "video": "AMT7R",
+    "video_s": [
+     203.79,
+     233.87
+    ],
+    "instances": [
+     [
+      205.59,
+      212.29
+     ]
+    ]
+   }
+  },
+  {
+   "id": "q38",
+   "kind": "who",
+   "text": "Who was washing a table?",
+   "expected": {
+    "cls": "c013",
+    "name": "washing a table",
+    "start": 358.89,
+    "end": 371.19,
+    "video": "IGF81",
+    "video_s": [
+     358.79,
+     390.75
+    ],
+    "instances": [
+     [
+      358.89,
+      371.19
+     ]
+    ]
+   }
+  },
+  {
+   "id": "q39",
+   "kind": "who",
+   "text": "Who was lying on a sofa?",
+   "expected": {
+    "cls": "c122",
+    "name": "lying on a sofa/couch",
+    "start": 413.83,
+    "end": 445.5,
+    "video": "4ZJXR",
+    "video_s": [
+     413.83,
+     445.5
+    ],
+    "instances": [
+     [
+      413.83,
+      445.5
+     ]
+    ]
+   }
+  },
+  {
+   "id": "q40",
+   "kind": "who",
+   "text": "Who was holding a pillow?",
+   "expected": {
+    "cls": "c076",
+    "name": "holding a pillow",
+    "start": 447.2,
+    "end": 479.7,
+    "video": "9LRJZ",
+    "video_s": [
+     445.5,
+     484.25
+    ],
+    "instances": [
+     [
+      447.2,
+      479.7
+     ]
+    ]
+   }
+  },
+  {
+   "id": "q41",
+   "kind": "repeat",
+   "text": "When was someone holding a phone? Give every time.",
+   "expected": {
+    "cls": "c015",
+    "name": "holding a phone/camera",
+    "instances": [
+     [
+      261.75,
+      288.65
+     ],
+     [
+      521.82,
+      533.92
+     ]
+    ],
+    "videos": [
+     "NYHD7",
+     "S7JTZ"
+    ]
+   }
+  },
+  {
+   "id": "q42",
+   "kind": "repeat",
+   "text": "When was someone laughing? Give every time.",
+   "expected": {
+    "cls": "c149",
+    "name": "someone is laughing",
+    "instances": [
+     [
+      264.95,
+      286.25
+     ],
+     [
+      447.6,
+      481.8
+     ],
+     [
+      484.75,
+      490.25
+     ],
+     [
+      538.62,
+      544.32
+     ]
+    ],
+    "videos": [
+     "NYHD7",
+     "9LRJZ",
+     "F9VSQ",
+     "S7JTZ"
+    ]
+   }
+  },
+  {
+   "id": "q43",
+   "kind": "repeat",
+   "text": "When was someone dressing? Give every time.",
+   "expected": {
+    "cls": "c148",
+    "name": "someone is dressing",
+    "instances": [
+     [
+      302.68,
+      312.78
+     ],
+     [
+      559.0,
+      566.8
+     ]
+    ],
+    "videos": [
+     "ZDV60",
+     "6JLD4"
+    ]
+   }
+  },
+  {
+   "id": "q44",
+   "kind": "repeat",
+   "text": "When was someone throwing something on the floor? Give every time.",
+   "expected": {
+    "cls": "c126",
+    "name": "throwing something on the floor",
+    "instances": [
+     [
+      17.1,
+      22.7
+     ],
+     [
+      250.27,
+      256.57
+     ],
+     [
+      297.78,
+      305.98
+     ]
+    ],
+    "videos": [
+     "8LVCL",
+     "JIUH7",
+     "ZDV60"
+    ]
+   }
+  },
+  {
+   "id": "q45",
+   "kind": "repeat",
+   "text": "When was someone eating something? Give every time.",
+   "expected": {
+    "cls": "c156",
+    "name": "someone is eating something",
+    "instances": [
+     [
+      35.94,
+      43.54
+     ],
+     [
+      93.25,
+      116.87
+     ],
+     [
+      427.23,
+      444.93
+     ]
+    ],
+    "videos": [
+     "LLE9B",
+     "RLQ9K",
+     "4ZJXR"
+    ]
+   }
+  },
+  {
+   "id": "q46",
+   "kind": "repeat",
+   "text": "When was someone putting something on a shelf? Give every time.",
+   "expected": {
+    "cls": "c081",
+    "name": "putting something on a shelf",
+    "instances": [
+     [
+      54.24,
+      60.25
+     ],
+     [
+      119.07,
+      123.57
+     ]
+    ],
+    "videos": [
+     "LLE9B",
+     "6B2FN"
+    ]
+   }
+  },
+  {
+   "id": "q47",
+   "kind": "repeat",
+   "text": "When was someone sitting on sofa? Give every time.",
+   "expected": {
+    "cls": "c123",
+    "name": "sitting on sofa/couch",
+    "instances": [
+     [
+      34.54,
+      55.84
+     ],
+     [
+      324.55,
+      354.15
+     ],
+     [
+      413.83,
+      445.5
+     ]
+    ],
+    "videos": [
+     "LLE9B",
+     "1KC11",
+     "4ZJXR"
+    ]
+   }
+  },
+  {
+   "id": "q48",
+   "kind": "repeat",
+   "text": "When was someone taking some clothes from somewhere? Give every time.",
+   "expected": {
+    "cls": "c002",
+    "name": "taking some clothes from somewhere",
+    "instances": [
+     [
+      24.2,
+      30.3
+     ],
+     [
+      301.48,
+      307.78
+     ],
+     [
+      554.7,
+      560.4
+     ]
+    ],
+    "videos": [
+     "8LVCL",
+     "ZDV60",
+     "6JLD4"
+    ]
+   }
+  },
+  {
+   "id": "q49",
+   "kind": "repeat",
+   "text": "When was someone putting a phone somewhere? Give every time.",
+   "expected": {
+    "cls": "c017",
+    "name": "putting a phone/camera somewhere",
+    "instances": [
+     [
+      284.15,
+      288.95
+     ],
+     [
+      539.12,
+      544.72
+     ]
+    ],
+    "videos": [
+     "NYHD7",
+     "S7JTZ"
+    ]
+   }
+  },
+  {
+   "id": "q50",
+   "kind": "repeat",
+   "text": "When was someone grasping onto a doorknob? Give every time.",
+   "expected": {
+    "cls": "c141",
+    "name": "grasping onto a doorknob",
+    "instances": [
+     [
+      255.77,
+      261.75
+     ],
+     [
+      293.48,
+      303.48
+     ],
+     [
+      570.1,
+      577.1
+     ]
+    ],
+    "videos": [
+     "JIUH7",
+     "ZDV60",
+     "6JLD4"
+    ]
+   }
+  },
+  {
+   "id": "q51",
+   "kind": "repeat",
+   "text": "When was someone fixing their hair? Give every time.",
+   "expected": {
+    "cls": "c144",
+    "name": "fixing their hair",
+    "instances": [
+     [
+      116.87,
+      123.07
+     ],
+     [
+      542.82,
+      547.42
+     ]
+    ],
+    "videos": [
+     "6B2FN",
+     "S7JTZ"
+    ]
+   }
+  },
+  {
+   "id": "q52",
+   "kind": "repeat",
+   "text": "When was someone taking a cup from somewhere? Give every time.",
+   "expected": {
+    "cls": "c110",
+    "name": "taking a cup/glass/bottle from somewhere",
+    "instances": [
+     [
+      180.88,
+      186.28
+     ],
+     [
+      440.93,
+      445.5
+     ]
+    ],
+    "videos": [
+     "NQMMJ",
+     "4ZJXR"
+    ]
+   }
+  },
+  {
+   "id": "q53",
+   "kind": "repeat",
+   "text": "When was someone tidying up a closet? Give every time.",
+   "expected": {
+    "cls": "c114",
+    "name": "tidying up a closet/cabinet",
+    "instances": [
+     [
+      0.0,
+      34.54
+     ],
+     [
+      170.08,
+      202.98
+     ]
+    ],
+    "videos": [
+     "8LVCL",
+     "NQMMJ"
+    ]
+   }
+  },
+  {
+   "id": "q54",
+   "kind": "repeat",
+   "text": "When was someone sitting at a table? Give every time.",
+   "expected": {
+    "cls": "c011",
+    "name": "sitting at a table",
+    "instances": [
+     [
+      34.54,
+      55.74
+     ],
+     [
+      261.75,
+      266.45
+     ],
+     [
+      324.15,
+      353.75
+     ]
+    ],
+    "videos": [
+     "LLE9B",
+     "NYHD7",
+     "1KC11"
+    ]
+   }
+  },
+  {
+   "id": "q55",
+   "kind": "negative",
+   "text": "When was someone putting a sandwich somewhere?",
+   "expected": {
+    "cls": "c068",
+    "name": "putting a sandwich somewhere"
+   }
+  },
+  {
+   "id": "q56",
+   "kind": "negative",
+   "text": "When was someone making a sandwich?",
+   "expected": {
+    "cls": "c066",
+    "name": "making a sandwich"
+   }
+  },
+  {
+   "id": "q57",
+   "kind": "negative",
+   "text": "When was someone working on paper?",
+   "expected": {
+    "cls": "c145",
+    "name": "working on paper/notebook"
+   }
+  },
+  {
+   "id": "q58",
+   "kind": "negative",
+   "text": "When was someone closing a refrigerator?",
+   "expected": {
+    "cls": "c142",
+    "name": "closing a refrigerator"
+   }
+  },
+  {
+   "id": "q59",
+   "kind": "negative",
+   "text": "When was someone opening a refrigerator?",
+   "expected": {
+    "cls": "c143",
+    "name": "opening a refrigerator"
+   }
+  },
+  {
+   "id": "q60",
+   "kind": "negative",
+   "text": "When was someone fixing a vacuum?",
+   "expected": {
+    "cls": "c136",
+    "name": "fixing a vacuum"
+   }
+  },
+  {
+   "id": "q61",
+   "kind": "negative",
+   "text": "When was someone taking a vacuum from somewhere?",
+   "expected": {
+    "cls": "c138",
+    "name": "taking a vacuum from somewhere"
+   }
+  },
+  {
+   "id": "q62",
+   "kind": "negative",
+   "text": "When was someone taking paper from somewhere?",
+   "expected": {
+    "cls": "c117",
+    "name": "taking paper/notebook from somewhere"
+   }
+  },
+  {
+   "id": "q63",
+   "kind": "negative",
+   "text": "When was someone taking a sandwich from somewhere?",
+   "expected": {
+    "cls": "c069",
+    "name": "taking a sandwich from somewhere"
+   }
+  },
+  {
+   "id": "q64",
+   "kind": "negative",
+   "text": "When was someone awakening somewhere?",
+   "expected": {
+    "cls": "c146",
+    "name": "someone is awakening somewhere"
+   }
+  },
+  {
+   "id": "q65",
+   "kind": "negative",
+   "text": "When was someone holding a vacuum?",
+   "expected": {
+    "cls": "c137",
+    "name": "holding a vacuum"
+   }
+  },
+  {
+   "id": "q66",
+   "kind": "negative",
+   "text": "When was someone holding a sandwich?",
+   "expected": {
+    "cls": "c067",
+    "name": "holding a sandwich"
+   }
+  },
+  {
+   "id": "q67",
+   "kind": "negative",
+   "text": "When was someone running somewhere?",
+   "expected": {
+    "cls": "c150",
+    "name": "someone is running somewhere"
+   }
+  },
+  {
+   "id": "q68",
+   "kind": "negative",
+   "text": "When was someone putting their paper somewhere?",
+   "expected": {
+    "cls": "c116",
+    "name": "putting their paper/notebook somewhere"
+   }
+  },
+  {
+   "id": "q69",
+   "kind": "time_window",
+   "text": "What was someone doing between {start} and {end}?",
+   "expected": {
+    "window_s": [
+     11,
+     23
+    ],
+    "right": [
+     "c000",
+     "c001",
+     "c004",
+     "c114",
+     "c126"
+    ],
+    "video": "8LVCL"
+   }
+  },
+  {
+   "id": "q70",
+   "kind": "time_window",
+   "text": "What was someone doing between {start} and {end}?",
+   "expected": {
+    "window_s": [
+     41,
+     53
+    ],
+    "right": [
+     "c011",
+     "c014",
+     "c046",
+     "c051",
+     "c052",
+     "c061",
+     "c062",
+     "c123",
+     "c135",
+     "c154",
+     "c156"
+    ],
+    "video": "LLE9B"
+   }
+  },
+  {
+   "id": "q71",
+   "kind": "time_window",
+   "text": "What was someone doing between {start} and {end}?",
+   "expected": {
+    "window_s": [
+     67,
+     79
+    ],
+    "right": [
+     "c033",
+     "c034",
+     "c035",
+     "c036",
+     "c092",
+     "c147"
+    ],
+    "video": "7HSZJ"
+   }
+  },
+  {
+   "id": "q72",
+   "kind": "time_window",
+   "text": "What was someone doing between {start} and {end}?",
+   "expected": {
+    "window_s": [
+     123,
+     135
+    ],
+    "right": [
+     "c094",
+     "c096",
+     "c098",
+     "c100",
+     "c152"
+    ],
+    "video": "6B2FN"
+   }
+  },
+  {
+   "id": "q73",
+   "kind": "time_window",
+   "text": "What was someone doing between {start} and {end}?",
+   "expected": {
+    "window_s": [
+     149,
+     161
+    ],
+    "right": [
+     "c135",
+     "c151"
+    ],
+    "video": "MIAE4"
+   }
+  },
+  {
+   "id": "q74",
+   "kind": "time_window",
+   "text": "What was someone doing between {start} and {end}?",
+   "expected": {
+    "window_s": [
+     213,
+     225
+    ],
+    "right": [
+     "c085",
+     "c086",
+     "c097",
+     "c152"
+    ],
+    "video": "AMT7R"
+   }
+  },
+  {
+   "id": "q75",
+   "kind": "time_window",
+   "text": "What was someone doing between {start} and {end}?",
+   "expected": {
+    "window_s": [
+     242,
+     254
+    ],
+    "right": [
+     "c020",
+     "c106",
+     "c107",
+     "c109",
+     "c126"
+    ],
+    "video": "JIUH7"
+   }
+  },
+  {
+   "id": "q76",
+   "kind": "time_window",
+   "text": "What was someone doing between {start} and {end}?",
+   "expected": {
+    "window_s": [
+     301,
+     313
+    ],
+    "right": [
+     "c000",
+     "c002",
+     "c008",
+     "c126",
+     "c141",
+     "c148"
+    ],
+    "video": "ZDV60"
+   }
+  },
+  {
+   "id": "q77",
+   "kind": "time_window",
+   "text": "What was someone doing between {start} and {end}?",
+   "expected": {
+    "window_s": [
+     335,
+     347
+    ],
+    "right": [
+     "c011",
+     "c051",
+     "c123",
+     "c132"
+    ],
+    "video": "1KC11"
+   }
+  },
+  {
+   "id": "q78",
+   "kind": "time_window",
+   "text": "What was someone doing between {start} and {end}?",
+   "expected": {
+    "window_s": [
+     369,
+     381
+    ],
+    "right": [
+     "c008",
+     "c012",
+     "c013",
+     "c037",
+     "c038",
+     "c112",
+     "c113",
+     "c129"
+    ],
+    "video": "IGF81"
+   }
+  },
+  {
+   "id": "q79",
+   "kind": "time_window",
+   "text": "What was someone doing between {start} and {end}?",
+   "expected": {
+    "window_s": [
+     424,
+     436
+    ],
+    "right": [
+     "c020",
+     "c061",
+     "c062",
+     "c072",
+     "c122",
+     "c123",
+     "c134",
+     "c156"
+    ],
+    "video": "4ZJXR"
+   }
+  },
+  {
+   "id": "q80",
+   "kind": "time_window",
+   "text": "What was someone doing between {start} and {end}?",
+   "expected": {
+    "window_s": [
+     459,
+     471
+    ],
+    "right": [
+     "c020",
+     "c026",
+     "c040",
+     "c041",
+     "c076",
+     "c149"
+    ],
+    "video": "9LRJZ"
+   }
+  },
+  {
+   "id": "q81",
+   "kind": "time_window",
+   "text": "What was someone doing between {start} and {end}?",
+   "expected": {
+    "window_s": [
+     528,
+     540
+    ],
+    "right": [
+     "c015",
+     "c016",
+     "c087",
+     "c096",
+     "c149",
+     "c152"
+    ],
+    "video": "S7JTZ"
+   }
+  },
+  {
+   "id": "q82",
+   "kind": "time_window",
+   "text": "What was someone doing between {start} and {end}?",
+   "expected": {
+    "window_s": [
+     557,
+     569
+    ],
+    "right": [
+     "c000",
+     "c002",
+     "c148"
+    ],
+    "video": "6JLD4"
+   }
+  }
+ ]
+}

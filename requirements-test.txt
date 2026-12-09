@@ -1,0 +1,19 @@
+# Minimal CPU-only dependencies for linting and running the unit test suite in a fresh venv.
+pytest>=8
+ruff>=0.6
+numpy>=1.26
+pyyaml>=6
+pydantic>=2
+fastapi>=0.115
+httpx>=0.27
+pillow>=10
+opencv-python-headless>=4.10
+av>=12
+websockets>=12
+uvicorn>=0.30
+cryptography>=42
+pywebpush>=2
+langgraph>=0.2
+langgraph-checkpoint-sqlite>=2
+modal==1.5.0
+huggingface_hub==2.4.0

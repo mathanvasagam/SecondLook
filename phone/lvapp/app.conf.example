@@ -1,0 +1,2 @@
+# Copy to app.conf (git-ignored) and set the address of the lv-control app (from T225), HTTPS only. No secrets belong here.
+CONTROL_URL=https://example.invalid/app/

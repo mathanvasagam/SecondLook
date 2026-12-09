@@ -1,0 +1,113 @@
+/* SecondLook design tokens v2 (docs/UI_REDESIGN.md section 5): colour roles, status roles, type, spacing, radius, motion.
+   Themes: dark (default), light and high contrast. Without data-theme the system decides (prefers-color-scheme, prefers-contrast);
+   data-theme="dark" | "light" | "contrast" on <html> overrides it. data-text="large" sets an 18 px body.
+   Every colour is opaque so tests/unit/test_ui_design_system.py can check each text and UI pair (WCAG 2.2 AA).
+   Status colours are never the only cue: components pair each with an icon and a word. */
+:root {
+  /* colour roles: dark (calm slate blue, tonal elevation by lighter surfaces) */
+  --bg: #10151c; --surface: #171d26; --surface-2: #1e2631; --surface-3: #27303d;
+  --outline: #323c4a; --outline-strong: #7a8799;
+  --text: #eef2f6; --text-muted: #b0bac7;
+  --primary: #8cbcf0; --on-primary: #0b1a2b; --primary-soft: #1c3048;
+  --focus: #ffd479;
+  /* status roles: solid colour (icons, borders, text on soft), soft background, on-colour (text on solid) */
+  --urgent: #ff9a8f; --urgent-soft: #3d1d1c; --on-urgent: #2b0806;
+  --notice: #f0c46a; --notice-soft: #372c14; --on-notice: #271b00;
+  --ok: #7dd3a2; --ok-soft: #15301f; --on-ok: #05200f;
+  --info: #93bff5; --info-soft: #182b44; --on-info: #081a31;
+  --offline: #b3bcc8; --offline-soft: #272d36; --on-offline: #12171d;
+  /* media and overlays */
+  --media: #05080c; --on-media: #eef2f6; --scrim: rgba(5, 8, 12, .72);
+  --shadow-1: 0 1px 3px rgba(0, 0, 0, .4);
+  --shadow-2: 0 12px 32px rgba(0, 0, 0, .55);
+  color-scheme: dark;
+
+  /* type: 12 / 14 / 16 / 20 / 28 px at a 16 px root; rem so the text-size option and browser zoom scale everything */
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --fs-1: .75rem; --fs-2: .875rem; --fs-3: 1rem; --fs-4: 1.25rem; --fs-5: 1.75rem;
+  --lh: 1.5; --lh-tight: 1.25;
+  --fw-regular: 400; --fw-medium: 500; --fw-bold: 650;
+
+  /* spacing (4 px base) */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px;
+
+  /* radius, touch target, layout, motion */
+  --r-1: 6px; --r-2: 12px; --r-pill: 999px;
+  --touch: 44px;
+  --focus-w: 3px; --focus-gap: 2px;
+  --content-max: 960px; --rail-w: 88px; --bar-h: 64px;
+  --dur-1: 120ms; --dur-2: 200ms; --ease: cubic-bezier(.2, .7, .2, 1);
+}
+:root[data-theme="light"] {
+  --bg: #f4f6f9; --surface: #ffffff; --surface-2: #edf1f5; --surface-3: #e2e8ef;
+  --outline: #d0d8e2; --outline-strong: #738093;
+  --text: #16202b; --text-muted: #4a5869;
+  --primary: #1d5fa8; --on-primary: #ffffff; --primary-soft: #e3edf9;
+  --focus: #0b3d91;
+  --urgent: #b3261e; --urgent-soft: #fce9e7; --on-urgent: #ffffff;
+  --notice: #855400; --notice-soft: #fbf0d9; --on-notice: #ffffff;
+  --ok: #1a6e3e; --ok-soft: #e2f3e8; --on-ok: #ffffff;
+  --info: #1d5fa8; --info-soft: #e3edf9; --on-info: #ffffff;
+  --offline: #576372; --offline-soft: #eaeef2; --on-offline: #ffffff;
+  --media: #0d1117; --on-media: #f4f6f9; --scrim: rgba(16, 21, 28, .55);
+  --shadow-1: 0 1px 3px rgba(15, 23, 42, .12);
+  --shadow-2: 0 12px 28px rgba(15, 23, 42, .18);
+  color-scheme: light;
+}
+:root[data-theme="contrast"] {
+  --bg: #000000; --surface: #0b0b0b; --surface-2: #161616; --surface-3: #222222;
+  --outline: #9a9a9a; --outline-strong: #ffffff;
+  --text: #ffffff; --text-muted: #e6e6e6;
+  --primary: #9fd4ff; --on-primary: #000000; --primary-soft: #002033;
+  --focus: #ffff00;
+  --urgent: #ff8c8c; --urgent-soft: #2a0000; --on-urgent: #000000;
+  --notice: #ffd84d; --notice-soft: #2a2000; --on-notice: #000000;
+  --ok: #6ff0a0; --ok-soft: #002a12; --on-ok: #000000;
+  --info: #9fd4ff; --info-soft: #001f33; --on-info: #000000;
+  --offline: #d0d0d0; --offline-soft: #1e1e1e; --on-offline: #000000;
+  --media: #000000; --on-media: #ffffff; --scrim: rgba(0, 0, 0, .85);
+  --shadow-1: none;
+  --shadow-2: 0 0 0 2px #ffffff;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --bg: #f4f6f9; --surface: #ffffff; --surface-2: #edf1f5; --surface-3: #e2e8ef;
+    --outline: #d0d8e2; --outline-strong: #738093;
+    --text: #16202b; --text-muted: #4a5869;
+    --primary: #1d5fa8; --on-primary: #ffffff; --primary-soft: #e3edf9;
+    --focus: #0b3d91;
+    --urgent: #b3261e; --urgent-soft: #fce9e7; --on-urgent: #ffffff;
+    --notice: #855400; --notice-soft: #fbf0d9; --on-notice: #ffffff;
+    --ok: #1a6e3e; --ok-soft: #e2f3e8; --on-ok: #ffffff;
+    --info: #1d5fa8; --info-soft: #e3edf9; --on-info: #ffffff;
+    --offline: #576372; --offline-soft: #eaeef2; --on-offline: #ffffff;
+    --media: #0d1117; --on-media: #f4f6f9; --scrim: rgba(16, 21, 28, .55);
+    --shadow-1: 0 1px 3px rgba(15, 23, 42, .12);
+    --shadow-2: 0 12px 28px rgba(15, 23, 42, .18);
+    color-scheme: light;
+  }
+}
+@media (prefers-contrast: more) {
+  :root:not([data-theme]) {
+    --bg: #000000; --surface: #0b0b0b; --surface-2: #161616; --surface-3: #222222;
+    --outline: #9a9a9a; --outline-strong: #ffffff;
+    --text: #ffffff; --text-muted: #e6e6e6;
+    --primary: #9fd4ff; --on-primary: #000000; --primary-soft: #002033;
+    --focus: #ffff00;
+    --urgent: #ff8c8c; --urgent-soft: #2a0000; --on-urgent: #000000;
+    --notice: #ffd84d; --notice-soft: #2a2000; --on-notice: #000000;
+    --ok: #6ff0a0; --ok-soft: #002a12; --on-ok: #000000;
+    --info: #9fd4ff; --info-soft: #001f33; --on-info: #000000;
+    --offline: #d0d0d0; --offline-soft: #1e1e1e; --on-offline: #000000;
+    --media: #000000; --on-media: #ffffff; --scrim: rgba(0, 0, 0, .85);
+    --shadow-1: none;
+    --shadow-2: 0 0 0 2px #ffffff;
+    color-scheme: dark;
+  }
+}
+:root[data-text="large"] { font-size: 112.5%; }      /* 18 px body; the whole scale follows */
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-1: 0ms; --dur-2: 0ms; }
+}

@@ -1,0 +1,2210 @@
+{
+ "name": "bench_ovobench_v1",
+ "source": "https://raw.githubusercontent.com/JoeLeelyf/OVO-Bench/main/data/ovo_bench_new.json",
+ "hf_repo": "JoeLeelyf/OVO-Bench",
+ "seed": 2026,
+ "videos_per_task": 20,
+ "max_realtime_s": 600.0,
+ "tasks": [
+  "EPM",
+  "ASI",
+  "HLD"
+ ],
+ "counts": {
+  "EPM": {
+   "queries": 89,
+   "videos": 20
+  },
+  "ASI": {
+   "queries": 20,
+   "videos": 20
+  },
+  "HLD": {
+   "queries": 34,
+   "videos": 20
+  }
+ },
+ "videos": 60,
+ "items": [
+  {
+   "id": 491,
+   "task": "ASI",
+   "video": "COIN/8jRoZSWibM0.mp4",
+   "realtime": 105,
+   "question": "What does the person do after wipe screen again",
+   "answer": "remove the label",
+   "options": [
+    "remove the label",
+    "wipe screen",
+    "place label",
+    "paste protector on the screen"
+   ],
+   "gt": 0
+  },
+  {
+   "id": 495,
+   "task": "ASI",
+   "video": "COIN/Q-uCII9Rtz0.mp4",
+   "realtime": 45,
+   "question": "What does the person do before unscrew the screws used to fix the screen",
+   "answer": "take out the battery",
+   "options": [
+    "take out the battery",
+    "install the new screen",
+    "pull out the screen connector and remove the screen",
+    "reset and screw on the screws"
+   ],
+   "gt": 0
+  },
+  {
+   "id": 489,
+   "task": "ASI",
+   "video": "COIN/Wd3ihpZqOck.mp4",
+   "realtime": 111,
+   "question": "What does the person do after ink the marked area",
+   "answer": "transfer print",
+   "options": [
+    "scrape tarpaulin without ink",
+    "draw black patterns",
+    "transfer pattern to board or tarpaulin",
+    "transfer print"
+   ],
+   "gt": 3
+  },
+  {
+   "id": 58,
+   "task": "EPM",
+   "video": "Ego4D/clips/1945d70d-bb9d-4523-aa31-7cfedb76b6c6.mp4",
+   "realtime": 223,
+   "question": "Where is the tissue roll?",
+   "answer": "on the table",
+   "options": [
+    "on a chair",
+    "on the table",
+    "on the floor",
+    "in the sink"
+   ],
+   "gt": 1
+  },
+  {
+   "id": 59,
+   "task": "EPM",
+   "video": "Ego4D/clips/1945d70d-bb9d-4523-aa31-7cfedb76b6c6.mp4",
+   "realtime": 237,
+   "question": "Where was the spray bottle after I place it down?",
+   "answer": "on the table",
+   "options": [
+    "on a shelf",
+    "on a chair",
+    "on the floor",
+    "on the table"
+   ],
+   "gt": 3
+  },
+  {
+   "id": 60,
+   "task": "EPM",
+   "video": "Ego4D/clips/1945d70d-bb9d-4523-aa31-7cfedb76b6c6.mp4",
+   "realtime": 260,
+   "question": "Where is the book?",
+   "answer": "on the table",
+   "options": [
+    "on the floor",
+    "on the table",
+    "on a shelf",
+    "on a chair"
+   ],
+   "gt": 1
+  },
+  {
+   "id": 61,
+   "task": "EPM",
+   "video": "Ego4D/clips/1945d70d-bb9d-4523-aa31-7cfedb76b6c6.mp4",
+   "realtime": 296,
+   "question": "What did I put in the lizard's mouth?",
+   "answer": "food",
+   "options": [
+    "water",
+    "crickets",
+    "worms",
+    "food"
+   ],
+   "gt": 3
+  },
+  {
+   "id": 386,
+   "task": "HLD",
+   "video": "Ego4D/clips/1c597fc1-7bd0-4325-abbc-645e3ec71866.mp4",
+   "question": "where is the chopsticks?",
+   "answer": "Unable to answer",
+   "options": [
+    "Unable to answer",
+    "on the counter",
+    "in the drawer",
+    "on the table"
+   ],
+   "gt": 0,
+   "realtime": 420
+  },
+  {
+   "id": 380,
+   "task": "HLD",
+   "video": "Ego4D/clips/2c2bda8d-69a3-4a90-9ad6-f6715bc99f39.mp4",
+   "question": "What colour is the pant I put on the table",
+   "answer": "Unable to answer",
+   "options": [
+    "Unable to answer",
+    "black",
+    "brown",
+    "army green"
+   ],
+   "gt": 0,
+   "realtime": 302
+  },
+  {
+   "id": 379,
+   "task": "HLD",
+   "video": "Ego4D/clips/2c2bda8d-69a3-4a90-9ad6-f6715bc99f39.mp4",
+   "question": "Did I open the door?",
+   "answer": "Unable to answer",
+   "options": [
+    "Unable to answer",
+    "no"
+   ],
+   "gt": 0,
+   "realtime": 324
+  },
+  {
+   "id": 333,
+   "task": "HLD",
+   "video": "Ego4D/clips/3231822a-fc8b-4207-b0b8-5cbb1344cb2f.mp4",
+   "question": "In what location did I leave the scooping spoon?",
+   "answer": "Unable to answer",
+   "options": [
+    "Unable to answer",
+    "sink",
+    "tray",
+    "drawer"
+   ],
+   "gt": 0,
+   "realtime": 420
+  },
+  {
+   "id": 334,
+   "task": "HLD",
+   "video": "Ego4D/clips/3231822a-fc8b-4207-b0b8-5cbb1344cb2f.mp4",
+   "question": "Where is the groundnut oil bottle?",
+   "answer": "Unable to answer",
+   "options": [
+    "in the fridge",
+    "Unable to answer",
+    "in the cupboard",
+    "on the sink"
+   ],
+   "gt": 1,
+   "realtime": 420
+  },
+  {
+   "id": 345,
+   "task": "HLD",
+   "video": "Ego4D/clips/37440fa1-f1a7-4781-b89b-e0dd385af2eb.mp4",
+   "question": "where did I put the hammer",
+   "answer": "Unable to answer",
+   "options": [
+    "Unable to answer",
+    "near the sofa",
+    "next to the vacuum cleaner",
+    "near the door"
+   ],
+   "gt": 0,
+   "realtime": 293
+  },
+  {
+   "id": 346,
+   "task": "HLD",
+   "video": "Ego4D/clips/37440fa1-f1a7-4781-b89b-e0dd385af2eb.mp4",
+   "question": "Where did i put the plywood?",
+   "answer": "Unable to answer",
+   "options": [
+    "Unable to answer",
+    "on the table",
+    "on the floor",
+    "beside the stares"
+   ],
+   "gt": 0,
+   "realtime": 337
+  },
+  {
+   "id": 19,
+   "task": "EPM",
+   "video": "Ego4D/clips/38a0d090-c67f-4197-b2a6-65cb56c356c5.mp4",
+   "realtime": 297,
+   "question": "what color was the hand towel  I wiped my hand with?",
+   "answer": "White",
+   "options": [
+    "Blue",
+    "Black",
+    "White",
+    "Red"
+   ],
+   "gt": 2
+  },
+  {
+   "id": 20,
+   "task": "EPM",
+   "video": "Ego4D/clips/38a0d090-c67f-4197-b2a6-65cb56c356c5.mp4",
+   "realtime": 304,
+   "question": "What did I pick from the utensil holder?",
+   "answer": "Dying pan",
+   "options": [
+    "Knife",
+    "Spoon",
+    "Dying pan",
+    "Fork"
+   ],
+   "gt": 2
+  },
+  {
+   "id": 21,
+   "task": "EPM",
+   "video": "Ego4D/clips/38a0d090-c67f-4197-b2a6-65cb56c356c5.mp4",
+   "realtime": 317,
+   "question": "what did I pick from the fridge?",
+   "answer": "Meat",
+   "options": [
+    "Meat",
+    "Eggs",
+    "Vegetables",
+    "Milk"
+   ],
+   "gt": 0
+  },
+  {
+   "id": 22,
+   "task": "EPM",
+   "video": "Ego4D/clips/38a0d090-c67f-4197-b2a6-65cb56c356c5.mp4",
+   "realtime": 377,
+   "question": "what did I put in the plastic bag?",
+   "answer": "Plastic garbage",
+   "options": [
+    "Garbage",
+    "Plastic garbage",
+    "Potato",
+    "Vegetables"
+   ],
+   "gt": 1
+  },
+  {
+   "id": 110,
+   "task": "EPM",
+   "video": "Ego4D/clips/38a0d090-c67f-4197-b2a6-65cb56c356c5.mp4",
+   "realtime": 466,
+   "question": "In what location did I see the plastic wraps?",
+   "answer": "on the kitchen counter",
+   "options": [
+    "in the refrigerator",
+    "on the kitchen counter",
+    "at the oven",
+    "at the cabinet"
+   ],
+   "gt": 1
+  },
+  {
+   "id": 113,
+   "task": "EPM",
+   "video": "Ego4D/clips/38a0d090-c67f-4197-b2a6-65cb56c356c5.mp4",
+   "realtime": 466,
+   "question": "In what location did I see the electric kettle?",
+   "answer": "in the right side of microwave",
+   "options": [
+    "in the left side of microwave",
+    "in the right side of microwave",
+    "on the kitchen counter",
+    "at the oven"
+   ],
+   "gt": 1
+  },
+  {
+   "id": 111,
+   "task": "EPM",
+   "video": "Ego4D/clips/38a0d090-c67f-4197-b2a6-65cb56c356c5.mp4",
+   "realtime": 467,
+   "question": "Did I close the microwave?",
+   "answer": "yes",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "gt": 0
+  },
+  {
+   "id": 112,
+   "task": "EPM",
+   "video": "Ego4D/clips/38a0d090-c67f-4197-b2a6-65cb56c356c5.mp4",
+   "realtime": 467,
+   "question": "Where is the paper towel?",
+   "answer": "right of the microwave",
+   "options": [
+    "right of the microwave",
+    "left of the microwave",
+    "top of the microwave",
+    "inside the microwave"
+   ],
+   "gt": 0
+  },
+  {
+   "id": 90,
+   "task": "EPM",
+   "video": "Ego4D/clips/43db99a3-61ce-4548-ba5a-faf4c91c72f1.mp4",
+   "realtime": 211,
+   "question": "Where did I put the disposable plate?",
+   "answer": "in the garbage",
+   "options": [
+    "in the garbage",
+    "on the table",
+    "in the fridge",
+    "in the box"
+   ],
+   "gt": 0
+  },
+  {
+   "id": 91,
+   "task": "EPM",
+   "video": "Ego4D/clips/43db99a3-61ce-4548-ba5a-faf4c91c72f1.mp4",
+   "realtime": 267,
+   "question": "where did I pick the soy sauce?",
+   "answer": "inside the container",
+   "options": [
+    "from the fridge",
+    "from the table",
+    "from the floor",
+    "inside the container"
+   ],
+   "gt": 3
+  },
+  {
+   "id": 92,
+   "task": "EPM",
+   "video": "Ego4D/clips/43db99a3-61ce-4548-ba5a-faf4c91c72f1.mp4",
+   "realtime": 271,
+   "question": "Where did i put the soy sauce?",
+   "answer": "in the box",
+   "options": [
+    "in the fridge",
+    "on the table",
+    "in the box",
+    "on the sink"
+   ],
+   "gt": 2
+  },
+  {
+   "id": 93,
+   "task": "EPM",
+   "video": "Ego4D/clips/43db99a3-61ce-4548-ba5a-faf4c91c72f1.mp4",
+   "realtime": 301,
+   "question": "Where was the cabbage before i picked it?",
+   "answer": "at the floor",
+   "options": [
+    "at the table",
+    "at the floor",
+    "inside the cabinet",
+    "inside the fridge"
+   ],
+   "gt": 1
+  },
+  {
+   "id": 35,
+   "task": "EPM",
+   "video": "Ego4D/clips/453bf120-65a3-4616-bbd7-51bafdaac44d.mp4",
+   "realtime": 82,
+   "question": "where is the bottle?",
+   "answer": "on the table",
+   "options": [
+    "in a box",
+    "on the floor",
+    "on the table",
+    "on the chair"
+   ],
+   "gt": 2
+  },
+  {
+   "id": 36,
+   "task": "EPM",
+   "video": "Ego4D/clips/453bf120-65a3-4616-bbd7-51bafdaac44d.mp4",
+   "realtime": 150,
+   "question": "where did I put the piece of metal?",
+   "answer": "at the left side foot of table",
+   "options": [
+    "on the desk",
+    "at the left side foot of table",
+    "on the chair",
+    "on the floor"
+   ],
+   "gt": 1
+  },
+  {
+   "id": 37,
+   "task": "EPM",
+   "video": "Ego4D/clips/453bf120-65a3-4616-bbd7-51bafdaac44d.mp4",
+   "realtime": 315,
+   "question": "where did I put the pliers?",
+   "answer": "at the top of carpet",
+   "options": [
+    "in a box",
+    "on the table",
+    "at the top of carpet",
+    "on the floor"
+   ],
+   "gt": 2
+  },
+  {
+   "id": 38,
+   "task": "EPM",
+   "video": "Ego4D/clips/453bf120-65a3-4616-bbd7-51bafdaac44d.mp4",
+   "realtime": 328,
+   "question": "where is the nail gun?",
+   "answer": "at the top of carpet",
+   "options": [
+    "on the floor",
+    "at the top of carpet",
+    "on the chair",
+    "on the desk"
+   ],
+   "gt": 1
+  },
+  {
+   "id": 4,
+   "task": "EPM",
+   "video": "Ego4D/clips/4ba774a8-cd2a-4889-9971-cc91f5c1afd4.mp4",
+   "realtime": 119,
+   "question": "Where was the paper towel before I picked it?",
+   "answer": "on the table",
+   "options": [
+    "on the counter",
+    "on the cupboard",
+    "on the table",
+    "in the dish washer"
+   ],
+   "gt": 2
+  },
+  {
+   "id": 5,
+   "task": "EPM",
+   "video": "Ego4D/clips/4ba774a8-cd2a-4889-9971-cc91f5c1afd4.mp4",
+   "realtime": 185,
+   "question": "What drawer did I pull?",
+   "answer": "dish washer",
+   "options": [
+    "dish washer",
+    "microwave",
+    "cupboard",
+    "fridge"
+   ],
+   "gt": 0
+  },
+  {
+   "id": 6,
+   "task": "EPM",
+   "video": "Ego4D/clips/4ba774a8-cd2a-4889-9971-cc91f5c1afd4.mp4",
+   "realtime": 193,
+   "question": "Where Was the plate before I picked it?",
+   "answer": "on the cupboard",
+   "options": [
+    "on the counter",
+    "on the cupboard",
+    "on the table",
+    "in the dish washer"
+   ],
+   "gt": 1
+  },
+  {
+   "id": 7,
+   "task": "EPM",
+   "video": "Ego4D/clips/4ba774a8-cd2a-4889-9971-cc91f5c1afd4.mp4",
+   "realtime": 249,
+   "question": "What did I pour in the container?",
+   "answer": "bread crumbs",
+   "options": [
+    "flour",
+    "bread crumbs",
+    "salt",
+    "pepper"
+   ],
+   "gt": 1
+  },
+  {
+   "id": 148,
+   "task": "EPM",
+   "video": "Ego4D/clips/4ecd1707-cce9-46bf-9846-11d031f79556.mp4",
+   "realtime": 351,
+   "question": "Where was the litter bin before I picked it?",
+   "answer": "at the stock room",
+   "options": [
+    "at the stock room",
+    "on the floor",
+    "in the cabinet",
+    "in the box"
+   ],
+   "gt": 0
+  },
+  {
+   "id": 149,
+   "task": "EPM",
+   "video": "Ego4D/clips/4ecd1707-cce9-46bf-9846-11d031f79556.mp4",
+   "realtime": 384,
+   "question": "In what location did I see the white van?",
+   "answer": "at the road",
+   "options": [
+    "at the road",
+    "in the parking lot",
+    "near the garage",
+    "at the backyard"
+   ],
+   "gt": 0
+  },
+  {
+   "id": 150,
+   "task": "EPM",
+   "video": "Ego4D/clips/4ecd1707-cce9-46bf-9846-11d031f79556.mp4",
+   "realtime": 418,
+   "question": "Where was my phone?",
+   "answer": "on your pocket",
+   "options": [
+    "on your pocket",
+    "in your hand",
+    "at the floor",
+    "inside the cabinet"
+   ],
+   "gt": 0
+  },
+  {
+   "id": 151,
+   "task": "EPM",
+   "video": "Ego4D/clips/4ecd1707-cce9-46bf-9846-11d031f79556.mp4",
+   "realtime": 464,
+   "question": "What did I put in the wood cutter?",
+   "answer": "a piece of wood",
+   "options": [
+    "a piece of wood",
+    "a wooden tile",
+    "a hammer",
+    "a piece of paper"
+   ],
+   "gt": 0
+  },
+  {
+   "id": 8,
+   "task": "EPM",
+   "video": "Ego4D/clips/534d9bf8-bdc5-4236-8dba-dd7b894218d2.mp4",
+   "realtime": 7,
+   "question": "How many poker cards did I hold pick?",
+   "answer": "five",
+   "options": [
+    "two",
+    "three",
+    "four",
+    "five",
+    "six"
+   ],
+   "gt": 3
+  },
+  {
+   "id": 9,
+   "task": "EPM",
+   "video": "Ego4D/clips/534d9bf8-bdc5-4236-8dba-dd7b894218d2.mp4",
+   "realtime": 40,
+   "question": "who did I interact with when I was playing poker?",
+   "answer": "a man wearing a black shirt",
+   "options": [
+    "a woman wearing blue shirt",
+    "a man wearing a black shirt",
+    "a woman wearing a white shirt",
+    "a man wearing a red shirt"
+   ],
+   "gt": 1
+  },
+  {
+   "id": 10,
+   "task": "EPM",
+   "video": "Ego4D/clips/534d9bf8-bdc5-4236-8dba-dd7b894218d2.mp4",
+   "realtime": 48,
+   "question": "what did I put in the mouth?",
+   "answer": "nothing",
+   "options": [
+    "gum",
+    "candy",
+    "cigarette",
+    "nothing"
+   ],
+   "gt": 3
+  },
+  {
+   "id": 122,
+   "task": "EPM",
+   "video": "Ego4D/clips/534d9bf8-bdc5-4236-8dba-dd7b894218d2.mp4",
+   "realtime": 418,
+   "question": "What did I put on the table?",
+   "answer": "five spade",
+   "options": [
+    "five spade",
+    "four heart",
+    "ace heart",
+    "seven spade"
+   ],
+   "gt": 0
+  },
+  {
+   "id": 123,
+   "task": "EPM",
+   "video": "Ego4D/clips/534d9bf8-bdc5-4236-8dba-dd7b894218d2.mp4",
+   "realtime": 431,
+   "question": "How many cards did I pick?",
+   "answer": "three",
+   "options": [
+    "one",
+    "two",
+    "three",
+    "four"
+   ],
+   "gt": 2
+  },
+  {
+   "id": 124,
+   "task": "EPM",
+   "video": "Ego4D/clips/534d9bf8-bdc5-4236-8dba-dd7b894218d2.mp4",
+   "realtime": 440,
+   "question": "How many cards did I place on the table?",
+   "answer": "one",
+   "options": [
+    "one",
+    "two",
+    "three",
+    "four"
+   ],
+   "gt": 0
+  },
+  {
+   "id": 125,
+   "task": "EPM",
+   "video": "Ego4D/clips/534d9bf8-bdc5-4236-8dba-dd7b894218d2.mp4",
+   "realtime": 456,
+   "question": "What card did I carry?",
+   "answer": "ace heart",
+   "options": [
+    "ace heart",
+    "king spade",
+    "queen heart",
+    "four spade"
+   ],
+   "gt": 0
+  },
+  {
+   "id": 176,
+   "task": "EPM",
+   "video": "Ego4D/clips/5a93f209-59d4-4950-80d2-c8e43cc2fe7f.mp4",
+   "realtime": 38,
+   "question": "Did i switch on the measuring machine?",
+   "answer": "no",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "gt": 1
+  },
+  {
+   "id": 177,
+   "task": "EPM",
+   "video": "Ego4D/clips/5a93f209-59d4-4950-80d2-c8e43cc2fe7f.mp4",
+   "realtime": 94,
+   "question": "where is the towel?",
+   "answer": "on the table",
+   "options": [
+    "on the table",
+    "on the bucket",
+    "on the floor",
+    "on the shelf"
+   ],
+   "gt": 0
+  },
+  {
+   "id": 178,
+   "task": "EPM",
+   "video": "Ego4D/clips/5a93f209-59d4-4950-80d2-c8e43cc2fe7f.mp4",
+   "realtime": 124,
+   "question": "Did i cut the dough?",
+   "answer": "yes",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "gt": 0
+  },
+  {
+   "id": 179,
+   "task": "EPM",
+   "video": "Ego4D/clips/5a93f209-59d4-4950-80d2-c8e43cc2fe7f.mp4",
+   "realtime": 168,
+   "question": "What did i pour in the jug?",
+   "answer": "water",
+   "options": [
+    "water",
+    "yeast",
+    "milk",
+    "oil"
+   ],
+   "gt": 0
+  },
+  {
+   "id": 56,
+   "task": "EPM",
+   "video": "Ego4D/clips/5e1a8326-b006-423e-8294-0f9559c8eb18.mp4",
+   "realtime": 190,
+   "question": "Where was the plier before I picked it?",
+   "answer": "in the drawer",
+   "options": [
+    "on the work bench",
+    "at the shelf",
+    "in the drawer",
+    "in the pocket"
+   ],
+   "gt": 2
+  },
+  {
+   "id": 57,
+   "task": "EPM",
+   "video": "Ego4D/clips/5e1a8326-b006-423e-8294-0f9559c8eb18.mp4",
+   "realtime": 191,
+   "question": "How many power tools are on the work becnh?",
+   "answer": "so many",
+   "options": [
+    "so many",
+    "three",
+    "two",
+    "one"
+   ],
+   "gt": 0
+  },
+  {
+   "id": 23,
+   "task": "EPM",
+   "video": "Ego4D/clips/5e1a8326-b006-423e-8294-0f9559c8eb18.mp4",
+   "realtime": 288,
+   "question": "Where is my pressure drill?",
+   "answer": "hanging at the wall",
+   "options": [
+    "hanging at the wall",
+    "in the long square box",
+    "at the shelf",
+    "inside the drawer"
+   ],
+   "gt": 0
+  },
+  {
+   "id": 54,
+   "task": "EPM",
+   "video": "Ego4D/clips/5e1a8326-b006-423e-8294-0f9559c8eb18.mp4",
+   "realtime": 289,
+   "question": "In what location did I see the fire extinguisher?",
+   "answer": "at the wall",
+   "options": [
+    "at the work bench",
+    "at the wall",
+    "at the tool box",
+    "at the shelf"
+   ],
+   "gt": 1
+  },
+  {
+   "id": 24,
+   "task": "EPM",
+   "video": "Ego4D/clips/5e1a8326-b006-423e-8294-0f9559c8eb18.mp4",
+   "realtime": 382,
+   "question": "ln what location did l see the drill?",
+   "answer": "in the long square box",
+   "options": [
+    "in the long square box",
+    "hanging at the wall",
+    "inside the drawer",
+    "at the tool box"
+   ],
+   "gt": 0
+  },
+  {
+   "id": 55,
+   "task": "EPM",
+   "video": "Ego4D/clips/5e1a8326-b006-423e-8294-0f9559c8eb18.mp4",
+   "realtime": 414,
+   "question": "What color is the broom?",
+   "answer": "green",
+   "options": [
+    "red",
+    "blue",
+    "green",
+    "yellow"
+   ],
+   "gt": 2
+  },
+  {
+   "id": 25,
+   "task": "EPM",
+   "video": "Ego4D/clips/5e1a8326-b006-423e-8294-0f9559c8eb18.mp4",
+   "realtime": 465,
+   "question": "Did l touch the exhaust pipe?",
+   "answer": "yes",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "gt": 0
+  },
+  {
+   "id": 26,
+   "task": "EPM",
+   "video": "Ego4D/clips/5e1a8326-b006-423e-8294-0f9559c8eb18.mp4",
+   "realtime": 480,
+   "question": "Where did l put the grass?",
+   "answer": "garbage can",
+   "options": [
+    "garbage can",
+    "at the shelf",
+    "inside the drawer",
+    "at the tool box"
+   ],
+   "gt": 0
+  },
+  {
+   "id": 326,
+   "task": "HLD",
+   "video": "Ego4D/clips/70cef020-51e7-429e-af75-f87747b3daad.mp4",
+   "question": "what did I put in the plastic container?",
+   "answer": "Unable to answer",
+   "options": [
+    "Unable to answer",
+    "flour",
+    "water",
+    "oil"
+   ],
+   "gt": 0,
+   "realtime": 229
+  },
+  {
+   "id": 365,
+   "task": "HLD",
+   "video": "Ego4D/clips/742355b3-3123-4671-99e9-8a4612204b9c.mp4",
+   "question": "where did I walked in the garden",
+   "answer": "Unable to answer",
+   "options": [
+    "in the backyard",
+    "Unable to answer",
+    "inside the house",
+    "outside the house"
+   ],
+   "gt": 1,
+   "realtime": 121
+  },
+  {
+   "id": 339,
+   "task": "HLD",
+   "video": "Ego4D/clips/88dcb32f-a537-47de-b3bf-f9149352bbb9.mp4",
+   "question": "Where is the screwdriver?",
+   "answer": "Unable to answer",
+   "options": [
+    "on the motorcycle",
+    "in the toolbox",
+    "at the working table",
+    "Unable to answer"
+   ],
+   "gt": 3,
+   "realtime": 384
+  },
+  {
+   "id": 305,
+   "task": "HLD",
+   "video": "Ego4D/clips/9093c341-5f95-4402-a2dd-6a84aa42bf1f.mp4",
+   "question": "What bowl did I scrape?",
+   "answer": "Unable to answer",
+   "options": [
+    "Unable to answer",
+    "mixing machine bowl",
+    "a small bowl with cement",
+    "bucket with cement"
+   ],
+   "gt": 0,
+   "realtime": 320
+  },
+  {
+   "id": 304,
+   "task": "HLD",
+   "video": "Ego4D/clips/9093c341-5f95-4402-a2dd-6a84aa42bf1f.mp4",
+   "question": "where did i put the tumbler",
+   "answer": "Unable to answer",
+   "options": [
+    "Unable to answer",
+    "on the floor",
+    "on the table"
+   ],
+   "gt": 0,
+   "realtime": 358
+  },
+  {
+   "id": 126,
+   "task": "EPM",
+   "video": "Ego4D/clips/a40dce18-488d-4acc-b754-fcd56c204db1.mp4",
+   "realtime": 262,
+   "question": "Where was the towel?",
+   "answer": "hanging",
+   "options": [
+    "hanging",
+    "folded",
+    "lying",
+    "on a rack"
+   ],
+   "gt": 0
+  },
+  {
+   "id": 18,
+   "task": "EPM",
+   "video": "Ego4D/clips/a40dce18-488d-4acc-b754-fcd56c204db1.mp4",
+   "realtime": 266,
+   "question": "Where was the frypan before I picked it?",
+   "answer": "stove",
+   "options": [
+    "on the counter",
+    "in the sink",
+    "stove",
+    "in the cabinet"
+   ],
+   "gt": 2
+  },
+  {
+   "id": 17,
+   "task": "EPM",
+   "video": "Ego4D/clips/a40dce18-488d-4acc-b754-fcd56c204db1.mp4",
+   "realtime": 288,
+   "question": "What did I put in the pan?",
+   "answer": "water",
+   "options": [
+    "water",
+    "oil",
+    "onions",
+    "meat"
+   ],
+   "gt": 0
+  },
+  {
+   "id": 127,
+   "task": "EPM",
+   "video": "Ego4D/clips/a40dce18-488d-4acc-b754-fcd56c204db1.mp4",
+   "realtime": 337,
+   "question": "What did I put in the polythene paper?",
+   "answer": "onion",
+   "options": [
+    "onion",
+    "meat",
+    "tomato",
+    "potato"
+   ],
+   "gt": 0
+  },
+  {
+   "id": 16,
+   "task": "EPM",
+   "video": "Ego4D/clips/a40dce18-488d-4acc-b754-fcd56c204db1.mp4",
+   "realtime": 341,
+   "question": "Where is my towel?",
+   "answer": "hanging on fridge",
+   "options": [
+    "hanging on fridge",
+    "in the cabinet",
+    "on the counter",
+    "in the sink"
+   ],
+   "gt": 0
+  },
+  {
+   "id": 15,
+   "task": "EPM",
+   "video": "Ego4D/clips/a40dce18-488d-4acc-b754-fcd56c204db1.mp4",
+   "realtime": 353,
+   "question": "Where did I put the bottle of oil?",
+   "answer": "cabinet",
+   "options": [
+    "on the stove",
+    "on the counter",
+    "in the sink",
+    "cabinet"
+   ],
+   "gt": 3
+  },
+  {
+   "id": 128,
+   "task": "EPM",
+   "video": "Ego4D/clips/a40dce18-488d-4acc-b754-fcd56c204db1.mp4",
+   "realtime": 401,
+   "question": "What shape was the meat I put on the pan?",
+   "answer": "flat",
+   "options": [
+    "round",
+    "square",
+    "flat",
+    "triangle"
+   ],
+   "gt": 2
+  },
+  {
+   "id": 129,
+   "task": "EPM",
+   "video": "Ego4D/clips/a40dce18-488d-4acc-b754-fcd56c204db1.mp4",
+   "realtime": 468,
+   "question": "Did I leave the cooker on?",
+   "answer": "no",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "gt": 1
+  },
+  {
+   "id": 184,
+   "task": "EPM",
+   "video": "Ego4D/clips/aa2afb03-41d8-42fc-a111-982d9319f1c4.mp4",
+   "realtime": 75,
+   "question": "what gloves color was the dish washer wearing",
+   "answer": "orange",
+   "options": [
+    "orange",
+    "green",
+    "yellow",
+    "blue"
+   ],
+   "gt": 0
+  },
+  {
+   "id": 185,
+   "task": "EPM",
+   "video": "Ego4D/clips/aa2afb03-41d8-42fc-a111-982d9319f1c4.mp4",
+   "realtime": 264,
+   "question": "where did I pick the plate from",
+   "answer": "plate drainer",
+   "options": [
+    "sink",
+    "table",
+    "plate drainer",
+    "cupboard"
+   ],
+   "gt": 2
+  },
+  {
+   "id": 152,
+   "task": "EPM",
+   "video": "Ego4D/clips/aa2afb03-41d8-42fc-a111-982d9319f1c4.mp4",
+   "realtime": 294,
+   "question": "Where did I put the glass cup?",
+   "answer": "plate drainer",
+   "options": [
+    "plate drainer",
+    "beside the faucet",
+    "at the stove",
+    "on the countertop"
+   ],
+   "gt": 0
+  },
+  {
+   "id": 154,
+   "task": "EPM",
+   "video": "Ego4D/clips/aa2afb03-41d8-42fc-a111-982d9319f1c4.mp4",
+   "realtime": 419,
+   "question": "Where was the Kitchen towel before I picked it?",
+   "answer": "inside the tupperware",
+   "options": [
+    "inside the tupperware",
+    "on the countertop",
+    "beside the faucet",
+    "in the plate drainer"
+   ],
+   "gt": 0
+  },
+  {
+   "id": 186,
+   "task": "EPM",
+   "video": "Ego4D/clips/aa2afb03-41d8-42fc-a111-982d9319f1c4.mp4",
+   "realtime": 419,
+   "question": "Where was the towel before washing it",
+   "answer": "inside tupperware",
+   "options": [
+    "on the counter",
+    "on the plate drainer",
+    "inside the cupboard",
+    "inside tupperware"
+   ],
+   "gt": 3
+  },
+  {
+   "id": 155,
+   "task": "EPM",
+   "video": "Ego4D/clips/aa2afb03-41d8-42fc-a111-982d9319f1c4.mp4",
+   "realtime": 430,
+   "question": "Where was the soap I picked it?",
+   "answer": "beside the faucet",
+   "options": [
+    "beside the faucet",
+    "on the countertop",
+    "in the plate drainer",
+    "inside the tupperware"
+   ],
+   "gt": 0
+  },
+  {
+   "id": 187,
+   "task": "EPM",
+   "video": "Ego4D/clips/aa2afb03-41d8-42fc-a111-982d9319f1c4.mp4",
+   "realtime": 455,
+   "question": "What did I use to open water tap",
+   "answer": "the hand",
+   "options": [
+    "the hand",
+    "a sponge",
+    "a towel",
+    "a knob"
+   ],
+   "gt": 0
+  },
+  {
+   "id": 153,
+   "task": "EPM",
+   "video": "Ego4D/clips/aa2afb03-41d8-42fc-a111-982d9319f1c4.mp4",
+   "realtime": 474,
+   "question": "Where did I put the Kitchen towel?",
+   "answer": "sink",
+   "options": [
+    "sink",
+    "inside the tupperware",
+    "on the countertop",
+    "in the plate drainer"
+   ],
+   "gt": 0
+  },
+  {
+   "id": 384,
+   "task": "HLD",
+   "video": "Ego4D/clips/b069f58c-c69a-45e3-b6c9-367113727cd6.mp4",
+   "question": "where is the lamp ",
+   "answer": "Unable to answer",
+   "options": [
+    "on the dining table",
+    "Unable to answer",
+    "on the cabinet",
+    "on the wall"
+   ],
+   "gt": 1,
+   "realtime": 418
+  },
+  {
+   "id": 390,
+   "task": "HLD",
+   "video": "Ego4D/clips/b1bd830a-a738-4ebe-9e88-c348def0de90.mp4",
+   "question": "What did I put in bottle on sink?",
+   "answer": "Unable to answer",
+   "options": [
+    "oil",
+    "Unable to answer",
+    "soap",
+    "gasoline"
+   ],
+   "gt": 1,
+   "realtime": 302
+  },
+  {
+   "id": 389,
+   "task": "HLD",
+   "video": "Ego4D/clips/b1bd830a-a738-4ebe-9e88-c348def0de90.mp4",
+   "question": "Where is the yellow and black hand drill?",
+   "answer": "Unable to answer",
+   "options": [
+    "Unable to answer",
+    "on the ground",
+    "on the shelf",
+    "in a box"
+   ],
+   "gt": 0,
+   "realtime": 419
+  },
+  {
+   "id": 375,
+   "task": "HLD",
+   "video": "Ego4D/clips/bccb07af-db56-4deb-9a5c-4fb2ee8a356f.mp4",
+   "question": "Where was the bike seat before I opened it?",
+   "answer": "Unable to answer",
+   "options": [
+    "on the table",
+    "Unable to answer",
+    "in the box",
+    "on the scooter"
+   ],
+   "gt": 1,
+   "realtime": 255
+  },
+  {
+   "id": 374,
+   "task": "HLD",
+   "video": "Ego4D/clips/bccb07af-db56-4deb-9a5c-4fb2ee8a356f.mp4",
+   "question": "How many yellow tuk-tuk are outside",
+   "answer": "Unable to answer",
+   "options": [
+    "two",
+    "Unable to answer",
+    "three",
+    "four"
+   ],
+   "gt": 1,
+   "realtime": 287
+  },
+  {
+   "id": 318,
+   "task": "HLD",
+   "video": "Ego4D/clips/c6470548-81a3-4d9c-8bee-87a955948d5c.mp4",
+   "question": "In what location did I see the insulated bottle?",
+   "answer": "Unable to answer",
+   "options": [
+    "On the ground",
+    "Unable to answer",
+    "Inside the pick up track",
+    "Inside the tent"
+   ],
+   "gt": 1,
+   "realtime": 281
+  },
+  {
+   "id": 180,
+   "task": "EPM",
+   "video": "Ego4D/clips/c8f4c698-167f-44f8-b624-3fb69660a7ce.mp4",
+   "realtime": 59,
+   "question": "Where was the blue screwdriver?",
+   "answer": "inside the drawer",
+   "options": [
+    "on the toolbox",
+    "inside the drawer",
+    "beside the toolbox",
+    "near the red drum"
+   ],
+   "gt": 1
+  },
+  {
+   "id": 181,
+   "task": "EPM",
+   "video": "Ego4D/clips/c8f4c698-167f-44f8-b624-3fb69660a7ce.mp4",
+   "realtime": 243,
+   "question": "Where did I put the black basin?",
+   "answer": "in top of blue drum",
+   "options": [
+    "in top of blue drum",
+    "on the floor",
+    "inside the drawer",
+    "under the blue drum"
+   ],
+   "gt": 0
+  },
+  {
+   "id": 182,
+   "task": "EPM",
+   "video": "Ego4D/clips/c8f4c698-167f-44f8-b624-3fb69660a7ce.mp4",
+   "realtime": 360,
+   "question": "where was the grey soldering gun before I picked it?",
+   "answer": "inside the drawer",
+   "options": [
+    "on the floor",
+    "inside the drawer",
+    "on the toolbox",
+    "under the toolbox"
+   ],
+   "gt": 1
+  },
+  {
+   "id": 183,
+   "task": "EPM",
+   "video": "Ego4D/clips/c8f4c698-167f-44f8-b624-3fb69660a7ce.mp4",
+   "realtime": 411,
+   "question": "Where was the wrench before I picked it?",
+   "answer": "inside the drawer",
+   "options": [
+    "on the toolbox",
+    "on the floor",
+    "inside the drawer",
+    "under the toolbox"
+   ],
+   "gt": 2
+  },
+  {
+   "id": 405,
+   "task": "HLD",
+   "video": "Ego4D/clips/c9885f38-fa92-42f0-b998-42b1139b5b5f.mp4",
+   "question": "What chain did I rotate?",
+   "answer": "Unable to answer",
+   "options": [
+    "Unable to answer",
+    "car chain",
+    "bicycle chain"
+   ],
+   "gt": 0,
+   "realtime": 351
+  },
+  {
+   "id": 404,
+   "task": "HLD",
+   "video": "Ego4D/clips/c9885f38-fa92-42f0-b998-42b1139b5b5f.mp4",
+   "question": "Where is the small grey keg?",
+   "answer": "Unable to answer",
+   "options": [
+    "Unable to answer",
+    "floor",
+    "shelf",
+    "tool box"
+   ],
+   "gt": 0,
+   "realtime": 385
+  },
+  {
+   "id": 394,
+   "task": "HLD",
+   "video": "Ego4D/clips/da074982-6ab1-4d82-a35b-20d08e9bbe0b.mp4",
+   "question": "Did i press the  switch button?",
+   "answer": "Unable to answer",
+   "options": [
+    "Unable to answer",
+    "no"
+   ],
+   "gt": 0,
+   "realtime": 285
+  },
+  {
+   "id": 395,
+   "task": "HLD",
+   "video": "Ego4D/clips/da074982-6ab1-4d82-a35b-20d08e9bbe0b.mp4",
+   "question": "Where was the tray before I removed it from the oven?",
+   "answer": "Unable to answer",
+   "options": [
+    "table",
+    "shelve",
+    "Unable to answer",
+    "rack"
+   ],
+   "gt": 2,
+   "realtime": 297
+  },
+  {
+   "id": 0,
+   "task": "EPM",
+   "video": "Ego4D/clips/ec4a3ba3-eb00-4aa8-9b41-36043ece98f7.mp4",
+   "realtime": 215,
+   "question": "Who did I communicate to  when chopping egg plants?",
+   "answer": "a person with blue shirt",
+   "options": [
+    "a person with brown shirt",
+    "a person with green shirt",
+    "a person with blue shirt",
+    "a person with white shirt"
+   ],
+   "gt": 2
+  },
+  {
+   "id": 1,
+   "task": "EPM",
+   "video": "Ego4D/clips/ec4a3ba3-eb00-4aa8-9b41-36043ece98f7.mp4",
+   "realtime": 244,
+   "question": "What did I drop in the bowl in the sink?",
+   "answer": "eggplant",
+   "options": [
+    "meat",
+    "onion",
+    "eggplant",
+    "carrot"
+   ],
+   "gt": 2
+  },
+  {
+   "id": 2,
+   "task": "EPM",
+   "video": "Ego4D/clips/ec4a3ba3-eb00-4aa8-9b41-36043ece98f7.mp4",
+   "realtime": 265,
+   "question": "Where is the microwave? ",
+   "answer": "on the table",
+   "options": [
+    "on the table",
+    "in the cabinet",
+    "on the counter",
+    "on the sink"
+   ],
+   "gt": 0
+  },
+  {
+   "id": 3,
+   "task": "EPM",
+   "video": "Ego4D/clips/ec4a3ba3-eb00-4aa8-9b41-36043ece98f7.mp4",
+   "realtime": 369,
+   "question": "What food did I chop?",
+   "answer": "meat",
+   "options": [
+    "eggplant",
+    "meat",
+    "onion",
+    "carrot"
+   ],
+   "gt": 1
+  },
+  {
+   "id": 50,
+   "task": "EPM",
+   "video": "Ego4D/clips/f04e8671-a8f1-4bf8-965b-38f45679ac0a.mp4",
+   "realtime": 295,
+   "question": "What did I sharpen the pencil with?",
+   "answer": "a blade",
+   "options": [
+    "a blade",
+    "a piece of sandpaper",
+    "a file",
+    "a saw"
+   ],
+   "gt": 0
+  },
+  {
+   "id": 51,
+   "task": "EPM",
+   "video": "Ego4D/clips/f04e8671-a8f1-4bf8-965b-38f45679ac0a.mp4",
+   "realtime": 359,
+   "question": "What color was the jacket hanged on the wall?",
+   "answer": "army green",
+   "options": [
+    "army green",
+    "black",
+    "blue",
+    "orange"
+   ],
+   "gt": 0
+  },
+  {
+   "id": 52,
+   "task": "EPM",
+   "video": "Ego4D/clips/f04e8671-a8f1-4bf8-965b-38f45679ac0a.mp4",
+   "realtime": 410,
+   "question": "How many wooden sticks did I hold?",
+   "answer": "two",
+   "options": [
+    "two",
+    "three",
+    "four",
+    "five"
+   ],
+   "gt": 0
+  },
+  {
+   "id": 53,
+   "task": "EPM",
+   "video": "Ego4D/clips/f04e8671-a8f1-4bf8-965b-38f45679ac0a.mp4",
+   "realtime": 423,
+   "question": "In what location did I see the drill?",
+   "answer": "at the floor",
+   "options": [
+    "at the floor",
+    "on the table",
+    "inside a cabinet",
+    "on the wall"
+   ],
+   "gt": 0
+  },
+  {
+   "id": 255,
+   "task": "EPM",
+   "video": "OpenEQA/001-hm3d-TPhiubUHKcP.mp4",
+   "realtime": 116,
+   "question": "What is to the left of the mirror?",
+   "answer": "A plant in a tall vase",
+   "options": [
+    "A set of stairs",
+    "A black chest of drawers",
+    "A plant in a tall vase",
+    "A black door"
+   ],
+   "gt": 2
+  },
+  {
+   "id": 266,
+   "task": "EPM",
+   "video": "OpenEQA/001-hm3d-TPhiubUHKcP.mp4",
+   "realtime": 117,
+   "question": "What is to the left of the staircase?",
+   "answer": "A storage closet",
+   "options": [
+    "A bathroom",
+    "A dresser",
+    "A kitchen",
+    "A storage closet"
+   ],
+   "gt": 3
+  },
+  {
+   "id": 292,
+   "task": "EPM",
+   "video": "OpenEQA/003-hm3d-c5eTyR3Rxyh.mp4",
+   "realtime": 119,
+   "question": "Is there space under the bed for storage?",
+   "answer": "There is space under the bed for storage",
+   "options": [
+    "There is no space under the bed for storage",
+    "The bed does not have a lift-up mechanism",
+    "There is space under the bed for storage"
+   ],
+   "gt": 2
+  },
+  {
+   "id": 420,
+   "task": "HLD",
+   "video": "OpenEQA/004-hm3d-66seV3BWPoX.mp4",
+   "question": "What is above the red couch?",
+   "answer": "Unable to answer",
+   "options": [
+    "Unable to answer",
+    "A door",
+    "A staircase",
+    "A window"
+   ],
+   "gt": 0,
+   "realtime": 10
+  },
+  {
+   "id": 200,
+   "task": "EPM",
+   "video": "OpenEQA/005-hm3d-yZME6UR9dUN.mp4",
+   "realtime": 104,
+   "question": "Is the front door open?",
+   "answer": "The front door is closed.",
+   "options": [
+    "The front door is closed.",
+    "The front door is open.",
+    "Cannot tell from the video."
+   ],
+   "gt": 0
+  },
+  {
+   "id": 274,
+   "task": "EPM",
+   "video": "OpenEQA/005-hm3d-yZME6UR9dUN.mp4",
+   "realtime": 120,
+   "question": "Is the window in the bedroom open?",
+   "answer": "The window in the bedroom is open.",
+   "options": [
+    "The window in the bedroom is closed.",
+    "The window in the bedroom is open."
+   ],
+   "gt": 1
+  },
+  {
+   "id": 418,
+   "task": "HLD",
+   "video": "OpenEQA/010-hm3d-5cdEh9F2hJL.mp4",
+   "question": "How can I cool myself off?",
+   "answer": "Unable to answer",
+   "options": [
+    "Turn on the air conditioner",
+    "Drink some cold water from the refrigerator.",
+    "Unable to answer"
+   ],
+   "gt": 2,
+   "realtime": 17
+  },
+  {
+   "id": 419,
+   "task": "HLD",
+   "video": "OpenEQA/010-hm3d-5cdEh9F2hJL.mp4",
+   "question": "What is above the bed?",
+   "answer": "Unable to answer",
+   "options": [
+    "A mirror and a lamp",
+    "Unable to answer",
+    "A door and a mirror"
+   ],
+   "gt": 1,
+   "realtime": 17
+  },
+  {
+   "id": 440,
+   "task": "HLD",
+   "video": "OpenEQA/010-hm3d-5cdEh9F2hJL.mp4",
+   "question": "What is depicted on the painting above the bed?",
+   "answer": "Unable to answer",
+   "options": [
+    "A wooden bridge",
+    "Unable to answer",
+    "A landscape with a mountain",
+    "A red heart"
+   ],
+   "gt": 1,
+   "realtime": 17
+  },
+  {
+   "id": 233,
+   "task": "EPM",
+   "video": "OpenEQA/011-hm3d-bzCsHPLDztK.mp4",
+   "realtime": 104,
+   "question": "Where can I put my hat?",
+   "answer": "On the hat rack",
+   "options": [
+    "On the couch",
+    "On the shelf",
+    "On the hat rack",
+    "On the bench"
+   ],
+   "gt": 2
+  },
+  {
+   "id": 228,
+   "task": "EPM",
+   "video": "OpenEQA/011-hm3d-bzCsHPLDztK.mp4",
+   "realtime": 105,
+   "question": "What is leaning in the corner by the coat rack?",
+   "answer": "An umbrella",
+   "options": [
+    "A wooden stick",
+    "A shovel",
+    "An umbrella",
+    "A broom"
+   ],
+   "gt": 2
+  },
+  {
+   "id": 258,
+   "task": "EPM",
+   "video": "OpenEQA/011-hm3d-bzCsHPLDztK.mp4",
+   "realtime": 108,
+   "question": "What is draped on top of the black couch?",
+   "answer": "A striped blue blanket",
+   "options": [
+    "A red pillow",
+    "A striped blue blanket",
+    "A gray blanket",
+    "A green blanket"
+   ],
+   "gt": 1
+  },
+  {
+   "id": 211,
+   "task": "EPM",
+   "video": "OpenEQA/011-hm3d-bzCsHPLDztK.mp4",
+   "realtime": 109,
+   "question": "Are the curtains to the patio door open?",
+   "answer": "The curtains to the patio door are open.",
+   "options": [
+    "The curtains to the patio door are open.",
+    "The curtains to the patio door are closed.",
+    "There is no patio door in the video."
+   ],
+   "gt": 0
+  },
+  {
+   "id": 227,
+   "task": "EPM",
+   "video": "OpenEQA/011-hm3d-bzCsHPLDztK.mp4",
+   "realtime": 109,
+   "question": "Is the blue lamp by the couch turned on?",
+   "answer": "The blue lamp by the couch is turned off.",
+   "options": [
+    "The blue lamp by the couch is turned off.",
+    "The blue lamp by the couch is turned on."
+   ],
+   "gt": 0
+  },
+  {
+   "id": 263,
+   "task": "EPM",
+   "video": "OpenEQA/011-hm3d-bzCsHPLDztK.mp4",
+   "realtime": 109,
+   "question": "Where is the black and grey speaker?",
+   "answer": "On the first shelf of the wooden cabinet",
+   "options": [
+    "(E) On the first shelf of the white cabinet",
+    "On the third shelf of the wooden cabinet",
+    "On the floor under the wooden cabinet",
+    "On the first shelf of the wooden cabinet",
+    "On the second shelf of the wooden cabinet"
+   ],
+   "gt": 3
+  },
+  {
+   "id": 451,
+   "task": "HLD",
+   "video": "OpenEQA/013-hm3d-svBbv1Pavdk.mp4",
+   "question": "Is the coat closet in the living room open?",
+   "answer": "Unable to answer",
+   "options": [
+    "Unable to answer",
+    "Yes, the coat closet is open."
+   ],
+   "gt": 0,
+   "realtime": 47
+  },
+  {
+   "id": 465,
+   "task": "HLD",
+   "video": "OpenEQA/018-hm3d-dHwjuKfkRUR.mp4",
+   "question": "Where are the brown woven baskets?",
+   "answer": "Unable to answer",
+   "options": [
+    "On top of the bookshelf",
+    "Unable to answer",
+    "(E)Inside the bedroom",
+    "On the table next to the bookshelf",
+    "Inside the bathroom"
+   ],
+   "gt": 1,
+   "realtime": 18
+  },
+  {
+   "id": 464,
+   "task": "HLD",
+   "video": "OpenEQA/018-hm3d-dHwjuKfkRUR.mp4",
+   "question": "What objects are in the black cubby shelf?",
+   "answer": "Unable to answer",
+   "options": [
+    "Plants",
+    "Toys",
+    "Clothes",
+    "Unable to answer"
+   ],
+   "gt": 3,
+   "realtime": 19
+  },
+  {
+   "id": 478,
+   "task": "HLD",
+   "video": "OpenEQA/018-hm3d-dHwjuKfkRUR.mp4",
+   "question": "Where is the picture with the red flowers?",
+   "answer": "Unable to answer",
+   "options": [
+    "Unable to answer",
+    "In the living room",
+    "On the bookshelf"
+   ],
+   "gt": 0,
+   "realtime": 21
+  },
+  {
+   "id": 439,
+   "task": "HLD",
+   "video": "OpenEQA/018-hm3d-dHwjuKfkRUR.mp4",
+   "question": "Is the chandelier turned on?",
+   "answer": "Unable to answer",
+   "options": [
+    "Unable to answer",
+    "No"
+   ],
+   "gt": 0,
+   "realtime": 41
+  },
+  {
+   "id": 437,
+   "task": "HLD",
+   "video": "OpenEQA/018-hm3d-dHwjuKfkRUR.mp4",
+   "question": "What is in between the two bedroom doorways?",
+   "answer": "Unable to answer",
+   "options": [
+    "Unable to answer",
+    "A shelf with books",
+    "A painting",
+    "A floor lamp"
+   ],
+   "gt": 0,
+   "realtime": 52
+  },
+  {
+   "id": 279,
+   "task": "EPM",
+   "video": "OpenEQA/023-hm3d-VBzV5z6i1WS.mp4",
+   "realtime": 219,
+   "question": "What kind of pants is the man in the mirror wearing?",
+   "answer": "Jeans",
+   "options": [
+    "Jeans",
+    "Shorts",
+    "Dress pants",
+    "Sweatpants"
+   ],
+   "gt": 0
+  },
+  {
+   "id": 446,
+   "task": "HLD",
+   "video": "OpenEQA/024-hm3d-c3WKCnkEdha.mp4",
+   "question": "Where is the microwave?",
+   "answer": "Unable to answer",
+   "options": [
+    "In the cabinet",
+    "On the table",
+    "Unable to answer",
+    "On the counter"
+   ],
+   "gt": 2,
+   "realtime": 24
+  },
+  {
+   "id": 412,
+   "task": "HLD",
+   "video": "OpenEQA/026-hm3d-tQ5s4ShP627.mp4",
+   "question": "Where is the toy car?",
+   "answer": "Unable to answer",
+   "options": [
+    "Unable to answer",
+    "In the bathroom.",
+    "(E) In the hallway.",
+    "On the table in the second bedroom.",
+    "On the table in the first bedroom."
+   ],
+   "gt": 0,
+   "realtime": 17
+  },
+  {
+   "id": 257,
+   "task": "EPM",
+   "video": "OpenEQA/035-hm3d-BAbdmeyTvMZ.mp4",
+   "realtime": 83,
+   "question": "what is right next to the chair?",
+   "answer": "a small side table",
+   "options": [
+    "a floor lamp",
+    "a small side table",
+    "a big mirror",
+    "a couch"
+   ],
+   "gt": 1
+  },
+  {
+   "id": 231,
+   "task": "EPM",
+   "video": "OpenEQA/035-hm3d-BAbdmeyTvMZ.mp4",
+   "realtime": 117,
+   "question": "is the outside door open or closed?",
+   "answer": "The outside door is open.",
+   "options": [
+    "The outside door is closed.",
+    "The outside door is open."
+   ],
+   "gt": 1
+  },
+  {
+   "id": 502,
+   "task": "ASI",
+   "video": "cross_task/bBDF0QpJmjU.mp4",
+   "realtime": 168.06,
+   "question": "What does the person do before pour jello powder",
+   "answer": "pour juice",
+   "options": [
+    "pour mixture into cup",
+    "pour alcohol",
+    "pour juice",
+    "stir mixture"
+   ],
+   "gt": 2
+  },
+  {
+   "id": 509,
+   "task": "ASI",
+   "video": "cross_task/bQBNnsExUlg.mp4",
+   "realtime": 125.89,
+   "question": "What does the person do after flip steak",
+   "answer": "take steak from grill",
+   "options": [
+    "put steak on grill",
+    "take steak from grill",
+    "season steak"
+   ],
+   "gt": 1
+  },
+  {
+   "id": 504,
+   "task": "ASI",
+   "video": "cross_task/ysHXDXqi4mc.mp4",
+   "realtime": 240.88,
+   "question": "What does the person do after put wheel",
+   "answer": "screw wheel",
+   "options": [
+    "unscrew wheel",
+    "screw wheel",
+    "withdraw wheel",
+    "start loose"
+   ],
+   "gt": 1
+  },
+  {
+   "id": 530,
+   "task": "ASI",
+   "video": "hirest/5JpT5RcuFUk_115_251.mp4",
+   "realtime": 2,
+   "question": "What does the person do before put light underneath",
+   "answer": "get plastic glass table",
+   "options": [
+    "get plastic glass table",
+    "use double mirror",
+    "continue to draw lines",
+    "lay it on inside"
+   ],
+   "gt": 0
+  },
+  {
+   "id": 521,
+   "task": "ASI",
+   "video": "hirest/8KWG-HxHcbE_126_412.mp4",
+   "realtime": 208,
+   "question": "What does the person do before add chopped cease",
+   "answer": "add chicken drop and banana pieces",
+   "options": [
+    "mix all well",
+    "add herbs on pot",
+    "add doll and mix well",
+    "add chicken drop and banana pieces"
+   ],
+   "gt": 3
+  },
+  {
+   "id": 519,
+   "task": "ASI",
+   "video": "hirest/e76KWpbPdfY_107_465.mp4",
+   "realtime": 337,
+   "question": "What does the person do after put wire under",
+   "answer": "turn key over and push",
+   "options": [
+    "do both same time",
+    "turn the large key",
+    "turn key over and push",
+    "use blade"
+   ],
+   "gt": 2
+  },
+  {
+   "id": 533,
+   "task": "ASI",
+   "video": "hirest/wfiAtfED4K8_41_159.mp4",
+   "realtime": 13,
+   "question": "What does the person do before put logs crisscross on top",
+   "answer": "spread the larger logs",
+   "options": [
+    "put the next size",
+    "spread the larger logs",
+    "start the fire",
+    "put tinder bundle on them"
+   ],
+   "gt": 1
+  },
+  {
+   "id": 613,
+   "task": "ASI",
+   "video": "star/0JB3D.mp4",
+   "realtime": 11,
+   "question": "What did the person do to the refrigerator before drinking from the cup/glass/bottle?",
+   "answer": "Closed.",
+   "options": [
+    "Opened.",
+    "Closed.",
+    "Washed.",
+    "Ate."
+   ],
+   "gt": 1
+  },
+  {
+   "id": 630,
+   "task": "ASI",
+   "video": "star/PV745.mp4",
+   "realtime": 60,
+   "question": "What happened before the person put on the clothes?",
+   "answer": "Took the box.",
+   "options": [
+    "Opened the bag.",
+    "Threw the pillow.",
+    "Took the laptop.",
+    "Took the box."
+   ],
+   "gt": 3
+  },
+  {
+   "id": 591,
+   "task": "ASI",
+   "video": "star/STAFD.mp4",
+   "realtime": 46,
+   "question": "Which object did the person eat before they threw the clothes?",
+   "answer": "The sandwich.",
+   "options": [
+    "The sandwich.",
+    "The medicine.",
+    "The refrigerator.",
+    "The towel."
+   ],
+   "gt": 0
+  },
+  {
+   "id": 615,
+   "task": "ASI",
+   "video": "star/TAZGF.mp4",
+   "realtime": 10,
+   "question": "Which object did the person put down before they sat on the sofa/couch?",
+   "answer": "The food.",
+   "options": [
+    "The picture.",
+    "The bed.",
+    "The book.",
+    "The food."
+   ],
+   "gt": 3
+  },
+  {
+   "id": 546,
+   "task": "ASI",
+   "video": "youcook2/2heP32bqOV0.mp4",
+   "realtime": 147,
+   "question": "What does the person do before cut the onion into slices",
+   "answer": "mix paprika and pepper with the meat",
+   "options": [
+    "mix paprika and pepper with the meat",
+    "add water to the pot",
+    "add oil to a pot",
+    "cook the onions in the pot"
+   ],
+   "gt": 0
+  },
+  {
+   "id": 580,
+   "task": "ASI",
+   "video": "youcook2/PQ97HXmsFR0.mp4",
+   "realtime": 458,
+   "question": "What does the person do after now add the rolls into the hot oil and cook for 6- 8minutes until they are light golden brown",
+   "answer": "once the rolls turn brown remove and place them on a plate with paper towels and serve",
+   "options": [
+    "put the mixture on edge roll and fold it tucking in edges and at the end spread corn starch mixture",
+    "once it is done remove from the microwave and stir it around to mix the ingredients",
+    "once the rolls turn brown remove and place them on a plate with paper towels and serve",
+    "broccoli slaw in a bowl add 1 tbsp peanut oil grated ginger chopped green onions and 2 tsps chopped garlic"
+   ],
+   "gt": 2
+  },
+  {
+   "id": 560,
+   "task": "ASI",
+   "video": "youcook2/PYjrGqPHGhY.mp4",
+   "realtime": 87,
+   "question": "What does the person do before mix together an egg butter and butter milk",
+   "answer": "mix together flour baking powder baking soda salt and sugar",
+   "options": [
+    "pour some batter onto the pan",
+    "mix together flour baking powder baking soda salt and sugar",
+    "spray the pan with a nonstick spray",
+    "after bubbles form flip the pancake"
+   ],
+   "gt": 1
+  },
+  {
+   "id": 552,
+   "task": "ASI",
+   "video": "youcook2/a5FoLWnEiAI.mp4",
+   "realtime": 417,
+   "question": "What does the person do after pour the sauce in the pan and add the lentil and red kidney beans to the pot and mix them well",
+   "answer": "add some salt",
+   "options": [
+    "heat a pan add butter oil cumin seeds coriander seeds and onion and stir",
+    "blend the lentil and red kidney beans in the pot",
+    "mix dal makhni masala red chili powder and turmeric powder in a small bowl of water",
+    "add some salt"
+   ],
+   "gt": 3
+  },
+  {
+   "id": 556,
+   "task": "ASI",
+   "video": "youcook2/nz_LHDf0uqE.mp4",
+   "realtime": 325,
+   "question": "What does the person do before cut the potato into wedges",
+   "answer": "pour beer into the flour mixture and stir",
+   "options": [
+    "place the potato wedges into a pan of hot oil",
+    "pour beer into the flour mixture and stir",
+    "dip the fish into the batter and place in the pan of oil",
+    "remove the potatoes from the oil and place on paper towel"
+   ],
+   "gt": 1
+  },
+  {
+   "id": 571,
+   "task": "ASI",
+   "video": "youcook2/paiJGvLILKE.mp4",
+   "realtime": 264,
+   "question": "What does the person do before spread some mayo between two buns",
+   "answer": "cook the marinated beef in a pan",
+   "options": [
+    "put the cooked beef in between",
+    "cook the marinated beef in a pan",
+    "also spread some hoi sin sauce",
+    "add herbs and carrot daikon and hot sauce in between and serve"
+   ],
+   "gt": 1
+  }
+ ],
+ "missing_videos": [],
+ "extracted_now": 60,
+ "video_bytes": {
+  "COIN/8jRoZSWibM0.mp4": 16935884,
+  "COIN/Q-uCII9Rtz0.mp4": 16878250,
+  "COIN/Wd3ihpZqOck.mp4": 26075777,
+  "Ego4D/clips/1945d70d-bb9d-4523-aa31-7cfedb76b6c6.mp4": 57212917,
+  "Ego4D/clips/1c597fc1-7bd0-4325-abbc-645e3ec71866.mp4": 78038446,
+  "Ego4D/clips/2c2bda8d-69a3-4a90-9ad6-f6715bc99f39.mp4": 63777258,
+  "Ego4D/clips/3231822a-fc8b-4207-b0b8-5cbb1344cb2f.mp4": 74933722,
+  "Ego4D/clips/37440fa1-f1a7-4781-b89b-e0dd385af2eb.mp4": 70108245,
+  "Ego4D/clips/38a0d090-c67f-4197-b2a6-65cb56c356c5.mp4": 77945042,
+  "Ego4D/clips/43db99a3-61ce-4548-ba5a-faf4c91c72f1.mp4": 77556474,
+  "Ego4D/clips/453bf120-65a3-4616-bbd7-51bafdaac44d.mp4": 75517637,
+  "Ego4D/clips/4ba774a8-cd2a-4889-9971-cc91f5c1afd4.mp4": 76502509,
+  "Ego4D/clips/4ecd1707-cce9-46bf-9846-11d031f79556.mp4": 85635041,
+  "Ego4D/clips/534d9bf8-bdc5-4236-8dba-dd7b894218d2.mp4": 75998438,
+  "Ego4D/clips/5a93f209-59d4-4950-80d2-c8e43cc2fe7f.mp4": 59097030,
+  "Ego4D/clips/5e1a8326-b006-423e-8294-0f9559c8eb18.mp4": 66764562,
+  "Ego4D/clips/70cef020-51e7-429e-af75-f87747b3daad.mp4": 70991530,
+  "Ego4D/clips/742355b3-3123-4671-99e9-8a4612204b9c.mp4": 211736198,
+  "Ego4D/clips/88dcb32f-a537-47de-b3bf-f9149352bbb9.mp4": 58826456,
+  "Ego4D/clips/9093c341-5f95-4402-a2dd-6a84aa42bf1f.mp4": 72238755,
+  "Ego4D/clips/a40dce18-488d-4acc-b754-fcd56c204db1.mp4": 77499623,
+  "Ego4D/clips/aa2afb03-41d8-42fc-a111-982d9319f1c4.mp4": 80296731,
+  "Ego4D/clips/b069f58c-c69a-45e3-b6c9-367113727cd6.mp4": 62186465,
+  "Ego4D/clips/b1bd830a-a738-4ebe-9e88-c348def0de90.mp4": 70102254,
+  "Ego4D/clips/bccb07af-db56-4deb-9a5c-4fb2ee8a356f.mp4": 65740251,
+  "Ego4D/clips/c6470548-81a3-4d9c-8bee-87a955948d5c.mp4": 64323855,
+  "Ego4D/clips/c8f4c698-167f-44f8-b624-3fb69660a7ce.mp4": 65415874,
+  "Ego4D/clips/c9885f38-fa92-42f0-b998-42b1139b5b5f.mp4": 64148088,
+  "Ego4D/clips/da074982-6ab1-4d82-a35b-20d08e9bbe0b.mp4": 49072526,
+  "Ego4D/clips/ec4a3ba3-eb00-4aa8-9b41-36043ece98f7.mp4": 83623495,
+  "Ego4D/clips/f04e8671-a8f1-4bf8-965b-38f45679ac0a.mp4": 82481593,
+  "OpenEQA/001-hm3d-TPhiubUHKcP.mp4": 10331280,
+  "OpenEQA/003-hm3d-c5eTyR3Rxyh.mp4": 12750162,
+  "OpenEQA/004-hm3d-66seV3BWPoX.mp4": 19505822,
+  "OpenEQA/005-hm3d-yZME6UR9dUN.mp4": 20190877,
+  "OpenEQA/010-hm3d-5cdEh9F2hJL.mp4": 20657949,
+  "OpenEQA/011-hm3d-bzCsHPLDztK.mp4": 18514617,
+  "OpenEQA/013-hm3d-svBbv1Pavdk.mp4": 11725793,
+  "OpenEQA/018-hm3d-dHwjuKfkRUR.mp4": 15646036,
+  "OpenEQA/023-hm3d-VBzV5z6i1WS.mp4": 35264958,
+  "OpenEQA/024-hm3d-c3WKCnkEdha.mp4": 9702807,
+  "OpenEQA/026-hm3d-tQ5s4ShP627.mp4": 23640704,
+  "OpenEQA/035-hm3d-BAbdmeyTvMZ.mp4": 13652606,
+  "cross_task/bBDF0QpJmjU.mp4": 15188272,
+  "cross_task/bQBNnsExUlg.mp4": 14381897,
+  "cross_task/ysHXDXqi4mc.mp4": 21475237,
+  "hirest/5JpT5RcuFUk_115_251.mp4": 16778260,
+  "hirest/8KWG-HxHcbE_126_412.mp4": 77333567,
+  "hirest/e76KWpbPdfY_107_465.mp4": 13926237,
+  "hirest/wfiAtfED4K8_41_159.mp4": 8196420,
+  "star/0JB3D.mp4": 2690407,
+  "star/PV745.mp4": 2471629,
+  "star/STAFD.mp4": 15234558,
+  "star/TAZGF.mp4": 9985535,
+  "youcook2/2heP32bqOV0.mp4": 40407178,
+  "youcook2/PQ97HXmsFR0.mp4": 27792206,
+  "youcook2/PYjrGqPHGhY.mp4": 67766643,
+  "youcook2/a5FoLWnEiAI.mp4": 140100221,
+  "youcook2/nz_LHDf0uqE.mp4": 86798697,
+  "youcook2/paiJGvLILKE.mp4": 58520438
+ }
+}
